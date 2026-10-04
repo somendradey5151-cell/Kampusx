@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        My Profile | KampusX
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+    <style>
+
+        .profile-page {
+            width: min(1100px, 92%);
+            margin: 45px auto;
+        }
+
+        .profile-header {
+            background: #111628;
+            border: 1px solid #252d45;
+            border-radius: 22px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 22px;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #22d3ee
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            font-weight: 900;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .profile-header h1 {
+            margin: 0 0 8px;
+            font-size: 34px;
+        }
+
+        .muted {
+            color: #8994ad;
+            line-height: 1.7;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .card {
+            background: #111628;
+            border: 1px solid #252d45;
+            border-radius: 22px;
+            padding: 26px;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .field {
+            margin-bottom: 17px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        .label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+            font-weight: 800;
+            color: #68738e;
+            margin-bottom: 7px;
+            text-transform: uppercase;
+        }
+
+        .value {
+            color: #f8fafc;
+            font-size: 15px;
+            word-break: break-word;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 700;
+            color: #dce3f4;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid #303a57;
+            background: #0d1220;
+            color: #f8fafc;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #7c3aed;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 17px;
+            border-radius: 10px;
+            border: 0;
+            background: #7c3aed;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .button.secondary {
+            background: #1b2338;
+        }
+
+        .button.danger {
+            background: #7f1d1d;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .account-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 14px 0;
+            border-bottom: 1px solid #252d45;
+        }
+
+        .account-row:last-child {
+            border-bottom: 0;
+        }
+
+        .account-row span:first-child {
+            color: #8994ad;
+        }
+
+        .account-row span:last-child {
+            text-align: right;
+            word-break: break-word;
+        }
+
+        .flash {
+            margin-bottom: 18px;
+            padding: 13px 16px;
+            border-radius: 10px;
+            background: #172033;
+            border: 1px solid #303a57;
+        }
+
+        .section-full {
+            grid-column: 1 / -1;
+        }
+
+        .password-note {
+            font-size: 12px;
+            color: #68738e;
+            line-height: 1.6;
+            margin-top: 7px;
+        }
+
+        .kx-notification-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: #7c3aed;
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        @media(max-width: 750px) {
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-full {
+                grid-column: auto;
+            }
+
+            .profile-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .profile-header h1 {
+                font-size: 28px;
+            }
+
+            .account-row {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .account-row span:last-child {
+                text-align: left;
+            }
+
+        }
+
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="{{ url_for('home') }}"
+    >
+        Kampus<span>X</span>
+    </a>
+
+
+    <div class="nav-links">
+
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}
+                class="active"
+            {% endif %}
+        >
+            Home
+        </a>
+
+
+        <a
+            href="{{ url_for('lost_found') }}"
+            {% if request.endpoint in ['lost_found', 'lost_found_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Lost & Found
+        </a>
+
+
+        <a
+            href="{{ url_for('societies') }}"
+            {% if request.endpoint in ['societies', 'society_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Societies
+        </a>
+
+
+        <a
+            href="{{ url_for('events') }}"
+            {% if request.endpoint in ['events', 'event_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Events
+        </a>
+
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Buy & Sell
+        </a>
+
+
+        {% if current_user %}
+
+            <a href="{{ url_for('notifications') }}">
+
+                🔔
+
+                {% if unread_notifications > 0 %}
+
+                    <span class="kx-notification-count">
+                        {{ unread_notifications }}
+                    </span>
+
+                {% endif %}
+
+            </a>
+
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+
+            <a
+                href="{{ url_for('profile') }}"
+                class="active"
+            >
+                Profile
+            </a>
+
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- ================================================= -->
+<!-- MAIN PROFILE -->
+<!-- ================================================= -->
+
+<main class="profile-page">
+
+
+{% with messages = get_flashed_messages() %}
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="flash">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+{% endwith %}
+
+
+
+<!-- ================================================= -->
+<!-- PROFILE HEADER -->
+<!-- ================================================= -->
+
+<section class="profile-header">
+
+
+    <div class="avatar">
+
+        {% if current_user and current_user.name %}
+
+            {{ current_user.name[0]|upper }}
+
+        {% else %}
+
+            U
+
+        {% endif %}
+
+    </div>
+
+
+    <div>
+
+        <h1>
+
+            {% if current_user %}
+
+                {{ current_user.name }}
+
+            {% else %}
+
+                My Profile
+
+            {% endif %}
+
+        </h1>
+
+
+        <div class="muted">
+
+            Manage your KampusX account and campus information.
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<div class="profile-grid">
+
+
+<!-- ================================================= -->
+<!-- EDIT PROFILE -->
+<!-- ================================================= -->
+
+<section class="card">
+
+    <h2>
+        Edit Profile
+    </h2>
+
+
+    <form
+        method="POST"
+        action="{{ url_for('profile') }}"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+
+        <div class="form-group">
+
+            <label for="name">
+                Full Name
+            </label>
+
+            <input
+                type="text"
+                id="name"
+                name="name"
+                value="{{ current_user.name if current_user else '' }}"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="roll_no">
+                Roll Number
+            </label>
+
+            <input
+                type="text"
+                id="roll_no"
+                name="roll_number"
+                value="{{ current_user.roll_number if current_user and current_user.roll_number else '' }}"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="phone">
+                Phone Number
+            </label>
+
+            <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ current_user.phone if current_user and current_user.phone else '' }}"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="course">
+                Course
+            </label>
+
+            <input
+                type="text"
+                id="course"
+                name="course"
+                value="{{ current_user.course if current_user and current_user.course else '' }}"
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="button"
+        >
+            Save Changes
+        </button>
+
+
+    </form>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- ACCOUNT INFORMATION -->
+<!-- ================================================= -->
+
+<section class="card">
+
+    <h2>
+        Account Information
+    </h2>
+
+
+    <div class="account-row">
+
+        <span>
+            Email
+        </span>
+
+        <span>
+            {{ current_user.email if current_user else '—' }}
+        </span>
+
+    </div>
+
+
+    <div class="account-row">
+
+        <span>
+            Account ID
+        </span>
+
+        <span>
+            {{ current_user.id if current_user else '—' }}
+        </span>
+
+    </div>
+
+
+    <div class="account-row">
+
+        <span>
+            Account Type
+        </span>
+
+        <span>
+
+            {% if current_user and current_user.is_admin %}
+
+                Administrator
+
+            {% else %}
+
+                Student
+
+            {% endif %}
+
+        </span>
+
+    </div>
+
+
+    <div class="account-row">
+
+        <span>
+            Account Status
+        </span>
+
+        <span>
+            Active
+        </span>
+
+    </div>
+
+
+    <div class="account-row">
+
+        <span>
+            Roll Number
+        </span>
+
+        <span>
+            {{ current_user.roll_number if current_user and current_user.roll_number else 'Not added' }}
+        </span>
+
+    </div>
+
+
+    <div class="account-row">
+
+        <span>
+            Course
+        </span>
+
+        <span>
+            {{ current_user.course if current_user and current_user.course else 'Not added' }}
+        </span>
+
+    </div>
+
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- CHANGE PASSWORD -->
+<!-- ================================================= -->
+
+<section class="card">
+
+    <h2>
+        Change Password
+    </h2>
+
+
+    <form
+        method="POST"
+        action="{{ url_for('profile') }}"
+    >
+
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token() }}"
+        >
+
+
+        <input
+            type="hidden"
+            name="action"
+            value="password"
+        >
+
+
+        <div class="form-group">
+
+            <label for="current_password">
+                Current Password
+            </label>
+
+            <input
+                type="password"
+                id="current_password"
+                name="current_password"
+                autocomplete="current-password"
+                required
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="new_password">
+                New Password
+            </label>
+
+            <input
+                type="password"
+                id="new_password"
+                name="new_password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+            <div class="password-note">
+                Use at least 8 characters.
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="confirm_password">
+                Confirm New Password
+            </label>
+
+            <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                autocomplete="new-password"
+                minlength="8"
+                required
+            >
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="button"
+        >
+            Change Password
+        </button>
+
+
+    </form>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- CAMPUS ACTIVITY -->
+<!-- ================================================= -->
+
+<section class="card">
+
+    <h2>
+        Campus Activity
+    </h2>
+
+
+    <p class="muted">
+
+        Manage the content you have created across KampusX.
+
+    </p>
+
+
+    <div class="actions">
+
+
+        <a
+            class="button secondary"
+            href="{{ url_for('my_posts') }}"
+        >
+            My Posts →
+        </a>
+
+
+        <a
+            class="button secondary"
+            href="{{ url_for('notifications') }}"
+        >
+            Notifications →
+        </a>
+
+
+        <a
+            class="button secondary"
+            href="{{ url_for('events') }}"
+        >
+            Browse Events →
+        </a>
+
+
+        <a
+            class="button secondary"
+            href="{{ url_for('societies') }}"
+        >
+            Browse Societies →
+        </a>
+
+
+        {% if current_user and current_user.is_admin %}
+
+            <a
+                class="button secondary"
+                href="{{ url_for('admin') }}"
+            >
+                Admin Dashboard →
+            </a>
+
+        {% endif %}
+
+
+    </div>
+
+</section>
+
+
+<!-- ================================================= -->
+<!-- ACCOUNT ACTIONS -->
+<!-- ================================================= -->
+
+<section class="card section-full">
+
+    <h2>
+        Account Actions
+    </h2>
+
+
+    <div class="actions">
+
+
+        <a
+            class="button secondary"
+            href="{{ url_for('home') }}"
+        >
+            ← Back to Home
+        </a>
+
+
+        <a
+            class="button danger"
+            href="{{ url_for('logout') }}"
+        >
+            Logout
+        </a>
+
+
+    </div>
+
+</section>
+
+
+</div>
+
+</main>
+
+
+</body>
+
+</html>

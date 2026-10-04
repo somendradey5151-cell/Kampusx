@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KampusX — Lost & Found</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #080b14;
+            color: #ffffff;
+            font-family: "Inter", sans-serif;
+        }
+
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        .lf-navbar {
+            min-height: 70px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+
+            background: rgba(8,11,20,.92);
+            border-bottom: 1px solid #20263a;
+
+            position: sticky;
+            top: 0;
+            z-index: 500;
+
+            backdrop-filter: blur(14px);
+        }
+
+        .lf-logo {
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+            white-space: nowrap;
+        }
+
+        .lf-logo-main {
+            color: white;
+        }
+
+        .lf-logo-x {
+            color: #22d3ee;
+        }
+
+        .lf-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lf-nav-links a {
+            text-decoration: none;
+            color: #8b93a7;
+
+            padding: 9px 13px;
+            border-radius: 9px;
+
+            font-size: 12px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .lf-nav-links a:hover,
+        .lf-nav-links a.active {
+            color: white;
+            background: #151b2d;
+        }
+
+        .lf-nav-links a.active {
+            color: #67e8f9;
+        }
+
+
+        .lf-nav-button {
+            border: none;
+            cursor: pointer;
+
+            padding: 10px 15px;
+            border-radius: 9px;
+
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #0891b2,
+                #2563eb
+            );
+
+            font-size: 11px;
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+        .lf-nav-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 25px rgba(37,99,235,.25);
+        }
+
+
+        /* =========================
+           DEPARTMENT BAR
+        ========================= */
+
+        .department-bar {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+
+            padding: 12px 20px;
+
+            background: #0b0f1a;
+            border-bottom: 1px solid #20263a;
+        }
+
+        .department-bar a {
+            text-decoration: none;
+            color: #8b93a7;
+
+            padding: 9px 16px;
+            border-radius: 9px;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            transition: .2s;
+        }
+
+        .department-bar a:hover {
+            color: white;
+            background: #171d31;
+        }
+
+        .department-bar a.active {
+            color: white;
+            background: linear-gradient(
+                135deg,
+                #0891b2,
+                #2563eb
+            );
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .lf-hero {
+            padding: 75px 7% 55px;
+
+            background:
+                radial-gradient(
+                    circle at 80% 20%,
+                    rgba(34,211,238,.13),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 20% 50%,
+                    rgba(59,130,246,.08),
+                    transparent 35%
+                );
+        }
+
+        .hero-small {
+            margin: 0 0 12px;
+
+            color: #22d3ee;
+
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .lf-hero h1 {
+            margin: 0;
+
+            color: white;
+
+            font-size: clamp(
+                42px,
+                6vw,
+                72px
+            );
+
+            line-height: .98;
+            letter-spacing: -3px;
+        }
+
+        .lf-hero h1 span {
+            color: #22d3ee;
+        }
+
+        .hero-description {
+            max-width: 650px;
+
+            margin: 20px 0 0;
+
+            color: #8b93a7;
+
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+
+        /* =========================
+           CONTROLS
+        ========================= */
+
+        .lf-controls {
+            padding: 0 7% 25px;
+        }
+
+        .controls-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-form {
+            flex: 1;
+            min-width: 260px;
+            max-width: 680px;
+        }
+
+        .search-box {
+            width: 100%;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            background: #111628;
+
+            border: 1px solid #252c42;
+            border-radius: 12px;
+
+            padding: 13px 16px;
+
+            transition: .2s;
+        }
+
+        .search-box:focus-within {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px rgba(34,211,238,.06);
+        }
+
+        .search-icon {
+            color: #667085;
+            font-size: 18px;
+        }
+
+        .search-box input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            background: transparent;
+            color: white;
+
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .search-box input::placeholder {
+            color: #687187;
+        }
+
+        .search-submit {
+            border: none;
+            cursor: pointer;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            color: white;
+            background: #1b2439;
+
+            font-size: 10px;
+            font-weight: 800;
+        }
+
+        .search-submit:hover {
+            background: #26324e;
+        }
+
+
+        /* =========================
+           FILTERS
+        ========================= */
+
+        .filter-section {
+            margin-top: 20px;
+        }
+
+        .filter-label {
+            color: #687187;
+
+            font-size: 9px;
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+
+            margin-top: 9px;
+
+            flex-wrap: wrap;
+        }
+
+        .filter-buttons a {
+            text-decoration: none;
+
+            color: #8b93a7;
+            background: #111628;
+
+            border: 1px solid #252c42;
+
+            padding: 8px 14px;
+            border-radius: 9px;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            transition: .2s;
+        }
+
+        .filter-buttons a:hover {
+            color: white;
+            border-color: #0891b2;
+        }
+
+        .filter-buttons a.active {
+            color: white;
+            background: #0891b2;
+            border-color: #0891b2;
+        }
+
+
+        /* =========================
+           POSTS HEADER
+        ========================= */
+
+        .posts-header {
+            padding: 10px 7% 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .posts-title {
+            margin: 0;
+
+            color: white;
+
+            font-size: 18px;
+            font-weight: 800;
+        }
+
+        .posts-count {
+            color: #687187;
+
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+
+        /* =========================
+           CARD GRID
+        ========================= */
+
+        .lf-grid {
+            padding: 20px 7% 75px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(290px, 1fr)
+                );
+
+            gap: 20px;
+        }
+
+
+        /* =========================
+           CARD
+        ========================= */
+
+        .lf-card {
+            overflow: hidden;
+
+            background: #111628;
+
+            border: 1px solid #252c42;
+            border-radius: 18px;
+
+            transition:
+                transform .25s,
+                border-color .25s,
+                box-shadow .25s;
+        }
+
+        .lf-card:hover {
+            transform: translateY(-5px);
+
+            border-color: #22d3ee;
+
+            box-shadow:
+                0 20px 45px rgba(0,0,0,.28);
+        }
+
+
+        /* =========================
+           PHOTO
+        ========================= */
+
+        .lf-photo {
+            width: 100%;
+            height: 210px;
+
+            background: #0b0f1a;
+
+            overflow: hidden;
+        }
+
+        .lf-photo img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: transform .35s;
+        }
+
+        .lf-card:hover .lf-photo img {
+            transform: scale(1.04);
+        }
+
+        .no-photo {
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: #4b556b;
+
+            font-size: 42px;
+
+            background:
+                radial-gradient(
+                    circle,
+                    #151c30,
+                    #0b0f1a
+                );
+        }
+
+
+        /* =========================
+           CARD BODY
+        ========================= */
+
+        .lf-card-body {
+            padding: 20px;
+        }
+
+        .lf-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .lf-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .4px;
+        }
+
+        .lost {
+            color: #fb7185;
+            background: rgba(244,63,94,.1);
+            border: 1px solid rgba(244,63,94,.18);
+        }
+
+        .found {
+            color: #4ade80;
+            background: rgba(34,197,94,.1);
+            border: 1px solid rgba(34,197,94,.18);
+        }
+
+        .post-number {
+            color: #4b556b;
+            font-size: 9px;
+            font-weight: 700;
+        }
+
+        .lf-card h2 {
+            margin: 17px 0 8px;
+
+            color: white;
+
+            font-size: 19px;
+            line-height: 1.25;
+
+            word-break: break-word;
+        }
+
+        .lf-description {
+            margin: 0;
+
+            color: #8b93a7;
+
+            font-size: 12px;
+            line-height: 1.65;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            line-clamp: 3;
+            overflow: hidden;
+        }
+
+
+        /* =========================
+           INFO
+        ========================= */
+
+        .lf-info {
+            margin-top: 18px;
+            padding-top: 15px;
+
+            border-top: 1px solid #252c42;
+
+            display: grid;
+            gap: 8px;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 9px;
+
+            color: #aab2c5;
+
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .info-icon {
+            width: 17px;
+            flex-shrink: 0;
+
+            color: #22d3ee;
+
+            text-align: center;
+        }
+
+
+        /* =========================
+           ACTIONS
+        ========================= */
+
+        .lf-actions {
+            display: flex;
+            gap: 8px;
+
+            margin-top: 18px;
+        }
+
+        .edit-btn,
+        .delete-btn {
+            flex: 1;
+
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 10px 12px;
+
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-size: 10px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .edit-btn {
+            color: #67e8f9;
+
+            background: #102a34;
+
+            border: 1px solid #164e63;
+        }
+
+        .edit-btn:hover {
+            background: #123a47;
+        }
+
+        .delete-btn {
+            color: #fb7185;
+
+            background: #301722;
+
+            border: 1px solid #57202d;
+        }
+
+        .delete-btn:hover {
+            background: #401c2a;
+        }
+
+        .delete-form {
+            flex: 1;
+            margin: 0;
+        }
+
+
+        /* =========================
+           EMPTY STATE
+        ========================= */
+
+        .empty-state {
+            grid-column: 1 / -1;
+
+            padding: 75px 20px;
+
+            text-align: center;
+
+            background: #111628;
+
+            border: 1px dashed #30384f;
+            border-radius: 18px;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .empty-state h2 {
+            margin: 0 0 8px;
+
+            color: white;
+
+            font-size: 20px;
+        }
+
+        .empty-state p {
+            margin: 0;
+
+            color: #687187;
+
+            font-size: 12px;
+        }
+
+
+        /* =========================
+           MODAL
+        ========================= */
+
+        .modal {
+            display: none;
+
+            position: fixed;
+            inset: 0;
+
+            z-index: 1000;
+
+            background: rgba(0,0,0,.75);
+
+            backdrop-filter: blur(8px);
+
+            align-items: center;
+            justify-content: center;
+
+            padding: 20px;
+        }
+
+        .modal-content {
+            width: min(600px,100%);
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            position: relative;
+
+            background: #101525;
+
+            border: 1px solid #30384f;
+            border-radius: 20px;
+
+            padding: 28px;
+
+            box-shadow:
+                0 30px 100px rgba(0,0,0,.6);
+        }
+
+        .close-modal {
+            position: absolute;
+
+            right: 17px;
+            top: 12px;
+
+            border: none;
+            background: transparent;
+
+            color: #8b93a7;
+
+            font-size: 28px;
+
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        .modal-content h2 {
+            margin: 0 0 7px;
+
+            color: white;
+
+            font-size: 21px;
+        }
+
+        .modal-subtitle {
+            margin: 0 0 22px;
+
+            color: #788197;
+
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           FORM
+        ========================= */
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+
+            margin-bottom: 7px;
+
+            color: #cbd5e1;
+
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+
+            background: #0b0f1a;
+
+            color: white;
+
+            border: 1px solid #30384f;
+            border-radius: 9px;
+
+            padding: 11px;
+
+            outline: none;
+
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #596277;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #22d3ee;
+
+            box-shadow:
+                0 0 0 3px rgba(34,211,238,.06);
+        }
+
+        .date-input-wrapper {
+            display: flex;
+            gap: 8px;
+        }
+
+        .date-input-wrapper input[type="text"] {
+            flex: 1;
+        }
+
+        .calendar-btn {
+            width: 45px;
+
+            border: 1px solid #30384f;
+            border-radius: 9px;
+
+            background: #171d31;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .calendar-btn:hover {
+            background: #0891b2;
+            border-color: #0891b2;
+        }
+
+        .hidden-date-input {
+            position: absolute;
+
+            width: 1px;
+            height: 1px;
+
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .field-help {
+            margin: 6px 0 0;
+
+            color: #687187;
+
+            font-size: 9px;
+        }
+
+        .photo-input {
+            padding: 9px !important;
+        }
+
+        .submit-btn {
+            width: 100%;
+
+            border: none;
+            border-radius: 10px;
+
+            padding: 13px;
+
+            background: linear-gradient(
+                135deg,
+                #0891b2,
+                #2563eb
+            );
+
+            color: white;
+
+            font-size: 11px;
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: .2s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-1px);
+
+            box-shadow:
+                0 10px 30px rgba(37,99,235,.25);
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 700px) {
+
+            .lf-navbar {
+                padding: 14px 5%;
+                flex-wrap: wrap;
+            }
+
+            .lf-nav-links {
+                order: 3;
+                width: 100%;
+
+                justify-content: center;
+
+                border-top: 1px solid #20263a;
+
+                padding-top: 10px;
+            }
+
+            .lf-nav-button {
+                padding: 9px 12px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .department-bar a {
+                white-space: nowrap;
+            }
+
+            .lf-hero {
+                padding: 55px 5% 45px;
+            }
+
+            .lf-hero h1 {
+                font-size: 48px;
+                letter-spacing: -2px;
+            }
+
+            .lf-controls {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .posts-header {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .lf-grid {
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .lf-card {
+                border-radius: 15px;
+            }
+
+            .lf-photo {
+                height: 220px;
+            }
+
+            .modal {
+                padding: 10px;
+            }
+
+            .modal-content {
+                padding: 23px 18px;
+                border-radius: 17px;
+            }
+
+        }
+
+
+        @media (max-width: 430px) {
+
+            .lf-logo {
+                font-size: 20px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+            }
+
+            .lf-hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-description {
+                font-size: 12px;
+            }
+
+            .search-box {
+                padding: 12px;
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    
+        .kx-notification-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: #7c3aed;
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="lf-navbar">
+
+    <a href="{{ url_for('home') }}" class="lf-logo">
+        <span class="lf-logo-main">Kampus</span><span class="lf-logo-x">X</span>
+    </a>
+
+    <div class="lf-nav-links">
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{{ url_for('lost_found') }}" class="active">Lost & Found</a>
+        <a href="{{ url_for('societies') }}" {% if request.endpoint in ['societies', 'society_details'] %}class="active"{% endif %}>Societies</a>
+        <a href="{{ url_for('events') }}" {% if request.endpoint in ['events', 'event_details'] %}class="active"{% endif %}>Events</a>
+        <a href="{{ url_for('buy_sell') }}" {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}class="active"{% endif %}>Buy & Sell</a>
+
+        {% if current_user %}
+            <a href="{{ url_for('notifications') }}">
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span class="kx-notification-count">{{ unread_notifications }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ url_for('my_posts') }}">My KampusX</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+
+    {% if current_user %}
+        <button class="lf-nav-button" onclick="openPostModal()">+ New Post</button>
+    {% endif %}
+
+</nav>
+
+
+
+<!-- =========================
+     DEPARTMENT SWITCHER
+========================= -->
+
+<div class="department-bar">
+
+    <a
+        href="{{ url_for('buy_sell') }}"
+    >
+        🛒 Buy & Sell
+    </a>
+
+
+    <a
+        href="{{ url_for('lost_found') }}"
+        class="active"
+    >
+        📦 Lost & Found
+    </a>
+
+
+    <a
+        href="{{ url_for('societies') }}"
+    >
+        👥 Societies & Recruitment
+    </a>
+
+</div>
+
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="lf-hero">
+
+    <p class="hero-small">
+        LOST & FOUND DEPARTMENT
+    </p>
+
+
+    <h1>
+        Lost it?
+        <span>Find it.</span>
+    </h1>
+
+
+    <p class="hero-description">
+
+        Report lost belongings, share things you've found,
+        and help return items to their owners across campus.
+
+    </p>
+
+</section>
+
+
+
+<!-- =========================
+     FILTERS
+========================= -->
+
+<section class="lf-controls">
+
+    <div class="controls-row">
+
+        <form
+            method="GET"
+            action="{{ url_for('lost_found') }}"
+            class="search-form"
+        >
+
+            <div class="search-box">
+
+                <span class="search-icon">
+                    ⌕
+                </span>
+
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="Search item, location or description..."
+                    value="{{ search }}"
+                >
+
+
+                <button
+                    type="submit"
+                    class="search-submit"
+                >
+                    Search
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <div class="filter-section">
+
+        <span class="filter-label">
+            FILTER BY TYPE
+        </span>
+
+
+        <div class="filter-buttons">
+
+            <a
+                href="{{ url_for('lost_found', search=search, type='ALL') }}"
+                class="{% if item_type == 'ALL' %}active{% endif %}"
+            >
+                ALL
+            </a>
+
+
+            <a
+                href="{{ url_for('lost_found', search=search, type='LOST') }}"
+                class="{% if item_type == 'LOST' %}active{% endif %}"
+            >
+                LOST
+            </a>
+
+
+            <a
+                href="{{ url_for('lost_found', search=search, type='FOUND') }}"
+                class="{% if item_type == 'FOUND' %}active{% endif %}"
+            >
+                FOUND
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     POSTS HEADER
+========================= -->
+
+<div class="posts-header">
+
+    <h2 class="posts-title">
+        Recent Posts
+    </h2>
+
+
+    <span class="posts-count">
+
+        {% if items %}
+            {{ items|length }} post{% if items|length != 1 %}s{% endif %}
+        {% else %}
+            0 posts
+        {% endif %}
+
+    </span>
+
+</div>
+
+
+
+<!-- =========================
+     CARDS
+========================= -->
+
+<section class="lf-grid">
+
+
+{% for item in items %}
+
+
+    <article class="lf-card">
+
+
+        <!-- PHOTO -->
+
+        {% if item.photo %}
+
+            <div class="lf-photo">
+
+                <img
+                    src="{{ url_for('static', filename='uploads/lost_found/' ~ item.photo) }}"
+                    alt="{{ item.item_name }}"
+                >
+
+            </div>
+
+        {% else %}
+
+            <div class="lf-photo">
+
+                <div class="no-photo">
+                    📦
+                </div>
+
+            </div>
+
+        {% endif %}
+
+
+
+        <!-- BODY -->
+
+        <div class="lf-card-body">
+
+
+            <!-- TOP -->
+
+            <div class="lf-top">
+
+                {% if item.item_type == "LOST" %}
+
+                    <span class="lf-badge lost">
+                        ● LOST
+                    </span>
+
+                {% else %}
+
+                    <span class="lf-badge found">
+                        ● FOUND
+                    </span>
+
+                {% endif %}
+
+
+                <span class="post-number">
+                    #{{ item.id }}
+                </span>
+
+            </div>
+
+
+
+            <!-- NAME -->
+
+            <h2>
+                {{ item.item_name }}
+            </h2>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="lf-description">
+                {{ item.description }}
+            </p>
+
+
+
+            <!-- INFO -->
+
+            <div class="lf-info">
+
+
+                <div class="info-row">
+
+                    <span class="info-icon">
+                        📍
+                    </span>
+
+                    <span>
+                        {{ item.location }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-icon">
+                        📅
+                    </span>
+
+                    <span>
+                        {{ item.date }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-icon">
+                        ✉
+                    </span>
+
+                    <span>
+                        {{ item.contact }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ACTIONS -->
+
+            <div class="lf-actions">
+
+
+                <a
+                    href="{{ url_for('edit_item', item_id=item.id) }}"
+                    class="edit-btn"
+                >
+                    Edit
+                </a>
+
+
+                <form
+                    method="POST"
+                    action="{{ url_for('delete_item', item_id=item.id) }}"
+                    class="delete-form"
+                    onsubmit="return confirm('Delete this Lost & Found post?');"
+                >
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <button
+                        type="submit"
+                        class="delete-btn"
+                    >
+                        Delete
+                    </button>
+
+                </form>
+
+
+            </div>
+
+
+        </div>
+
+    </article>
+
+
+{% else %}
+
+
+    <!-- EMPTY STATE -->
+
+    <div class="empty-state">
+
+        <div class="empty-icon">
+            🔎
+        </div>
+
+
+        <h2>
+            No posts found
+        </h2>
+
+
+        <p>
+            No Lost & Found posts match your current search or filter.
+        </p>
+
+    </div>
+
+
+{% endfor %}
+
+
+</section>
+
+
+
+<!-- ==================================================
+     CREATE LOST & FOUND MODAL
+================================================== -->
+
+<div
+    id="postModal"
+    class="modal"
+>
+
+
+    <div class="modal-content">
+
+
+        <button
+            class="close-modal"
+            onclick="closePostModal()"
+            type="button"
+        >
+            ×
+        </button>
+
+
+
+        <h2>
+            Create Lost & Found Post
+        </h2>
+
+
+        <p class="modal-subtitle">
+
+            Report something you lost or something you found.
+            Add a photo if you have one.
+
+        </p>
+
+
+
+        <form
+            method="POST"
+            action="{{ url_for('lost_found') }}"
+            enctype="multipart/form-data"
+            onsubmit="return prepareLostDate()"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <!-- ITEM NAME -->
+
+            <div class="form-group">
+
+                <label>
+                    Item Name
+                </label>
+
+
+                <input
+                    type="text"
+                    name="item_name"
+                    placeholder="e.g. Black Wallet"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- TYPE -->
+
+            <div class="form-group">
+
+                <label>
+                    Status
+                </label>
+
+
+                <select
+                    name="item_type"
+                    required
+                >
+
+                    <option value="">
+                        Select
+                    </option>
+
+                    <option value="LOST">
+                        LOST
+                    </option>
+
+                    <option value="FOUND">
+                        FOUND
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+
+                <textarea
+                    name="description"
+                    rows="4"
+                    maxlength="1000"
+                    placeholder="Describe the item, colour, identifying marks, etc."
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+                <label>
+                    Location
+                </label>
+
+
+                <input
+                    type="text"
+                    name="location"
+                    placeholder="Where was it lost/found?"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- DATE -->
+
+            <div class="form-group">
+
+                <label>
+                    Date
+                </label>
+
+
+                <div class="date-input-wrapper">
+
+
+                    <input
+                        type="text"
+                        id="lostDateText"
+                        placeholder="DD/MM/YYYY"
+                        autocomplete="off"
+                        maxlength="10"
+                        required
+                    >
+
+
+                    <button
+                        type="button"
+                        class="calendar-btn"
+                        onclick="openLostDateCalendar()"
+                    >
+                        📅
+                    </button>
+
+
+                    <input
+                        type="date"
+                        id="lostDateCalendar"
+                        class="hidden-date-input"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="date"
+                        id="lostDate"
+                    >
+
+                </div>
+
+
+                <p class="field-help">
+                    Type the date or select it from the calendar.
+                </p>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+
+            <div class="form-group">
+
+                <label>
+                    Contact
+                </label>
+
+
+                <input
+                    type="text"
+                    name="contact"
+                    placeholder="Email / phone"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- PHOTO -->
+
+            <div class="form-group">
+
+                <label>
+                    Photo
+                </label>
+
+
+                <input
+                    type="file"
+                    name="photo"
+                    class="photo-input"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                >
+
+
+                <p class="field-help">
+                    JPG, JPEG, PNG or WEBP.
+                </p>
+
+            </div>
+
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Publish Lost & Found Post
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   MODAL
+========================= */
+
+function openPostModal() {
+
+    document
+        .getElementById("postModal")
+        .style.display = "flex";
+
+}
+
+
+function closePostModal() {
+
+    document
+        .getElementById("postModal")
+        .style.display = "none";
+
+}
+
+
+
+/* =========================
+   DATE CALENDAR
+========================= */
+
+function openLostDateCalendar() {
+
+    const calendar =
+        document.getElementById(
+            "lostDateCalendar"
+        );
+
+
+    if (calendar.showPicker) {
+
+        calendar.showPicker();
+
+    }
+
+    else {
+
+        calendar.click();
+
+    }
+
+}
+
+
+
+/* =========================
+   CALENDAR DATE CHANGE
+========================= */
+
+document
+    .getElementById("lostDateCalendar")
+    .addEventListener(
+        "change",
+        function() {
+
+            if (!this.value) {
+                return;
+            }
+
+
+            const parts =
+                this.value.split("-");
+
+
+            const formatted =
+                `${parts[2]}/${parts[1]}/${parts[0]}`;
+
+
+            document
+                .getElementById("lostDateText")
+                .value = formatted;
+
+
+            document
+                .getElementById("lostDate")
+                .value = this.value;
+
+        }
+    );
+
+
+
+/* =========================
+   MANUAL DATE INPUT
+========================= */
+
+document
+    .getElementById("lostDateText")
+    .addEventListener(
+        "input",
+        function() {
+
+            let value =
+                this.value.replace(/\D/g, "");
+
+
+            if (value.length > 8) {
+
+                value =
+                    value.substring(0, 8);
+
+            }
+
+
+            if (value.length >= 5) {
+
+                value =
+                    value.substring(0,2)
+                    + "/"
+                    + value.substring(2,4)
+                    + "/"
+                    + value.substring(4);
+
+            }
+
+            else if (value.length >= 3) {
+
+                value =
+                    value.substring(0,2)
+                    + "/"
+                    + value.substring(2);
+
+            }
+
+
+            this.value = value;
+
+
+            const parts =
+                value.split("/");
+
+
+            if (
+                parts.length === 3 &&
+                parts[0].length === 2 &&
+                parts[1].length === 2 &&
+                parts[2].length === 4
+            ) {
+
+                const day =
+                    parts[0];
+
+                const month =
+                    parts[1];
+
+                const year =
+                    parts[2];
+
+
+                const date =
+                    new Date(
+                        year,
+                        month - 1,
+                        day
+                    );
+
+
+                if (
+                    date.getFullYear() == year &&
+                    date.getMonth() == month - 1 &&
+                    date.getDate() == day
+                ) {
+
+                    document
+                        .getElementById("lostDate")
+                        .value =
+                        `${year}-${month}-${day}`;
+
+                }
+
+                else {
+
+                    document
+                        .getElementById("lostDate")
+                        .value = "";
+
+                }
+
+            }
+
+            else {
+
+                document
+                    .getElementById("lostDate")
+                    .value = "";
+
+            }
+
+        }
+    );
+
+
+
+/* =========================
+   FORM VALIDATION
+========================= */
+
+function prepareLostDate() {
+
+    const dateValue =
+        document
+            .getElementById("lostDate")
+            .value;
+
+
+    if (!dateValue) {
+
+        alert(
+            "Please enter a valid date in DD/MM/YYYY format."
+        );
+
+        return false;
+
+    }
+
+
+    return true;
+
+}
+
+
+
+/* =========================
+   CLOSE MODAL
+========================= */
+
+window.addEventListener(
+    "click",
+    function(event) {
+
+        const modal =
+            document.getElementById(
+                "postModal"
+            );
+
+
+        if (event.target === modal) {
+
+            closePostModal();
+
+        }
+
+    }
+);
+
+
+
+/* =========================
+   ESCAPE KEY
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            closePostModal();
+
+        }
+
+    }
+);
+
+
+</script>
+
+
+</body>
+
+</html>

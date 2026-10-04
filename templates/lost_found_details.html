@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ item.item_name }} | Lost & Found | KampusX
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #090014,
+                    #16002e,
+                    #00152e
+                );
+
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        /* ==============================
+           NAVBAR
+        ============================== */
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 16px 6%;
+
+            background: rgba(
+                10,
+                5,
+                25,
+                0.92
+            );
+
+            border-bottom:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+
+            color: #ffffff;
+
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #9b5cff;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 18px;
+            align-items: center;
+
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #dddddd;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: #b984ff;
+        }
+
+        /* ==============================
+           MAIN
+        ============================== */
+
+        .container {
+            width: 90%;
+            max-width: 1050px;
+
+            margin: 45px auto 70px;
+        }
+
+        .back {
+            display: inline-block;
+
+            margin-bottom: 20px;
+
+            color: #b984ff;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+        .detail-card {
+            display: grid;
+
+            grid-template-columns:
+                minmax(280px, 0.9fr)
+                minmax(300px, 1.1fr);
+
+            gap: 35px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.055
+                );
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            border-radius: 24px;
+
+            padding: 30px;
+
+            box-shadow:
+                0 20px 60px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.35
+                );
+        }
+
+        /* ==============================
+           PHOTO
+        ============================== */
+
+        .photo-box {
+            min-height: 330px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.25
+                );
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+        }
+
+        .photo-box img {
+            width: 100%;
+            height: 100%;
+
+            min-height: 330px;
+
+            object-fit: cover;
+
+            display: block;
+        }
+
+        .no-photo {
+            color: #aaa;
+
+            text-align: center;
+
+            padding: 40px;
+        }
+
+        /* ==============================
+           CONTENT
+        ============================== */
+
+        .content h1 {
+            margin-top: 0;
+            margin-bottom: 12px;
+
+            font-size: 34px;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding: 7px 13px;
+
+            border-radius: 999px;
+
+            background:
+                rgba(
+                    155,
+                    92,
+                    255,
+                    0.18
+                );
+
+            border:
+                1px solid rgba(
+                    155,
+                    92,
+                    255,
+                    0.35
+                );
+
+            color: #d2b3ff;
+
+            font-size: 13px;
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+        .info-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 14px;
+
+            margin-bottom: 25px;
+        }
+
+        .info-box {
+            padding: 15px;
+
+            border-radius: 14px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.045
+                );
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+        }
+
+        .label {
+            display: block;
+
+            color: #999;
+
+            font-size: 12px;
+
+            margin-bottom: 6px;
+
+            text-transform: uppercase;
+
+            letter-spacing: 0.5px;
+        }
+
+        .value {
+            color: #ffffff;
+
+            font-size: 15px;
+
+            word-break: break-word;
+        }
+
+        .description {
+            margin-top: 25px;
+        }
+
+        .description h3 {
+            margin-bottom: 10px;
+        }
+
+        .description p {
+            color: #d5d5d5;
+
+            line-height: 1.7;
+
+            white-space: pre-wrap;
+        }
+
+        /* ==============================
+           OWNER
+        ============================== */
+
+        .owner {
+            margin-top: 25px;
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(
+                    155,
+                    92,
+                    255,
+                    0.08
+                );
+
+            border:
+                1px solid rgba(
+                    155,
+                    92,
+                    255,
+                    0.18
+                );
+        }
+
+        .owner p {
+            margin: 6px 0;
+
+            color: #ddd;
+        }
+
+        /* ==============================
+           ACTIONS
+        ============================== */
+
+        .actions {
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+            margin-top: 28px;
+        }
+
+        .button {
+            display: inline-block;
+
+            padding: 11px 18px;
+
+            border-radius: 10px;
+
+            text-decoration: none;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 14px;
+
+            font-weight: 700;
+
+            transition:
+                transform 0.2s,
+                opacity 0.2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .primary {
+            background: #9b5cff;
+            color: #ffffff;
+        }
+
+        .secondary {
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    0.08
+                );
+
+            color: #ffffff;
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+        }
+
+        .danger {
+            background: #d63f63;
+            color: #ffffff;
+        }
+
+        /* ==============================
+           CONTACT
+        ============================== */
+
+        .contact-box {
+            margin-top: 30px;
+
+            padding: 22px;
+
+            border-radius: 17px;
+
+            background:
+                rgba(
+                    0,
+                    180,
+                    255,
+                    0.07
+                );
+
+            border:
+                1px solid rgba(
+                    0,
+                    180,
+                    255,
+                    0.15
+                );
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+        }
+
+        .contact-box textarea {
+            width: 100%;
+
+            min-height: 100px;
+
+            resize: vertical;
+
+            margin-top: 12px;
+
+            padding: 13px;
+
+            border-radius: 10px;
+
+            border:
+                1px solid rgba(
+                    255,
+                    255,
+                    255,
+                    0.12
+                );
+
+            background:
+                rgba(
+                    0,
+                    0,
+                    0,
+                    0.25
+                );
+
+            color: #ffffff;
+
+            font-family: inherit;
+
+            outline: none;
+        }
+
+        .contact-box textarea:focus {
+            border-color: #9b5cff;
+        }
+
+        /* ==============================
+           MOBILE
+        ============================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                align-items: flex-start;
+
+                gap: 15px;
+
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+
+                gap: 12px;
+            }
+
+            .detail-card {
+                grid-template-columns: 1fr;
+
+                padding: 20px;
+            }
+
+            .photo-box,
+            .photo-box img {
+                min-height: 250px;
+            }
+
+            .content h1 {
+                font-size: 27px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .container {
+                width: 94%;
+
+                margin-top: 25px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-card {
+                border-radius: 17px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+        }
+
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ==============================
+     NAVBAR
+============================== -->
+
+<nav class="navbar">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="logo"
+    >
+        Kampus<span>X</span>
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('lost_found') }}">
+            Lost & Found
+        </a>
+
+        <a href="{{ url_for('societies') }}">
+            Societies
+        </a>
+
+        <a href="{{ url_for('events') }}">
+            Events
+        </a>
+
+        <a href="{{ url_for('buy_sell') }}">
+            Buy & Sell
+        </a>
+
+        {% if current_user %}
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('notifications') }}">
+                Notifications
+                {% if unread_notifications %}
+                    ({{ unread_notifications }})
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- ==============================
+     MAIN
+============================== -->
+
+<main class="container">
+
+    <a
+        href="{{ url_for('lost_found') }}"
+        class="back"
+    >
+        ← Back to Lost & Found
+    </a>
+
+
+    <div class="detail-card">
+
+
+        <!-- ==========================
+             PHOTO
+        =========================== -->
+
+        <div class="photo-box">
+
+            {% if item.photo %}
+
+                <img
+                    src="{{ url_for(
+                        'static',
+                        filename='uploads/lost_found/' ~ item.photo
+                    ) }}"
+                    alt="{{ item.item_name }}"
+                >
+
+            {% else %}
+
+                <div class="no-photo">
+
+                    <div style="font-size: 55px;">
+                        📦
+                    </div>
+
+                    <p>
+                        No photo available
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ==========================
+             DETAILS
+        =========================== -->
+
+        <div class="content">
+
+            <h1>
+                {{ item.item_name }}
+            </h1>
+
+
+            <span class="badge">
+
+                {{ item.item_type }}
+
+                ·
+
+                {{ item.status }}
+
+            </span>
+
+
+            <div class="info-grid">
+
+
+                <div class="info-box">
+
+                    <span class="label">
+                        Location
+                    </span>
+
+                    <span class="value">
+                        {{ item.location }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span class="label">
+                        Date
+                    </span>
+
+                    <span class="value">
+                        {{ item.date }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span class="label">
+                        Contact
+                    </span>
+
+                    <span class="value">
+                        {{ item.contact }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span class="label">
+                        Posted By
+                    </span>
+
+                    <span class="value">
+
+                        {% if owner %}
+
+                            {{ owner.name }}
+
+                        {% else %}
+
+                            Earlier / Unlinked User
+
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <div class="description">
+
+                <h3>
+                    Description
+                </h3>
+
+                <p>
+                    {{ item.description }}
+                </p>
+
+            </div>
+
+
+            {% if owner %}
+
+                <div class="owner">
+
+                    <strong>
+                        Post Owner
+                    </strong>
+
+                    <p>
+                        {{ owner.name }}
+                    </p>
+
+                    {% if owner.email %}
+
+                        <p>
+                            {{ owner.email }}
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- ==========================
+                 ACTIONS
+            =========================== -->
+
+            <div class="actions">
+
+                {% if current_user %}
+
+                    {% if item.user_id == current_user.id
+                          or current_user.is_admin %}
+
+                        <a
+                            href="{{ url_for(
+                                'edit_item',
+                                item_id=item.id
+                            ) }}"
+                            class="button primary"
+                        >
+                            ✏️ Edit Post
+                        </a>
+
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'delete_item',
+                                item_id=item.id
+                            ) }}"
+                            style="display:inline;"
+                            onsubmit="
+                                return confirm(
+                                    'Are you sure you want to delete this post?'
+                                );
+                            "
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="button danger"
+                            >
+                                🗑️ Delete Post
+                            </button>
+
+                        </form>
+
+                    {% endif %}
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- ==========================
+                 CONTACT OWNER
+            =========================== -->
+
+            {% if current_user
+                  and owner
+                  and item.user_id != current_user.id %}
+
+                <div class="contact-box">
+
+                    <h3>
+                        💬 Contact the Post Owner
+                    </h3>
+
+                    <p>
+                        If you think you can help with this
+                        Lost & Found post, send a message
+                        to the owner.
+                    </p>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'contact_lost_found',
+                            item_id=item.id
+                        ) }}"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+
+                        <textarea
+                            name="message"
+                            placeholder="Write a message..."
+                        ></textarea>
+
+
+                        <button
+                            type="submit"
+                            class="button primary"
+                        >
+                            Send Message
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% elif not current_user %}
+
+                <div class="contact-box">
+
+                    <h3>
+                        🔐 Login to Contact
+                    </h3>
+
+                    <p>
+                        Please login to contact the owner
+                        of this Lost & Found post.
+                    </p>
+
+                    <a
+                        href="{{ url_for(
+                            'login',
+                            next=request.path
+                        ) }}"
+                        class="button primary"
+                    >
+                        Login
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</main>
+
+
+</body>
+
+</html>

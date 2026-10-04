@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Listing - KampusX</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #0b0f1a;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 650px;
+            margin: 50px auto;
+        }
+
+        .box {
+            background: #111628;
+            border: 1px solid #29324f;
+            border-radius: 18px;
+            padding: 30px;
+        }
+
+        h1 {
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c5cce0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #0b0f1a;
+            border: 1px solid #303a59;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #22d3ee;
+        }
+
+        .current-photo {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #303a59;
+        }
+
+        .photo-preview {
+            display: none;
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 10px;
+            border: 1px solid #303a59;
+        }
+
+        .photo-help {
+            color: #687187;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        button,
+        a {
+            padding: 12px 18px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button {
+            background: #7c3aed;
+            color: white;
+        }
+
+        a {
+            background: #202840;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="box">
+
+        <h1>
+            Edit Listing
+        </h1>
+
+
+        <form
+            method="POST"
+            action="{{ url_for(
+                'edit_marketplace',
+                item_id=item.id
+            ) }}"
+            enctype="multipart/form-data"
+            onsubmit="return validateMarketplaceEditPhoto()"
+        >
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <div class="form-group">
+
+                <label>
+                    Item Name
+                </label>
+
+                <input
+                    type="text"
+                    name="item_name"
+                    value="{{ item.item_name }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Category
+                </label>
+
+                <select
+                    name="category"
+                    required
+                >
+
+                    <option
+                        value="ELECTRONICS"
+                        {% if item.category == "ELECTRONICS" %}
+                        selected
+                        {% endif %}
+                    >
+                        Electronics
+                    </option>
+
+                    <option
+                        value="BOOKS"
+                        {% if item.category == "BOOKS" %}
+                        selected
+                        {% endif %}
+                    >
+                        Books
+                    </option>
+
+                    <option
+                        value="STUDY MATERIAL"
+                        {% if item.category == "STUDY MATERIAL" %}
+                        selected
+                        {% endif %}
+                    >
+                        Study Material
+                    </option>
+
+                    <option
+                        value="FURNITURE"
+                        {% if item.category == "FURNITURE" %}
+                        selected
+                        {% endif %}
+                    >
+                        Furniture
+                    </option>
+
+                    <option
+                        value="CLOTHING"
+                        {% if item.category == "CLOTHING" %}
+                        selected
+                        {% endif %}
+                    >
+                        Clothing
+                    </option>
+
+                    <option
+                        value="SPORTS"
+                        {% if item.category == "SPORTS" %}
+                        selected
+                        {% endif %}
+                    >
+                        Sports
+                    </option>
+
+                    <option
+                        value="OTHER"
+                        {% if item.category == "OTHER" %}
+                        selected
+                        {% endif %}
+                    >
+                        Other
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Price (₹)
+                </label>
+
+                <input
+                    type="number"
+                    name="price"
+                    value="{{ item.price }}"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Condition
+                </label>
+
+                <select
+                    name="condition"
+                    required
+                >
+
+                    <option
+                        value="NEW"
+                        {% if item.condition == "NEW" %}
+                        selected
+                        {% endif %}
+                    >
+                        New
+                    </option>
+
+                    <option
+                        value="LIKE NEW"
+                        {% if item.condition == "LIKE NEW" %}
+                        selected
+                        {% endif %}
+                    >
+                        Like New
+                    </option>
+
+                    <option
+                        value="GOOD"
+                        {% if item.condition == "GOOD" %}
+                        selected
+                        {% endif %}
+                    >
+                        Good
+                    </option>
+
+                    <option
+                        value="USED"
+                        {% if item.condition == "USED" %}
+                        selected
+                        {% endif %}
+                    >
+                        Used
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Description
+                </label>
+
+                <textarea
+                    name="description"
+                    required
+                >{{ item.description }}</textarea>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Location
+                </label>
+
+                <input
+                    type="text"
+                    name="location"
+                    value="{{ item.location }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Contact
+                </label>
+
+                <input
+                    type="text"
+                    name="contact"
+                    value="{{ item.contact }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Date
+                </label>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ item.date }}"
+                    required
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Item Photo
+                </label>
+
+                {% if item.photo %}
+
+                <img
+                    src="{{ url_for('static', filename='uploads/marketplace/' + item.photo) }}"
+                    alt="{{ item.item_name }}"
+                    class="current-photo"
+                >
+
+                {% endif %}
+
+                <input
+                    type="file"
+                    name="photo"
+                    id="editMarketplacePhoto"
+                    accept=".jpg,.jpeg,.png,.webp,image/*"
+                    capture="environment"
+                    onchange="previewMarketplaceEditPhoto(event)"
+                >
+
+                <img
+                    id="editMarketplacePhotoPreview"
+                    class="photo-preview"
+                    alt="New photo preview"
+                >
+
+                <p class="photo-help">
+                    Choose a new photo only if you want to replace the current one. Maximum 5 MB.
+                </p>
+
+            </div>
+
+
+            <div class="buttons">
+
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('buy_sell') }}">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script>
+
+function previewMarketplaceEditPhoto(event) {
+
+    const file = event.target.files[0];
+    const preview = document.getElementById(
+        "editMarketplacePhotoPreview"
+    );
+
+    if (!file) {
+        preview.style.display = "none";
+        preview.removeAttribute("src");
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert("Photo must be 5 MB or smaller.");
+        event.target.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp"
+    ];
+
+    if (!allowedTypes.includes(file.type)) {
+        alert("Please select a JPG, JPEG, PNG or WEBP image.");
+        event.target.value = "";
+        preview.style.display = "none";
+        return;
+    }
+
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+}
+
+
+function validateMarketplaceEditPhoto() {
+
+    const input = document.getElementById(
+        "editMarketplacePhoto"
+    );
+
+    if (!input.files.length) {
+        return true;
+    }
+
+    if (input.files[0].size > 5 * 1024 * 1024) {
+        alert("Photo must be 5 MB or smaller.");
+        return false;
+    }
+
+    return true;
+}
+
+</script>
+
+
+</body>
+
+</html>

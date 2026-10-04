@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        My KampusX | KampusX
+    </title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #080b14;
+            color: #f8fafc;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* =================================================
+           NAVBAR
+        ================================================= */
+
+        .navbar {
+            min-height: 68px;
+            padding: 0 5%;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            background: #0d1220;
+
+            border-bottom:
+                1px solid #202840;
+
+            position: sticky;
+            top: 0;
+
+            z-index: 20;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            padding: 9px 11px;
+
+            border-radius: 9px;
+
+            color: #cbd5e1;
+
+            font-size: 12px;
+        }
+
+        .nav-links a:hover {
+            background: #182036;
+            color: white;
+        }
+
+        /* =================================================
+           MAIN CONTAINER
+        ================================================= */
+
+        .container {
+            width: min(1200px, 92%);
+
+            margin:
+                35px auto
+                70px;
+        }
+
+        /* =================================================
+           HERO
+        ================================================= */
+
+        .hero {
+            margin-bottom: 25px;
+        }
+
+        .eyebrow {
+            font-size: 11px;
+
+            letter-spacing: 2px;
+
+            color: #22d3ee;
+
+            font-weight: 800;
+        }
+
+        .hero h1 {
+            font-size: 38px;
+
+            margin:
+                8px 0;
+        }
+
+        .hero p {
+            color: #94a3b8;
+
+            line-height: 1.6;
+        }
+
+        /* =================================================
+           QUICK ACTIONS
+        ================================================= */
+
+        .quick-actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+        .action-button {
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding:
+                11px
+                15px;
+
+            border-radius: 10px;
+
+            background: #182036;
+
+            border:
+                1px solid #2b3857;
+
+            color: #e2e8f0;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .action-button:hover {
+            background: #202b47;
+        }
+
+        .action-button.primary {
+            background: #312e81;
+
+            border-color: #4338ca;
+        }
+
+        /* =================================================
+           STATS
+        ================================================= */
+
+        .stats {
+            display: grid;
+
+            grid-template-columns:
+                repeat(5, 1fr);
+
+            gap: 12px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat {
+            background: #111827;
+
+            border:
+                1px solid #27314a;
+
+            border-radius: 15px;
+
+            padding: 18px;
+        }
+
+        .stat b {
+            font-size: 24px;
+        }
+
+        .stat span {
+            display: block;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            margin-top: 5px;
+
+            line-height: 1.4;
+        }
+
+        /* =================================================
+           SECTIONS
+        ================================================= */
+
+        .section {
+            background: #111827;
+
+            border:
+                1px solid #27314a;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin-bottom: 18px;
+        }
+
+        .section h2 {
+            margin-top: 0;
+
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #94a3b8;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+            margin-top: 0;
+
+            margin-bottom: 18px;
+        }
+
+        /* =================================================
+           CARDS
+        ================================================= */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 12px;
+        }
+
+        .item {
+            padding: 15px;
+
+            border:
+                1px solid #27314a;
+
+            border-radius: 12px;
+
+            background: #0d1220;
+        }
+
+        .item h3 {
+            margin:
+                0 0 8px;
+        }
+
+        .item p {
+            margin:
+                7px 0;
+        }
+
+        .muted {
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.5;
+        }
+
+        .badge {
+            display: inline-block;
+
+            padding:
+                5px 8px;
+
+            border-radius: 20px;
+
+            background: #202840;
+
+            color: #cbd5e1;
+
+            font-size: 10px;
+
+            font-weight: 700;
+        }
+
+        .link {
+            display: inline-block;
+
+            margin-top: 10px;
+
+            color: #67e8f9;
+
+            font-size: 12px;
+
+            font-weight: 700;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .empty {
+            color: #71809f;
+
+            font-size: 13px;
+
+            padding:
+                12px 0;
+        }
+
+        /* =================================================
+           STATUS
+        ================================================= */
+
+        .status-PENDING {
+            color: #fbbf24;
+        }
+
+        .status-ACCEPTED {
+            color: #86efac;
+        }
+
+        .status-REJECTED {
+            color: #fb7185;
+        }
+
+        .status-REGISTERED {
+            color: #86efac;
+        }
+
+        /* =================================================
+           MANAGEMENT CARD
+        ================================================= */
+
+        .manage-card {
+            border:
+                1px solid #3b3f74;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #111827,
+                    #151936
+                );
+        }
+
+        .manage-label {
+            display: inline-block;
+
+            margin-bottom: 8px;
+
+            color: #a78bfa;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+        }
+
+        .manage-actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 8px;
+
+            margin-top: 12px;
+        }
+
+        .small-button {
+            display: inline-block;
+
+            padding:
+                8px 11px;
+
+            border-radius: 8px;
+
+            background: #182036;
+
+            border:
+                1px solid #2b3857;
+
+            color: #cbd5e1;
+
+            font-size: 11px;
+
+            font-weight: 700;
+        }
+
+        .small-button:hover {
+            background: #202b47;
+
+            color: white;
+        }
+
+        /* =================================================
+           FOOTER ACTIONS
+        ================================================= */
+
+        .bottom-actions {
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 10px;
+
+            margin-top: 25px;
+        }
+
+        /* =================================================
+           RESPONSIVE
+        ================================================= */
+
+        @media (max-width: 1000px) {
+
+            .stats {
+                grid-template-columns:
+                    repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                align-items: flex-start;
+
+                gap: 10px;
+
+                padding:
+                    14px 4%;
+
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+        }
+
+        @media (max-width: 500px) {
+
+            .stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .stat {
+                padding: 14px;
+            }
+
+            .stat b {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 11px;
+
+                padding:
+                    8px 9px;
+            }
+
+        }
+
+    
+        .kx-notification-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: #7c3aed;
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="{{ url_for('home') }}"
+    >
+        Kampus<span>X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}class="active"{% endif %}
+        >
+            Home
+        </a>
+
+        <a
+            href="{{ url_for('lost_found') }}"
+            {% if request.endpoint in ['lost_found', 'lost_found_details'] %}class="active"{% endif %}
+        >
+            Lost & Found
+        </a>
+
+        <a
+            href="{{ url_for('societies') }}"
+            {% if request.endpoint in ['societies', 'society_details'] %}class="active"{% endif %}
+        >
+            Societies
+        </a>
+
+        <a
+            href="{{ url_for('events') }}"
+            {% if request.endpoint in ['events', 'event_details'] %}class="active"{% endif %}
+        >
+            Events
+        </a>
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}class="active"{% endif %}
+        >
+            Buy & Sell
+        </a>
+
+        {% if current_user %}
+
+            <a href="{{ url_for('notifications') }}">
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span class="kx-notification-count">
+                        {{ unread_notifications }}
+                    </span>
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <div class="eyebrow">
+        PERSONAL CAMPUS HUB
+    </div>
+
+    <h1>
+        My KampusX
+    </h1>
+
+    <p>
+        Everything you have posted, applied for,
+        registered for, created and manage across
+        KampusX — all in one place.
+    </p>
+
+</section>
+
+
+<!-- =====================================================
+     QUICK ACTIONS
+===================================================== -->
+
+<div class="quick-actions">
+
+    <a
+        class="action-button primary"
+        href="{{ url_for('home') }}"
+    >
+        ← Home
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('lost_found') }}"
+    >
+        + Lost & Found
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('buy_sell') }}"
+    >
+        + Buy & Sell
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('societies') }}"
+    >
+        Browse Societies
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('events') }}"
+    >
+        Browse Events
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('notifications') }}"
+    >
+        Notifications
+        {% if unread_count %}
+            ({{ unread_count }})
+        {% endif %}
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+<div class="stats">
+
+    <div class="stat">
+
+        <b>
+            {{ marketplace_items|length }}
+        </b>
+
+        <span>
+            Marketplace listings
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <b>
+            {{ lost_items|length }}
+        </b>
+
+        <span>
+            Lost & Found posts
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <b>
+            {{ applications|length }}
+        </b>
+
+        <span>
+            Society applications
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <b>
+            {{ registrations|length }}
+        </b>
+
+        <span>
+            Event registrations
+        </span>
+
+    </div>
+
+
+    <div class="stat">
+
+        <b>
+            {{ unread_count }}
+        </b>
+
+        <span>
+            Unread notifications
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MY MARKETPLACE
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        🛒 My Marketplace
+    </h2>
+
+    <p class="section-description">
+        Listings you have created in the campus marketplace.
+    </p>
+
+
+    {% if marketplace_items %}
+
+        <div class="cards">
+
+            {% for item in marketplace_items %}
+
+                <div class="item">
+
+                    <h3>
+                        {{ item.item_name }}
+                    </h3>
+
+                    <span class="badge">
+                        {{ item.status }}
+                    </span>
+
+                    <p class="muted">
+                        ₹{{ '%.2f'|format(item.price) }}
+                        ·
+                        {{ item.category }}
+                        ·
+                        {{ item.location }}
+                    </p>
+
+                    <a
+                        class="link"
+                        href="{{ url_for(
+                            'marketplace_details',
+                            item_id=item.id
+                        ) }}"
+                    >
+                        Open listing →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            You have not posted anything for sale yet.
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     MY LOST & FOUND
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        📦 My Lost & Found
+    </h2>
+
+    <p class="section-description">
+        Lost and found posts created by you.
+    </p>
+
+
+    {% if lost_items %}
+
+        <div class="cards">
+
+            {% for item in lost_items %}
+
+                <div class="item">
+
+                    <h3>
+                        {{ item.item_name }}
+                    </h3>
+
+                    <span class="badge">
+                        {{ item.item_type }}
+                        ·
+                        {{ item.status }}
+                    </span>
+
+                    <p class="muted">
+                        {{ item.location }}
+                        ·
+                        {{ item.date }}
+                    </p>
+
+                    <a
+                        class="link"
+                        href="{{ url_for(
+                            'lost_found_details',
+                            item_id=item.id
+                        ) }}"
+                    >
+                        Open post →
+                    </a>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            You have not created a Lost & Found post yet.
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     SOCIETY APPLICATIONS
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        👥 Society Applications
+    </h2>
+
+    <p class="section-description">
+        Track the societies you have applied to and
+        the status of your applications.
+    </p>
+
+
+    {% if applications %}
+
+        <div class="cards">
+
+            {% for application in applications %}
+
+                {% set society =
+                    application_societies.get(application.id)
+                %}
+
+                <div class="item">
+
+                    <h3>
+                        {{ society.name
+                           if society
+                           else 'Society'
+                        }}
+                    </h3>
+
+                    <span
+                        class="badge status-{{ application.status }}"
+                    >
+                        {{ application.status }}
+                    </span>
+
+                    <p class="muted">
+                        Domains:
+                        {{ application.role }}
+                    </p>
+
+                    {% if application.resume_filename %}
+
+                        <p class="muted">
+                            Resume submitted ✓
+                        </p>
+
+                    {% endif %}
+
+
+                    {% if society %}
+
+                        <a
+                            class="link"
+                            href="{{ url_for(
+                                'society_details',
+                                society_id=society.id
+                            ) }}"
+                        >
+                            View society →
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            You have not applied to a society yet.
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     EVENT REGISTRATIONS
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        🎪 Event Registrations
+    </h2>
+
+    <p class="section-description">
+        Events where you have registered as a participant.
+    </p>
+
+
+    {% if registrations %}
+
+        <div class="cards">
+
+            {% for registration in registrations %}
+
+                {% set event =
+                    registration_events.get(registration.id)
+                %}
+
+                <div class="item">
+
+                    {% if event %}
+
+                        <h3>
+                            {{ event.name }}
+                        </h3>
+
+                        <span
+                            class="badge status-{{ registration.status }}"
+                        >
+                            {{ registration.status }}
+                        </span>
+
+                        <p class="muted">
+                            {{ event.start_date }}
+                            ·
+                            {{ event.venue }}
+                            ·
+                            {{ event.category }}
+                        </p>
+
+                        <a
+                            class="link"
+                            href="{{ url_for(
+                                'event_details',
+                                event_id=event.id
+                            ) }}"
+                        >
+                            Open event →
+                        </a>
+
+                    {% else %}
+
+                        <h3>
+                            Event #{{ registration.event_id }}
+                        </h3>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+            You have not registered for an event yet.
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     MY SOCIETIES
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        🏛️ My Societies
+    </h2>
+
+    <p class="section-description">
+        Societies created and managed by your account.
+    </p>
+
+
+    {% if owned_societies %}
+
+        <div class="cards">
+
+            {% for society in owned_societies %}
+
+                <div class="item manage-card">
+
+                    <div class="manage-label">
+                        SOCIETY OWNER
+                    </div>
+
+                    <h3>
+                        {{ society.name }}
+                    </h3>
+
+                    <span class="badge">
+                        {{ society.recruitment_status }}
+                    </span>
+
+                    <p class="muted">
+                        {{ society.category }}
+                    </p>
+
+                    <p class="muted">
+                        Recruitment deadline:
+                        {{ society.deadline }}
+                    </p>
+
+                    <div class="manage-actions">
+
+                        <a
+                            class="small-button"
+                            href="{{ url_for(
+                                'society_details',
+                                society_id=society.id
+                            ) }}"
+                        >
+                            View Society
+                        </a>
+
+
+                        <a
+                            class="small-button"
+                            href="{{ url_for(
+                                'society_recruitment_dashboard',
+                                society_id=society.id
+                            ) }}"
+                        >
+                            Recruitment Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            You have not created a society yet.
+
+            <br>
+
+            <a
+                class="link"
+                href="{{ url_for('societies') }}"
+            >
+                Explore societies →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     MY EVENTS
+===================================================== -->
+
+<section class="section">
+
+    <h2>
+        🎤 My Events
+    </h2>
+
+    <p class="section-description">
+        Events created or organised through your account.
+    </p>
+
+
+    {% if owned_events %}
+
+        <div class="cards">
+
+            {% for event in owned_events %}
+
+                <div class="item manage-card">
+
+                    <div class="manage-label">
+                        EVENT ORGANISER
+                    </div>
+
+                    <h3>
+                        {{ event.name }}
+                    </h3>
+
+                    <span class="badge">
+                        {{ event.status }}
+                    </span>
+
+                    <p class="muted">
+                        {{ event.start_date }}
+                        ·
+                        {{ event.venue }}
+                    </p>
+
+                    <p class="muted">
+                        Organised by:
+                        {{ event.organizer_name }}
+                    </p>
+
+                    <div class="manage-actions">
+
+                        <a
+                            class="small-button"
+                            href="{{ url_for(
+                                'event_details',
+                                event_id=event.id
+                            ) }}"
+                        >
+                            View Event
+                        </a>
+
+                        <a
+                            class="small-button"
+                            href="{{ url_for('events') }}"
+                        >
+                            Events Dashboard
+                        </a>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty">
+
+            You have not created an event yet.
+
+            <br>
+
+            <a
+                class="link"
+                href="{{ url_for('events') }}"
+            >
+                Explore events →
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+
+<!-- =====================================================
+     BOTTOM ACTIONS
+===================================================== -->
+
+<div class="bottom-actions">
+
+    <a
+        class="action-button"
+        href="{{ url_for('profile') }}"
+    >
+        ← Profile
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('notifications') }}"
+    >
+        🔔 Notifications
+    </a>
+
+    <a
+        class="action-button"
+        href="{{ url_for('home') }}"
+    >
+        KampusX Home
+    </a>
+
+</div>
+
+
+</main>
+
+
+</body>
+
+</html>

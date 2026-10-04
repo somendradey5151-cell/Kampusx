@@ -1,0 +1,2797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KampusX • Events</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background:
+                radial-gradient(circle at 15% 10%, rgba(124, 58, 237, 0.16), transparent 28%),
+                radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.10), transparent 25%),
+                #0b0f1a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+            background: rgba(11,15,26,0.88);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-family: "Outfit", sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255,255,255,0.06);
+        }
+
+        .nav-links a.active {
+            color: white;
+            background: rgba(124,58,237,0.16);
+            border: 1px solid rgba(124,58,237,0.25);
+        }
+
+        /* ================= DEPARTMENT BAR ================= */
+
+        .department-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(17,22,40,0.65);
+            flex-wrap: wrap;
+        }
+
+        .department {
+            padding: 10px 18px;
+            border-radius: 12px;
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.025);
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+        .department:hover {
+            color: white;
+            border-color: rgba(124,58,237,0.4);
+        }
+
+        .department.active {
+            color: white;
+            background: linear-gradient(
+                135deg,
+                rgba(124,58,237,0.25),
+                rgba(34,211,238,0.08)
+            );
+            border-color: rgba(124,58,237,0.45);
+        }
+
+        /* ================= PAGE ================= */
+
+        .container {
+            width: min(1200px, 92%);
+            margin: auto;
+        }
+
+        .hero {
+            padding: 55px 0 35px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            color: #22d3ee;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-family: "Outfit", sans-serif;
+            font-size: clamp(38px, 6vw, 64px);
+            line-height: 1;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 span {
+            color: #7c3aed;
+        }
+
+        .hero p {
+            max-width: 700px;
+            color: #94a3b8;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 26px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn {
+            border: none;
+            background: linear-gradient(
+                135deg,
+                #7c3aed,
+                #6d28d9
+            );
+            color: white;
+            padding: 13px 19px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(124,58,237,0.22);
+            transition: 0.2s;
+        }
+
+        .primary-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-box input {
+            flex: 1;
+            background: #111628;
+            border: 1px solid rgba(255,255,255,0.08);
+            color: white;
+            padding: 14px 16px;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: rgba(124,58,237,0.7);
+        }
+
+        .search-box button {
+            border: none;
+            background: #111628;
+            color: white;
+            padding: 0 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.08);
+            cursor: pointer;
+        }
+
+        /* ================= FILTERS ================= */
+
+        .filter-section {
+            margin-bottom: 28px;
+        }
+
+        .filter-title {
+            font-size: 11px;
+            color: #64748b;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .filters {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            border: 1px solid rgba(255,255,255,0.07);
+            background: rgba(17,22,40,0.8);
+            color: #94a3b8;
+            padding: 9px 13px;
+            border-radius: 10px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-btn:hover {
+            color: white;
+        }
+
+        .filter-btn.active {
+            color: white;
+            background: rgba(124,58,237,0.18);
+            border-color: rgba(124,58,237,0.45);
+        }
+
+        /* ================= EVENT GRID ================= */
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 35px 0 16px;
+        }
+
+        .section-heading h2 {
+            font-family: "Outfit", sans-serif;
+            font-size: 24px;
+        }
+
+        .section-heading span {
+            color: #64748b;
+            font-size: 12px;
+        }
+
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(290px, 1fr)
+            );
+            gap: 18px;
+            padding-bottom: 60px;
+        }
+
+        .event-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(17,22,40,0.96),
+                    rgba(11,15,26,0.96)
+                );
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.25s;
+        }
+
+        .event-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(124,58,237,0.42);
+            box-shadow:
+                0 20px 45px rgba(0,0,0,0.28),
+                0 0 35px rgba(124,58,237,0.08);
+        }
+
+        .event-card::before {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            background: rgba(124,58,237,0.08);
+            filter: blur(45px);
+            border-radius: 50%;
+            right: -50px;
+            top: -50px;
+        }
+
+        .event-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .badge {
+            display: inline-flex;
+            padding: 6px 9px;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            background: rgba(34,211,238,0.10);
+            color: #22d3ee;
+            border: 1px solid rgba(34,211,238,0.15);
+        }
+
+        .status-badge {
+            font-size: 10px;
+            color: #86efac;
+            background: rgba(34,197,94,0.09);
+            border: 1px solid rgba(34,197,94,0.15);
+            padding: 6px 9px;
+            border-radius: 8px;
+        }
+
+        .event-card h3 {
+            font-family: "Outfit", sans-serif;
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .event-description {
+            color: #94a3b8;
+            font-size: 13px;
+            line-height: 1.6;
+            min-height: 62px;
+        }
+
+        .event-divider {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin: 17px 0;
+        }
+
+        .event-info {
+            display: grid;
+            gap: 9px;
+        }
+
+        .info-row {
+            display: flex;
+            gap: 9px;
+            color: #cbd5e1;
+            font-size: 12px;
+        }
+
+        .info-icon {
+            width: 18px;
+            flex-shrink: 0;
+        }
+
+        .organizer {
+            color: #a78bfa;
+            font-weight: 700;
+        }
+
+        .fest-box {
+            background: rgba(124,58,237,0.08);
+            border: 1px solid rgba(124,58,237,0.16);
+            padding: 10px;
+            border-radius: 10px;
+            margin-top: 14px;
+        }
+
+        .fest-box strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .fest-box small {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .guest-box {
+            margin-top: 14px;
+            padding: 11px;
+            border-left: 2px solid #22d3ee;
+            background: rgba(34,211,238,0.045);
+        }
+
+        .guest-box strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 3px;
+        }
+
+        .guest-box span {
+            color: #94a3b8;
+            font-size: 11px;
+        }
+
+        .event-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 18px;
+        }
+
+        .event-actions a {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(255,255,255,0.05);
+            color: #cbd5e1;
+        }
+
+        .event-actions a:hover {
+            background: rgba(124,58,237,0.15);
+            color: white;
+        }
+
+        .event-payment-box {
+            margin-top: 16px;
+            padding: 14px;
+            border: 1px solid rgba(34,211,238,0.18);
+            border-radius: 12px;
+            background: rgba(34,211,238,0.05);
+        }
+
+        .event-payment-box strong {
+            display: block;
+            color: #e2e8f0;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .event-payment-box p {
+            margin: 0 0 10px;
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .event-payment-box a {
+            display: block;
+            margin-top: 10px;
+            color: #67e8f9;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .payment-qr {
+            display: block;
+            width: min(230px, 100%);
+            max-height: 280px;
+            object-fit: contain;
+            margin: 12px auto;
+            padding: 8px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        /* ================= EMPTY ================= */
+
+        .empty-state {
+            padding: 70px 20px;
+            text-align: center;
+            border: 1px dashed rgba(255,255,255,0.10);
+            border-radius: 18px;
+            color: #64748b;
+        }
+
+        .empty-state .icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            color: #cbd5e1;
+            margin-bottom: 6px;
+        }
+
+        /* ================= MODAL ================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.72);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 100;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            width: min(850px, 100%);
+            max-height: 92vh;
+            overflow-y: auto;
+            background: #111628;
+            border: 1px solid rgba(255,255,255,0.10);
+            border-radius: 20px;
+            box-shadow:
+                0 30px 100px rgba(0,0,0,0.55),
+                0 0 50px rgba(124,58,237,0.08);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 24px;
+            border-bottom: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .modal-header h2 {
+            font-family: "Outfit", sans-serif;
+            font-size: 24px;
+        }
+
+        .close-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.04);
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .form-section {
+            margin-bottom: 26px;
+        }
+
+        .form-section-title {
+            font-family: "Outfit", sans-serif;
+            font-size: 17px;
+            margin-bottom: 14px;
+            color: #e2e8f0;
+        }
+
+        .form-section-title span {
+            color: #7c3aed;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .field.full {
+            grid-column: 1 / -1;
+        }
+
+        .field label {
+            font-size: 11px;
+            color: #94a3b8;
+            font-weight: 700;
+        }
+
+        .field input,
+        .field select,
+        .field textarea {
+            width: 100%;
+            background: #0b0f1a;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.09);
+            border-radius: 10px;
+            padding: 12px;
+            outline: none;
+            font-size: 13px;
+        }
+
+        .field input:focus,
+        .field select:focus,
+        .field textarea:focus {
+            border-color: rgba(124,58,237,0.65);
+        }
+
+        .field textarea {
+            min-height: 95px;
+            resize: vertical;
+        }
+
+        .hint {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .toggle-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .toggle-option {
+            position: relative;
+        }
+
+        .toggle-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .toggle-option label {
+            display: block;
+            padding: 10px 14px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.03);
+            color: #94a3b8;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .toggle-option input:checked + label {
+            color: white;
+            background: rgba(124,58,237,0.17);
+            border-color: rgba(124,58,237,0.5);
+        }
+
+        .conditional-box {
+            display: none;
+            margin-top: 14px;
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(124,58,237,0.05);
+            border: 1px solid rgba(124,58,237,0.12);
+        }
+
+        .conditional-box.show {
+            display: block;
+        }
+
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            padding-top: 8px;
+        }
+
+        .secondary-btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.09);
+            background: rgba(255,255,255,0.04);
+            color: #cbd5e1;
+            cursor: pointer;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+                padding: 0 4%;
+            }
+
+            .nav-links a {
+                padding: 8px;
+                font-size: 11px;
+            }
+
+            .hero {
+                padding-top: 38px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .field.full {
+                grid-column: auto;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                padding: 12px;
+            }
+        }
+
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        Kampus<span>X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('lost_found') }}">
+            Lost & Found
+        </a>
+
+        <a href="{{ url_for('societies') }}">
+            Societies
+        </a>
+
+        <a href="{{ url_for('events') }}" class="active">
+            Events
+        </a>
+
+        <a href="{{ url_for('buy_sell') }}">
+            Buy & Sell
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     DEPARTMENT BAR
+===================================================== -->
+
+<div class="department-bar">
+
+    <a
+        href="{{ url_for('lost_found') }}"
+        class="department"
+    >
+        📦 Lost & Found
+    </a>
+
+    <a
+        href="{{ url_for('societies') }}"
+        class="department"
+    >
+        👥 Societies & Recruitment
+    </a>
+
+    <a
+        href="{{ url_for('events') }}"
+        class="department active"
+    >
+        🎪 Events & Activities
+    </a>
+
+    <a
+        href="{{ url_for('buy_sell') }}"
+        class="department"
+    >
+        🛒 Buy & Sell
+    </a>
+
+</div>
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✦ CAMPUS LIFE
+        </div>
+
+        <h1>
+            What's happening<br>
+            <span>around campus?</span>
+        </h1>
+
+        <p>
+            Discover college fests, society workshops,
+            cultural programs, competitions, guest sessions,
+            social drives and everything happening around
+            your campus.
+        </p>
+
+        <div class="hero-actions">
+
+            <button
+                type="button"
+                class="primary-btn"
+                onclick="openEventModal()"
+            >
+                + Create Event
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         SEARCH
+    ================================================= -->
+
+    <form
+        method="GET"
+        action="{{ url_for('events') }}"
+        class="search-box"
+    >
+
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search events, workshops, fests, performances..."
+        >
+
+        <button type="submit">
+            🔎 Search
+        </button>
+
+    </form>
+
+
+    <!-- =================================================
+         CATEGORY FILTER
+    ================================================= -->
+
+    <div class="filter-section">
+
+        <div class="filter-title">
+            Event Type
+        </div>
+
+        <div class="filters">
+
+            <a
+                href="{{ url_for('events', search=search, category='ALL', status=status) }}"
+                class="filter-btn {% if category == 'ALL' %}active{% endif %}"
+            >
+                ALL
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='FEST', status=status) }}"
+                class="filter-btn {% if category == 'FEST' %}active{% endif %}"
+            >
+                🎪 FEST
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='WORKSHOP', status=status) }}"
+                class="filter-btn {% if category == 'WORKSHOP' %}active{% endif %}"
+            >
+                🧑‍🏫 WORKSHOP
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='CULTURAL', status=status) }}"
+                class="filter-btn {% if category == 'CULTURAL' %}active{% endif %}"
+            >
+                🎭 CULTURAL
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='COMPETITION', status=status) }}"
+                class="filter-btn {% if category == 'COMPETITION' %}active{% endif %}"
+            >
+                🏆 COMPETITION
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='SOCIAL', status=status) }}"
+                class="filter-btn {% if category == 'SOCIAL' %}active{% endif %}"
+            >
+                🌱 SOCIAL
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='SEMINAR', status=status) }}"
+                class="filter-btn {% if category == 'SEMINAR' %}active{% endif %}"
+            >
+                🎤 SEMINAR
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='SPORTS', status=status) }}"
+                class="filter-btn {% if category == 'SPORTS' %}active{% endif %}"
+            >
+                ⚽ SPORTS
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category='OTHER', status=status) }}"
+                class="filter-btn {% if category == 'OTHER' %}active{% endif %}"
+            >
+                ✦ OTHER
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         STATUS FILTER
+    ================================================= -->
+
+    <div class="filter-section">
+
+        <div class="filter-title">
+            Status
+        </div>
+
+        <div class="filters">
+
+            <a
+                href="{{ url_for('events', search=search, category=category, status='ALL') }}"
+                class="filter-btn {% if status == 'ALL' %}active{% endif %}"
+            >
+                ALL
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category=category, status='UPCOMING') }}"
+                class="filter-btn {% if status == 'UPCOMING' %}active{% endif %}"
+            >
+                🟢 UPCOMING
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category=category, status='ONGOING') }}"
+                class="filter-btn {% if status == 'ONGOING' %}active{% endif %}"
+            >
+                🔵 ONGOING
+            </a>
+
+            <a
+                href="{{ url_for('events', search=search, category=category, status='COMPLETED') }}"
+                class="filter-btn {% if status == 'COMPLETED' %}active{% endif %}"
+            >
+                ⚪ COMPLETED
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         EVENTS
+    ================================================= -->
+
+    <div class="section-heading">
+
+        <h2>
+            Upcoming on Campus
+        </h2>
+
+        <span>
+            {{ events|length }} event(s)
+        </span>
+
+    </div>
+
+
+    {% if events %}
+
+    <div class="event-grid">
+
+        {% for event in events %}
+
+        <article class="event-card">
+
+            <div class="event-top">
+
+                <span class="badge">
+                    {{ event.category }}
+                </span>
+
+                <span class="status-badge">
+                    {{ event.status }}
+                </span>
+
+            </div>
+
+
+            <h3>
+                {{ event.name }}
+            </h3>
+
+
+            <p class="event-description">
+                {{ event.description }}
+            </p>
+
+
+            <!-- FEST INFORMATION -->
+
+            {% if event.fest_name %}
+
+            <div class="fest-box">
+
+                <strong>
+                    🎪 {{ event.fest_name }}
+                </strong>
+
+                <small>
+
+                    {% if event.day %}
+                        {{ event.day }}
+                    {% endif %}
+
+                    {% if event.program_type %}
+                        • {{ event.program_type }}
+                    {% endif %}
+
+                </small>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- GUEST -->
+
+            {% if event.guest_name %}
+
+            <div class="guest-box">
+
+                <strong>
+                    ⭐ {{ event.guest_name }}
+                </strong>
+
+                {% if event.guest_designation %}
+
+                <span>
+                    {{ event.guest_designation }}
+                </span>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+
+            <div class="event-divider"></div>
+
+
+            <!-- EVENT INFO -->
+
+            <div class="event-info">
+
+                <div class="info-row">
+                    <span class="info-icon">📅</span>
+
+                    <span>
+                        {{ event.start_date }}
+
+                        {% if event.end_date != event.start_date %}
+                            → {{ event.end_date }}
+                        {% endif %}
+                    </span>
+                </div>
+
+
+                <div class="info-row">
+                    <span class="info-icon">⏰</span>
+
+                    <span>
+                        {{ event.start_time }}
+                        -
+                        {{ event.end_time }}
+                    </span>
+                </div>
+
+
+                <div class="info-row">
+                    <span class="info-icon">📍</span>
+
+                    <span>
+                        {{ event.venue }}
+
+                        {% if event.location_details %}
+                            • {{ event.location_details }}
+                        {% endif %}
+                    </span>
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-icon">
+                        👥
+                    </span>
+
+                    <span class="organizer">
+
+                        {% if event.society_id %}
+                            {{ event.organizer_name }}
+                        {% else %}
+                            {{ event.organizer_name }}
+                        {% endif %}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            {% if event.payment_method == "GOOGLE_FORM" %}
+
+            <div class="event-payment-box">
+
+                <strong>
+                    💳 Registration through Google Form
+                </strong>
+
+                {% if event.payment_link %}
+
+                <a
+                    href="{{ event.payment_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Open Registration Form →
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% elif event.payment_method == "PAYMENT_SCANNER" %}
+
+            <div class="event-payment-box">
+
+                <strong>
+                    💰 Payment Required
+                </strong>
+
+                <p>
+                    Scan the organiser's QR code to make payment.
+                    Payment is made directly to the organiser.
+                </p>
+
+                {% if event.payment_scanner_filename %}
+
+                <img
+                    src="{{ url_for(
+                        'event_payment_scanner',
+                        filename=event.payment_scanner_filename
+                    ) }}"
+                    alt="Event payment QR code"
+                    class="payment-qr"
+                >
+
+                {% endif %}
+
+                {% if event.payment_link %}
+
+                <a
+                    href="{{ event.payment_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Submit Registration Details →
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+
+            {% if event.registration_required %}
+
+            <div class="event-actions">
+
+                {% if event.registration_link %}
+
+                <a
+                    href="{{ event.registration_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    📝 Register
+                </a>
+
+                {% else %}
+
+                <a href="#">
+                    📝 Registration
+                </a>
+
+                {% endif %}
+
+            </div>
+
+            {% endif %}
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div class="icon">
+            🎪
+        </div>
+
+        <h3>
+            No events found
+        </h3>
+
+        <p>
+            Nothing matches your current filters.
+            Try another search or create the first event.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</main>
+
+
+<!-- =====================================================
+     CREATE EVENT MODAL
+===================================================== -->
+
+<div
+    class="modal-overlay"
+    id="eventModal"
+    onclick="closeOutside(event)"
+>
+
+    <div class="modal">
+
+        <div class="modal-header">
+
+            <h2>
+                Create Campus Event
+            </h2>
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeEventModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <!-- =================================================
+             IMPORTANT:
+             THIS IS THE ONLY POST FORM ON THIS PAGE.
+             CSRF TOKEN MUST BE INSIDE THIS FORM.
+        ================================================== -->
+
+        <form
+            method="POST"
+            action="{{ url_for('events') }}"
+            class="modal-body"
+            enctype="multipart/form-data"
+            onsubmit="return validateEventDates()"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <!-- =========================================
+                 BASIC INFORMATION
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>01</span>
+                    Basic Information
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field full">
+
+                        <label>
+                            Event Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="e.g. AI & Machine Learning Workshop"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Event Type *
+                        </label>
+
+                        <select
+                            name="category"
+                            required
+                        >
+
+                            <option value="">
+                                Select category
+                            </option>
+
+                            <option value="FEST">
+                                🎪 College Fest
+                            </option>
+
+                            <option value="WORKSHOP">
+                                🧑‍🏫 Workshop
+                            </option>
+
+                            <option value="CULTURAL">
+                                🎭 Cultural
+                            </option>
+
+                            <option value="COMPETITION">
+                                🏆 Competition
+                            </option>
+
+                            <option value="SOCIAL">
+                                🌱 Social / Community
+                            </option>
+
+                            <option value="SEMINAR">
+                                🎤 Seminar / Guest Session
+                            </option>
+
+                            <option value="SPORTS">
+                                ⚽ Sports
+                            </option>
+
+                            <option value="OTHER">
+                                ✦ Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Program Type
+                        </label>
+
+                        <input
+                            type="text"
+                            name="program_type"
+                            placeholder="e.g. Star Guest / DJ Night / Workshop"
+                        >
+
+                    </div>
+
+
+                    <div class="field full">
+
+                        <label>
+                            Description *
+                        </label>
+
+                        <textarea
+                            name="description"
+                            placeholder="Tell students what this event is about..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 ORGANIZER
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>02</span>
+                    Organizer
+                </div>
+
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Organizer Type *
+                        </label>
+
+                        <select
+                            name="organizer_type"
+                            id="organizerType"
+                            required
+                            onchange="toggleOrganizer()"
+                        >
+
+                            <option value="">
+                                Select organizer
+                            </option>
+
+                            <option value="SOCIETY">
+                                Society
+                            </option>
+
+                            <option value="COLLEGE">
+                                College / University
+                            </option>
+
+                            <option value="DEPARTMENT">
+                                Department
+                            </option>
+
+                            <option value="STUDENT_ORGANIZATION">
+                                Student Organization
+                            </option>
+
+                            <option value="EXTERNAL">
+                                External Organization
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div
+                        class="field"
+                        id="societyField"
+                    >
+
+                        <label>
+                            Organizing Society
+                        </label>
+
+                        <select
+                            name="society_id"
+                            id="societyId"
+                            onchange="updateOrganizerName()"
+                        >
+
+                            <option value="">
+                                Select society
+                            </option>
+
+                            {% for society in societies %}
+
+                            <option
+                                value="{{ society.id }}"
+                                data-name="{{ society.name }}"
+                            >
+                                {{ society.name }}
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Organizer Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="organizer_name"
+                            id="organizerName"
+                            placeholder="e.g. Photography Society"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 FEST DETAILS
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>03</span>
+                    Fest / Program Details
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Fest Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="fest_name"
+                            placeholder="e.g. KIIT FEST 2026"
+                        >
+
+                        <span class="hint">
+                            Leave empty for normal events.
+                        </span>
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Day / Session
+                        </label>
+
+                        <input
+                            type="text"
+                            name="day"
+                            placeholder="e.g. Day 2"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 DATE & TIME
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>04</span>
+                    Date & Time
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Start Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            name="start_date"
+                            id="eventStartDate"
+                            required
+                            onchange="updateEventDateLimits()"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            End Date *
+                        </label>
+
+                        <input
+                            type="date"
+                            name="end_date"
+                            id="eventEndDate"
+                            required
+                            onchange="updateEventDateLimits()"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Start Time *
+                        </label>
+
+                        <input
+                            type="time"
+                            name="start_time"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            End Time *
+                        </label>
+
+                        <input
+                            type="time"
+                            name="end_time"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 LOCATION
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>05</span>
+                    Location
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Venue *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="venue"
+                            placeholder="e.g. Auditorium"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Location Details
+                        </label>
+
+                        <input
+                            type="text"
+                            name="location_details"
+                            placeholder="e.g. Block 7, Room 203"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 GUEST
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>06</span>
+                    Guest / Speaker
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field">
+
+                        <label>
+                            Guest / Speaker Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="guest_name"
+                            placeholder="Optional"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            Designation
+                        </label>
+
+                        <input
+                            type="text"
+                            name="guest_designation"
+                            placeholder="e.g. Singer / CEO / Actor"
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 REGISTRATION
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>07</span>
+                    Registration
+                </div>
+
+
+                <div class="toggle-row">
+
+                    <div class="toggle-option">
+
+                        <input
+                            type="radio"
+                            name="registration_required"
+                            value="YES"
+                            id="regYes"
+                            onchange="toggleRegistration()"
+                        >
+
+                        <label for="regYes">
+                            📝 Registration Required
+                        </label>
+
+                    </div>
+
+
+                    <div class="toggle-option">
+
+                        <input
+                            type="radio"
+                            name="registration_required"
+                            value="NO"
+                            id="regNo"
+                            checked
+                            onchange="toggleRegistration()"
+                        >
+
+                        <label for="regNo">
+                            👀 No Registration
+                        </label>
+
+                    </div>
+
+                </div>
+
+
+                <div
+                    class="conditional-box"
+                    id="registrationBox"
+                >
+
+                    <div class="form-grid">
+
+                        <div class="field">
+
+                            <label>
+                                Registration Link
+                            </label>
+
+                            <input
+                                type="text"
+                                name="registration_link"
+                                placeholder="https://..."
+                            >
+
+                        </div>
+
+
+                        <div class="field">
+
+                            <label>
+                                Registration Deadline
+                            </label>
+
+                            <input
+                                type="date"
+                                name="registration_deadline"
+                                id="registrationDeadline"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 PAYMENT / EXTERNAL REGISTRATION
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>08</span>
+                    Payment / External Registration
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field full">
+
+                        <label>
+                            How should students register / pay?
+                        </label>
+
+                        <select
+                            name="payment_method"
+                            id="paymentMethod"
+                            onchange="togglePaymentMethod()"
+                        >
+
+                            <option value="NONE">
+                                Free / Use KampusX Registration
+                            </option>
+
+                            <option value="GOOGLE_FORM">
+                                Google Form
+                            </option>
+
+                            <option value="PAYMENT_SCANNER">
+                                Payment Scanner / QR
+                            </option>
+
+                        </select>
+
+                        <span class="hint">
+                            If the organiser collects payment outside KampusX,
+                            choose Payment Scanner or Google Form. KampusX
+                            will not process or store payment credentials.
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="field full"
+                        id="googleFormPaymentField"
+                        style="display:none;"
+                    >
+
+                        <label>
+                            Google Form Link *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="payment_link"
+                            id="paymentLink"
+                            placeholder="https://forms.google.com/..."
+                        >
+
+                        <span class="hint">
+                            Students will be sent to this form.
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="field full"
+                        id="paymentScannerField"
+                        style="display:none;"
+                    >
+
+                        <label>
+                            Payment Scanner / QR Image *
+                        </label>
+
+                        <input
+                            type="file"
+                            name="payment_scanner"
+                            id="paymentScanner"
+                            accept=".jpg,.jpeg,.png,.webp"
+                        >
+
+                        <span class="hint">
+                            Upload the organiser's UPI / payment QR image.
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="field full"
+                        id="scannerFormField"
+                        style="display:none;"
+                    >
+
+                        <label>
+                            Registration Google Form Link
+                            <span class="hint">(Optional)</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            name="scanner_registration_link"
+                            id="scannerRegistrationLink"
+                            placeholder="https://forms.google.com/..."
+                        >
+
+                        <span class="hint">
+                            Recommended if students should submit their details
+                            after making the external payment.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 CONTACT
+            ========================================== -->
+
+            <div class="form-section">
+
+                <div class="form-section-title">
+                    <span>09</span>
+                    Contact
+                </div>
+
+                <div class="form-grid">
+
+                    <div class="field full">
+
+                        <label>
+                            Contact Information *
+                        </label>
+
+                        <input
+                            type="text"
+                            name="contact"
+                            placeholder="Email / Phone / Society Contact"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 FOOTER
+            ========================================== -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="closeEventModal()"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    type="submit"
+                    class="primary-btn"
+                >
+                    Publish Event 🚀
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    const eventModal =
+        document.getElementById("eventModal");
+
+
+    function openEventModal() {
+
+        eventModal.classList.add("show");
+
+        document.body.style.overflow = "hidden";
+    }
+
+
+    function closeEventModal() {
+
+        eventModal.classList.remove("show");
+
+        document.body.style.overflow = "";
+    }
+
+
+    function closeOutside(event) {
+
+        if (event.target === eventModal) {
+            closeEventModal();
+        }
+
+    }
+
+
+    /* ================================================
+       ORGANIZER
+    ================================================= */
+
+    function toggleOrganizer() {
+
+        const type =
+            document.getElementById("organizerType").value;
+
+        const societyField =
+            document.getElementById("societyField");
+
+        if (type === "SOCIETY") {
+
+            societyField.style.display = "flex";
+
+        } else {
+
+            societyField.style.display = "none";
+
+            document.getElementById("societyId").value = "";
+
+        }
+
+    }
+
+
+    function updateOrganizerName() {
+
+        const select =
+            document.getElementById("societyId");
+
+        const selectedOption =
+            select.options[select.selectedIndex];
+
+        const societyName =
+            selectedOption.getAttribute("data-name");
+
+        if (societyName) {
+
+            document.getElementById(
+                "organizerName"
+            ).value = societyName;
+
+        }
+
+    }
+
+
+    /* ================================================
+       REGISTRATION
+    ================================================= */
+
+    function toggleRegistration() {
+
+        const yes =
+            document.getElementById("regYes").checked;
+
+        const box =
+            document.getElementById("registrationBox");
+
+        if (yes) {
+
+            box.classList.add("show");
+
+        } else {
+
+            box.classList.remove("show");
+
+        }
+
+    }
+
+
+    /* ================================================
+       PAYMENT / EXTERNAL REGISTRATION
+    ================================================= */
+
+    function togglePaymentMethod() {
+
+        const method =
+            document.getElementById("paymentMethod").value;
+
+        const googleFormField =
+            document.getElementById("googleFormPaymentField");
+
+        const scannerField =
+            document.getElementById("paymentScannerField");
+
+        const scannerFormField =
+            document.getElementById("scannerFormField");
+
+        const paymentLink =
+            document.getElementById("paymentLink");
+
+        const paymentScanner =
+            document.getElementById("paymentScanner");
+
+        googleFormField.style.display = "none";
+        scannerField.style.display = "none";
+        scannerFormField.style.display = "none";
+
+        paymentLink.required = false;
+        paymentScanner.required = false;
+
+        if (method === "GOOGLE_FORM") {
+
+            googleFormField.style.display = "block";
+            paymentLink.required = true;
+
+        }
+
+        if (method === "PAYMENT_SCANNER") {
+
+            scannerField.style.display = "block";
+            scannerFormField.style.display = "block";
+            paymentScanner.required = true;
+
+        }
+
+    }
+
+
+    /* ================================================
+       EVENT DATE LIMITS & VALIDATION
+    ================================================= */
+
+    function getTodayDate() {
+
+        const today = new Date();
+
+        const year = today.getFullYear();
+
+        const month = String(
+            today.getMonth() + 1
+        ).padStart(2, "0");
+
+        const day = String(
+            today.getDate()
+        ).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+
+    function updateEventDateLimits() {
+
+        const startInput =
+            document.getElementById("eventStartDate");
+
+        const endInput =
+            document.getElementById("eventEndDate");
+
+        const deadlineInput =
+            document.getElementById("registrationDeadline");
+
+        if (!startInput || !endInput || !deadlineInput) {
+            return;
+        }
+
+        const today = getTodayDate();
+
+        startInput.min = today;
+        endInput.min = startInput.value || today;
+        deadlineInput.min = today;
+
+        if (startInput.value) {
+            endInput.min = startInput.value;
+        }
+
+        if (startInput.value) {
+            deadlineInput.max = startInput.value;
+        } else {
+            deadlineInput.removeAttribute("max");
+        }
+
+        if (endInput.value && endInput.value < endInput.min) {
+            endInput.value = "";
+        }
+
+        if (
+            deadlineInput.value &&
+            deadlineInput.max &&
+            deadlineInput.value > deadlineInput.max
+        ) {
+            deadlineInput.value = "";
+        }
+
+    }
+
+
+    function validateEventDates() {
+
+        const startInput =
+            document.getElementById("eventStartDate");
+
+        const endInput =
+            document.getElementById("eventEndDate");
+
+        const deadlineInput =
+            document.getElementById("registrationDeadline");
+
+        if (!startInput || !endInput || !deadlineInput) {
+            return true;
+        }
+
+        const today = getTodayDate();
+
+        const start = startInput.value;
+        const end = endInput.value;
+        const deadline = deadlineInput.value;
+
+        if (!start || !end) {
+
+            alert(
+                "Please provide both event start and end dates."
+            );
+
+            return false;
+        }
+
+        if (start < today) {
+
+            alert(
+                "Event start date cannot be in the past."
+            );
+
+            return false;
+        }
+
+        if (end < start) {
+
+            alert(
+                "Event end date cannot be before the start date."
+            );
+
+            return false;
+        }
+
+        if (deadline && deadline > start) {
+
+            alert(
+                "Registration deadline cannot be after the event start date."
+            );
+
+            return false;
+        }
+
+        if (deadline && deadline < today) {
+
+            alert(
+                "Registration deadline cannot be in the past."
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+
+    /* ================================================
+       ESCAPE KEY
+    ================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (event.key === "Escape") {
+                closeEventModal();
+            }
+
+        }
+    );
+
+
+    /* ================================================
+       INITIAL STATE
+    ================================================= */
+
+    toggleOrganizer();
+
+    toggleRegistration();
+
+    togglePaymentMethod();
+
+    updateEventDateLimits();
+
+</script>
+
+</body>
+</html>

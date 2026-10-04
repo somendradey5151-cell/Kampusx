@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KampusX - Societies</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(124, 58, 237, 0.14),
+                    transparent 35%
+                ),
+                #0b0f1a;
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ================================================= */
+        /* NAVBAR */
+        /* ================================================= */
+
+        .navbar {
+
+            height: 70px;
+
+            background: rgba(
+                17,
+                22,
+                40,
+                0.96
+            );
+
+            border-bottom: 1px solid #29324f;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 40px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+        .logo {
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            color: #22d3ee;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 8px;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: #aab3cc;
+
+            padding: 10px 13px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-links a:hover {
+
+            background: #202840;
+
+            color: white;
+
+        }
+
+
+        /* ================================================= */
+        /* DEPARTMENT BAR */
+        /* ================================================= */
+
+        .department-bar {
+
+            width: 100%;
+
+            border-bottom: 1px solid #252c45;
+
+            background: #0e1322;
+
+            padding: 12px 40px;
+
+            display: flex;
+
+            gap: 10px;
+
+            overflow-x: auto;
+
+        }
+
+
+        .department-bar a {
+
+            text-decoration: none;
+
+            color: #8d98b2;
+
+            background: #151b2e;
+
+            border: 1px solid #29324f;
+
+            padding: 9px 15px;
+
+            border-radius: 8px;
+
+            font-size: 13px;
+
+            white-space: nowrap;
+
+        }
+
+
+        .department-bar a:hover {
+
+            color: white;
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .department-bar .active {
+
+            color: white;
+
+            background: #261b48;
+
+            border-color: #7c3aed;
+
+        }
+
+
+        /* ================================================= */
+        /* MAIN */
+        /* ================================================= */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1250px;
+
+            margin: auto;
+
+        }
+
+
+        /* ================================================= */
+        /* HERO */
+        /* ================================================= */
+
+        .hero {
+
+            padding: 55px 0 35px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size: 42px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: #7c3aed;
+
+        }
+
+
+        .hero p {
+
+            color: #8993ae;
+
+            max-width: 650px;
+
+            line-height: 1.7;
+
+        }
+
+
+        .hero-actions {
+
+            margin-top: 25px;
+
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .primary-btn {
+
+            background: #7c3aed;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 18px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+        }
+
+
+        .primary-btn:hover {
+
+            background: #6d28d9;
+
+        }
+
+
+        /* ================================================= */
+        /* SEARCH */
+        /* ================================================= */
+
+        .toolbar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .search-box {
+
+            flex: 1;
+
+            min-width: 250px;
+
+        }
+
+
+        .search-box form {
+
+            display: flex;
+
+        }
+
+
+        .search-box input {
+
+            flex: 1;
+
+            background: #111628;
+
+            border: 1px solid #303a59;
+
+            color: white;
+
+            padding: 12px;
+
+            border-radius: 9px 0 0 9px;
+
+            outline: none;
+
+        }
+
+
+        .search-box button {
+
+            border: none;
+
+            background: #202840;
+
+            color: white;
+
+            padding: 0 17px;
+
+            border-radius: 0 9px 9px 0;
+
+            cursor: pointer;
+
+        }
+
+
+        /* ================================================= */
+        /* FILTERS */
+        /* ================================================= */
+
+        .filters {
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .filters a {
+
+            text-decoration: none;
+
+            color: #8f99b1;
+
+            border: 1px solid #29324f;
+
+            background: #111628;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            font-size: 12px;
+
+        }
+
+
+        .filters a:hover {
+
+            color: white;
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .filters .active {
+
+            color: white;
+
+            background: #39206e;
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .filter-heading {
+
+            color: #65708a;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            margin-right: 3px;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+
+        /* ================================================= */
+        /* SOCIETY GRID */
+        /* ================================================= */
+
+        .society-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fit,
+                    minmax(290px, 1fr)
+                );
+
+            gap: 18px;
+
+            padding-bottom: 60px;
+
+        }
+
+
+        .society-card {
+
+            background: #111628;
+
+            border: 1px solid #29324f;
+
+            border-radius: 17px;
+
+            padding: 23px;
+
+            transition: 0.25s;
+
+            position: relative;
+
+            overflow: hidden;
+
+        }
+
+
+        .society-card:hover {
+
+            transform: translateY(-5px);
+
+            border-color: #7c3aed;
+
+            box-shadow:
+                0 15px 40px
+                rgba(
+                    124,
+                    58,
+                    237,
+                    0.12
+                );
+
+        }
+
+
+        .card-top {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            justify-content: space-between;
+
+            gap: 10px;
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .society-icon {
+
+            width: 52px;
+
+            height: 52px;
+
+            border-radius: 13px;
+
+            background:
+                rgba(
+                    124,
+                    58,
+                    237,
+                    0.16
+                );
+
+            border: 1px solid #493080;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 24px;
+
+        }
+
+
+        .status {
+
+            font-size: 10px;
+
+            padding: 6px 9px;
+
+            border-radius: 7px;
+
+            font-weight: bold;
+
+        }
+
+
+        .open {
+
+            color: #4ade80;
+
+            background: #12351f;
+
+            border: 1px solid #205e36;
+
+        }
+
+
+        .closed {
+
+            color: #f87171;
+
+            background: #3a1b20;
+
+            border: 1px solid #6b2730;
+
+        }
+
+
+        .society-card h3 {
+
+            font-size: 21px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .category {
+
+            color: #22d3ee;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .description {
+
+            color: #8993ae;
+
+            font-size: 13px;
+
+            line-height: 1.6;
+
+            min-height: 63px;
+
+        }
+
+
+        .domains-title {
+
+            font-size: 11px;
+
+            color: #69748e;
+
+            margin-top: 17px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .domains {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+        }
+
+
+        .domain {
+
+            background: #1b2238;
+
+            border: 1px solid #303a59;
+
+            color: #bdc6da;
+
+            padding: 6px 8px;
+
+            border-radius: 6px;
+
+            font-size: 11px;
+
+        }
+
+
+        .card-bottom {
+
+            margin-top: 20px;
+
+            padding-top: 15px;
+
+            border-top: 1px solid #252c45;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 10px;
+
+        }
+
+
+        .deadline {
+
+            color: #facc15;
+
+            font-size: 11px;
+
+        }
+
+
+        .card-buttons {
+
+            display: flex;
+
+            gap: 7px;
+
+        }
+
+
+        .card-buttons a {
+
+            text-decoration: none;
+
+            padding: 8px 10px;
+
+            border-radius: 7px;
+
+            font-size: 11px;
+
+            font-weight: bold;
+
+        }
+
+
+        .apply-btn {
+
+            background: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        .manage-btn {
+
+            background: #202840;
+
+            border: 1px solid #394568;
+
+            color: #67e8f9;
+
+        }
+
+
+        .apply-btn:hover {
+
+            background: #6d28d9;
+
+        }
+
+
+        .manage-btn:hover {
+
+            border-color: #22d3ee;
+
+        }
+
+
+        .contact {
+
+            color: #6f7a94;
+
+            font-size: 10px;
+
+            margin-top: 9px;
+
+        }
+
+
+        /* ================================================= */
+        /* EMPTY STATE */
+        /* ================================================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            border: 1px dashed #303a59;
+
+            border-radius: 15px;
+
+            color: #717d98;
+
+        }
+
+
+        /* ================================================= */
+        /* MODAL */
+        /* ================================================= */
+
+        .modal {
+
+            position: fixed;
+
+            inset: 0;
+
+            background: rgba(
+                0,
+                0,
+                0,
+                0.72
+            );
+
+            backdrop-filter: blur(6px);
+
+            display: none;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 20px;
+
+            z-index: 200;
+
+        }
+
+
+        .modal.show {
+
+            display: flex;
+
+        }
+
+
+        .modal-box {
+
+            width: 100%;
+
+            max-width: 620px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            background: #111628;
+
+            border: 1px solid #394568;
+
+            border-radius: 18px;
+
+            padding: 27px;
+
+            box-shadow:
+                0 25px 80px
+                rgba(0,0,0,0.5);
+
+            position: relative;
+
+        }
+
+
+        .close {
+
+            position: absolute;
+
+            right: 18px;
+
+            top: 15px;
+
+            background: none;
+
+            border: none;
+
+            color: #7f8aa6;
+
+            font-size: 24px;
+
+            cursor: pointer;
+
+        }
+
+
+        .close:hover {
+
+            color: white;
+
+        }
+
+
+        .modal-box h2 {
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .modal-subtitle {
+
+            color: #7f8aa6;
+
+            font-size: 12px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .field {
+
+            margin-bottom: 17px;
+
+        }
+
+
+        .field label {
+
+            display: block;
+
+            color: #cbd3e3;
+
+            font-size: 12px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .field input,
+        .field textarea,
+        .field select {
+
+            width: 100%;
+
+            background: #0b0f1a;
+
+            border: 1px solid #303a59;
+
+            color: white;
+
+            border-radius: 8px;
+
+            padding: 11px;
+
+            outline: none;
+
+        }
+
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .field textarea {
+
+            min-height: 100px;
+
+            resize: vertical;
+
+        }
+
+
+        .field select option {
+
+            background: #111628;
+
+        }
+
+
+        /* ================================================= */
+        /* DOMAIN CREATOR */
+        /* ================================================= */
+
+        .domain-info {
+
+            background: #0d1220;
+
+            border: 1px solid #252c45;
+
+            border-radius: 10px;
+
+            padding: 12px;
+
+            margin-bottom: 10px;
+
+            color: #7f8aa6;
+
+            font-size: 11px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .domain-row {
+
+            display: flex;
+
+            gap: 8px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .domain-row input {
+
+            flex: 1;
+
+        }
+
+
+        .remove-domain {
+
+            width: 42px;
+
+            border: 1px solid #6b2730;
+
+            background: #351a20;
+
+            color: #f87171;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+        }
+
+
+        .add-domain-btn {
+
+            border: 1px solid #394568;
+
+            background: #181e32;
+
+            color: #22d3ee;
+
+            padding: 9px 12px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+
+            font-size: 12px;
+
+        }
+
+
+        .add-domain-btn:hover {
+
+            border-color: #22d3ee;
+
+        }
+
+
+        /* ================================================= */
+        /* DATE */
+        /* ================================================= */
+
+        .date-wrapper {
+
+            position: relative;
+
+        }
+
+
+        .date-wrapper input[type="text"] {
+
+            padding-right: 48px;
+
+        }
+
+
+        .calendar-button {
+
+            position: absolute;
+
+            right: 7px;
+
+            top: 6px;
+
+            width: 34px;
+
+            height: 34px;
+
+            background: #202840;
+
+            border: 1px solid #394568;
+
+            color: #22d3ee;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+        }
+
+
+        .hidden-date {
+
+            position: absolute;
+
+            width: 1px;
+
+            height: 1px;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+        }
+
+
+        /* ================================================= */
+        /* SUBMIT */
+        /* ================================================= */
+
+        .submit-btn {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            background: #7c3aed;
+
+            color: white;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            margin-top: 5px;
+
+        }
+
+
+        .submit-btn:hover {
+
+            background: #6d28d9;
+
+        }
+
+
+        /* ================================================= */
+        /* RESPONSIVE */
+        /* ================================================= */
+
+        @media(max-width: 700px) {
+
+            .navbar {
+
+                padding: 0 15px;
+
+            }
+
+
+            .nav-links a {
+
+                font-size: 12px;
+
+                padding: 8px;
+
+            }
+
+
+            .department-bar {
+
+                padding: 10px 15px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .card-bottom {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .card-buttons {
+
+                width: 100%;
+
+            }
+
+
+            .card-buttons a {
+
+                flex: 1;
+
+                text-align: center;
+
+            }
+
+        }
+
+    .kx-notification-count {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 5px;
+        margin-left: 4px;
+        border-radius: 999px;
+        background: #7c3aed;
+        color: white;
+        font-size: 9px;
+        font-weight: 800;
+        vertical-align: middle;
+    }
+
+    .card-buttons {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .card-buttons a {
+        flex: 1;
+        min-width: 130px;
+        text-align: center;
+    }
+
+    @media (max-width: 700px) {
+        .nav-links {
+            overflow-x: auto;
+            width: 100%;
+            padding-bottom: 3px;
+        }
+
+        .nav-links a {
+            white-space: nowrap;
+        }
+
+        .card-buttons {
+            width: 100%;
+            flex-direction: column;
+        }
+
+        .card-buttons a {
+            width: 100%;
+        }
+    }
+
+
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="{{ url_for('home') }}"
+    >
+        Kampus<span>X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}" {% if request.endpoint == 'home' %}class="active"{% endif %}>Home</a>
+        <a href="{{ url_for('lost_found') }}" {% if request.endpoint in ['lost_found', 'lost_found_details'] %}class="active"{% endif %}>Lost & Found</a>
+        <a href="{{ url_for('societies') }}" {% if request.endpoint in ['societies', 'society_details'] %}class="active"{% endif %}>Societies</a>
+        <a href="{{ url_for('events') }}" {% if request.endpoint in ['events', 'event_details'] %}class="active"{% endif %}>Events</a>
+        <a href="{{ url_for('buy_sell') }}" {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}class="active"{% endif %}>Buy & Sell</a>
+
+        {% if current_user %}
+            <a href="{{ url_for('notifications') }}">
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span class="kx-notification-count">{{ unread_notifications }}</span>
+                {% endif %}
+            </a>
+            <a href="{{ url_for('my_posts') }}">My KampusX</a>
+            <a href="{{ url_for('profile') }}">Profile</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================================================= -->
+<!-- DEPARTMENT BAR -->
+<!-- ================================================= -->
+
+<div class="department-bar">
+
+    <a href="{{ url_for('lost_found') }}">
+        📦 Lost & Found
+    </a>
+
+
+    <a
+        href="{{ url_for('societies') }}"
+        class="active"
+    >
+        👥 Societies & Recruitment
+    </a>
+
+
+    <a href="{{ url_for('buy_sell') }}">
+        🛒 Buy & Sell
+    </a>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- MAIN -->
+<!-- ================================================= -->
+
+<main class="container">
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            Campus
+            <span>Societies</span>
+        </h1>
+
+
+        <p>
+            Discover student communities, explore
+            recruitment opportunities and find the
+            domains where you can contribute.
+            Every society can define its own recruitment
+            requirements.
+        </p>
+
+
+        <div class="hero-actions">
+
+            {% if current_user %}
+            <button
+                class="primary-btn"
+                onclick="openCreateModal()"
+            >
+                + Create Society
+            </button>
+            {% else %}
+            <a
+                class="primary-btn"
+                href="{{ url_for('login', next=request.path) }}"
+            >
+                Login to Create Society
+            </a>
+            {% endif %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- SEARCH -->
+    <!-- ================================================= -->
+
+    <div class="toolbar">
+
+        <div class="search-box">
+
+            <form
+                action="{{ url_for('societies') }}"
+                method="GET"
+            >
+
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search societies, domains..."
+                >
+
+                <button type="submit">
+                    🔍
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CATEGORY FILTERS -->
+    <!-- ================================================= -->
+
+    <div class="filters">
+
+        <span class="filter-heading">
+            CATEGORY:
+        </span>
+
+
+        {% set categories = [
+            "ALL",
+            "TECH",
+            "NON-TECH",
+            "CULTURAL",
+            "SPORTS",
+            "MEDIA",
+            "E-CELL",
+            "OTHER"
+        ] %}
+
+
+        {% for cat in categories %}
+
+        <a
+            href="{{ url_for(
+                'societies',
+                category=cat,
+                status=status,
+                search=search
+            ) }}"
+            class="{% if category == cat %}active{% endif %}"
+        >
+            {{ cat }}
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- STATUS FILTERS -->
+    <!-- ================================================= -->
+
+    <div class="filters">
+
+        <span class="filter-heading">
+            RECRUITMENT:
+        </span>
+
+
+        {% set statuses = [
+            "ALL",
+            "OPEN",
+            "CLOSED"
+        ] %}
+
+
+        {% for st in statuses %}
+
+        <a
+            href="{{ url_for(
+                'societies',
+                category=category,
+                status=st,
+                search=search
+            ) }}"
+            class="{% if status == st %}active{% endif %}"
+        >
+            {{ st }}
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- SOCIETY CARDS -->
+    <!-- ================================================= -->
+
+    {% if societies %}
+
+    <div class="society-grid">
+
+
+        {% for society in societies %}
+
+        <div class="society-card">
+
+
+            <div class="card-top">
+
+                <div class="society-icon">
+                    👥
+                </div>
+
+
+                <span
+                    class="status
+                    {% if society.recruitment_status == 'OPEN' %}
+                        open
+                    {% else %}
+                        closed
+                    {% endif %}"
+                >
+
+                    {{ society.recruitment_status }}
+
+                </span>
+
+            </div>
+
+
+            <h3>
+                {{ society.name }}
+            </h3>
+
+
+            <div class="category">
+                {{ society.category }}
+            </div>
+
+
+            <div class="description">
+                {{ society.description }}
+            </div>
+
+
+            <div class="domains-title">
+                RECRUITMENT DOMAINS
+            </div>
+
+
+            <div class="domains">
+
+                {% set society_domains = society.roles.split(',') %}
+
+
+                {% for domain in society_domains %}
+
+                    {% if domain.strip() %}
+
+                    <span class="domain">
+                        {{ domain.strip() }}
+                    </span>
+
+                    {% endif %}
+
+                {% endfor %}
+
+            </div>
+
+
+            <div class="contact">
+
+                Contact:
+                {{ society.contact }}
+
+            </div>
+
+
+            <div class="card-bottom">
+
+                <div class="deadline">
+
+                    {% if society.deadline %}
+
+                        ⏳ {{ society.deadline }}
+
+                    {% else %}
+
+                        No deadline
+
+                    {% endif %}
+
+                </div>
+
+
+                <div class="card-buttons">
+
+
+                    {% if society.recruitment_status == "OPEN" %}
+
+                    <a
+                        href="{{ url_for(
+                            'apply_society',
+                            society_id=society.id
+                        ) }}"
+                        class="apply-btn"
+                    >
+                        Apply
+                    </a>
+
+                    {% endif %}
+
+
+                    <a
+                        href="{{ url_for(
+                            'society_details',
+                            society_id=society.id
+                        ) }}"
+                        class="manage-btn"
+                    >
+                        View Society →
+                    </a>
+
+                    {% if current_user and (current_user.is_admin or society.user_id == current_user.id) %}
+                        <a
+                            href="{{ url_for(
+                                'society_recruitment_dashboard',
+                                society_id=society.id
+                            ) }}"
+                            class="manage-btn"
+                        >
+                            Manage Recruitment
+                        </a>
+                    {% endif %}
+
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+        {% endfor %}
+
+
+    </div>
+
+
+    {% else %}
+
+
+    <div class="empty">
+
+        <h3>
+            No societies found
+        </h3>
+
+        <p style="margin-top:8px;">
+            Try another search or category.
+        </p>
+
+    </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- CREATE SOCIETY MODAL -->
+<!-- ================================================= -->
+
+<div
+    class="modal"
+    id="createModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <button
+            class="close"
+            onclick="closeCreateModal()"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Create a Society
+        </h2>
+
+
+        <p class="modal-subtitle">
+            Add your society and define the domains
+            you want to recruit for.
+        </p>
+
+
+
+        <form
+            action="{{ url_for('add_society') }}"
+            method="POST"
+            onsubmit="collectDomains()"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <!-- SOCIETY NAME -->
+
+            <div class="field">
+
+                <label>
+                    Society Name
+                </label>
+
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="e.g. Tech Innovation Club"
+                    required
+                >
+
+            </div>
+
+
+
+            <!-- CATEGORY -->
+
+            <div class="field">
+
+                <label>
+                    Category
+                </label>
+
+
+                <select
+                    name="category"
+                    required
+                >
+
+                    <option value="">
+                        Select category
+                    </option>
+
+                    <option value="TECH">
+                        TECH
+                    </option>
+
+                    <option value="NON-TECH">
+                        NON-TECH
+                    </option>
+
+                    <option value="CULTURAL">
+                        CULTURAL
+                    </option>
+
+                    <option value="SPORTS">
+                        SPORTS
+                    </option>
+
+                    <option value="MEDIA">
+                        MEDIA
+                    </option>
+
+                    <option value="E-CELL">
+                        E-CELL
+                    </option>
+
+                    <option value="OTHER">
+                        OTHER
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DESCRIPTION -->
+
+            <div class="field">
+
+                <label>
+                    Description
+                </label>
+
+
+                <textarea
+                    name="description"
+                    placeholder="Tell students what your society is about..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+
+            <!-- ================================================= -->
+            <!-- CUSTOM DOMAINS -->
+            <!-- ================================================= -->
+
+            <div class="field">
+
+                <label>
+                    Recruitment Domains
+                </label>
+
+
+                <div class="domain-info">
+
+                    Add the domains your society is
+                    currently recruiting for.
+
+                    You can add technical, creative,
+                    management or any other custom domain.
+
+                    Students will see these domains when
+                    applying.
+
+                </div>
+
+
+                <div id="domain-list">
+
+
+                    <div class="domain-row">
+
+                        <input
+                            type="text"
+                            class="domain-input"
+                            placeholder="Example: Web Development"
+                        >
+
+
+                        <button
+                            type="button"
+                            class="remove-domain"
+                            onclick="removeDomain(this)"
+                        >
+                            ×
+                        </button>
+
+                    </div>
+
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="add-domain-btn"
+                    onclick="addDomainInput()"
+                >
+                    + Add Another Domain
+                </button>
+
+
+                <input
+                    type="hidden"
+                    name="roles"
+                    id="roles-hidden"
+                >
+
+            </div>
+
+
+
+            <!-- RECRUITMENT STATUS -->
+
+            <div class="field">
+
+                <label>
+                    Recruitment Status
+                </label>
+
+
+                <select
+                    name="recruitment_status"
+                    required
+                >
+
+                    <option value="OPEN">
+                        OPEN
+                    </option>
+
+                    <option value="CLOSED">
+                        CLOSED
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- DEADLINE -->
+
+            <div class="field">
+
+                <label>
+                    Recruitment Deadline
+                </label>
+
+
+                <div class="date-wrapper">
+
+                    <input
+                        type="text"
+                        id="deadline-display"
+                        placeholder="DD/MM/YYYY"
+                        autocomplete="off"
+                        required
+                    >
+
+
+                    <button
+                        type="button"
+                        class="calendar-button"
+                        onclick="openCalendar()"
+                    >
+                        📅
+                    </button>
+
+
+                    <input
+                        type="date"
+                        id="deadline-calendar"
+                        class="hidden-date"
+                    >
+
+
+                    <input
+                        type="hidden"
+                        name="deadline"
+                        id="deadline-hidden"
+                    >
+
+                </div>
+
+            </div>
+
+
+
+            <!-- CONTACT -->
+
+            <div class="field">
+
+                <label>
+                    Contact
+                </label>
+
+
+                <input
+                    type="text"
+                    name="contact"
+                    placeholder="Email / Instagram / Phone"
+                    required
+                >
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Create Society
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================================= -->
+
+<script>
+
+
+    /* ================================================ */
+    /* CREATE MODAL */
+    /* ================================================ */
+
+    function openCreateModal() {
+
+        document
+            .getElementById("createModal")
+            .classList.add("show");
+
+    }
+
+
+    function closeCreateModal() {
+
+        document
+            .getElementById("createModal")
+            .classList.remove("show");
+
+    }
+
+
+
+    /* ================================================ */
+    /* CLOSE WHEN CLICKING OUTSIDE */
+    /* ================================================ */
+
+    document
+        .getElementById("createModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target ===
+                    document.getElementById("createModal")
+                ) {
+
+                    closeCreateModal();
+
+                }
+
+            }
+        );
+
+
+
+    /* ================================================ */
+    /* CUSTOM DOMAIN INPUT */
+    /* ================================================ */
+
+    function addDomainInput() {
+
+        const container =
+            document.getElementById(
+                "domain-list"
+            );
+
+
+        const row =
+            document.createElement("div");
+
+
+        row.className =
+            "domain-row";
+
+
+        row.innerHTML = `
+
+            <input
+                type="text"
+                class="domain-input"
+                placeholder="Example: Photography"
+            >
+
+            <button
+                type="button"
+                class="remove-domain"
+                onclick="removeDomain(this)"
+            >
+                ×
+            </button>
+
+        `;
+
+
+        container.appendChild(row);
+
+    }
+
+
+
+    function removeDomain(button) {
+
+        const rows =
+            document.querySelectorAll(
+                ".domain-row"
+            );
+
+
+        if (rows.length === 1) {
+
+            rows[0]
+                .querySelector("input")
+                .value = "";
+
+            return;
+
+        }
+
+
+        button
+            .parentElement
+            .remove();
+
+    }
+
+
+
+    function collectDomains() {
+
+        const inputs =
+            document.querySelectorAll(
+                ".domain-input"
+            );
+
+
+        const domains = [];
+
+
+        inputs.forEach(
+            function(input) {
+
+                const value =
+                    input.value.trim();
+
+
+                if (value) {
+
+                    domains.push(value);
+
+                }
+
+            }
+        );
+
+
+        document.getElementById(
+            "roles-hidden"
+        ).value =
+            domains.join(",");
+
+
+        /*
+         * Society should have at least
+         * one recruitment domain.
+         */
+
+        if (domains.length === 0) {
+
+            alert(
+                "Please add at least one recruitment domain."
+            );
+
+            return false;
+
+        }
+
+
+        return true;
+
+    }
+
+
+
+    /* ================================================ */
+    /* DATE / CALENDAR */
+    /* ================================================ */
+
+    const calendar =
+        document.getElementById(
+            "deadline-calendar"
+        );
+
+
+    const display =
+        document.getElementById(
+            "deadline-display"
+        );
+
+
+    const hidden =
+        document.getElementById(
+            "deadline-hidden"
+        );
+
+
+
+    function openCalendar() {
+
+        calendar.showPicker();
+
+    }
+
+
+
+    calendar.addEventListener(
+        "change",
+        function() {
+
+            if (!this.value) {
+
+                return;
+
+            }
+
+
+            const parts =
+                this.value.split("-");
+
+
+            const formatted =
+                parts[2]
+                + "/"
+                + parts[1]
+                + "/"
+                + parts[0];
+
+
+            display.value =
+                formatted;
+
+
+            hidden.value =
+                formatted;
+
+        }
+    );
+
+
+
+    display.addEventListener(
+        "input",
+        function() {
+
+            hidden.value =
+                display.value;
+
+        }
+    );
+
+
+</script>
+
+
+</body>
+
+</html>

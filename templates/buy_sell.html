@@ -1,0 +1,2746 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KampusX • Marketplace</title>
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at 10% 5%,
+                    rgba(124,58,237,.14),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 90% 15%,
+                    rgba(34,211,238,.08),
+                    transparent 25%
+                ),
+                #0b0f1a;
+
+            color: #f8fafc;
+
+            min-height: 100vh;
+        }
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+
+        /* ================================================= */
+        /* NAVBAR */
+        /* ================================================= */
+
+        .navbar {
+
+            min-height: 70px;
+
+            padding: 12px 5%;
+
+            background: rgba(11,15,26,.94);
+
+            border-bottom:
+                1px solid rgba(255,255,255,.07);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            backdrop-filter: blur(14px);
+
+        }
+
+
+        .logo {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 25px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+        }
+
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: flex-end;
+
+            flex-wrap: wrap;
+
+            gap: 4px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #94a3b8;
+
+            padding: 8px 11px;
+
+            border-radius: 8px;
+
+            font-size: 11px;
+
+            transition: .2s;
+
+        }
+
+
+        .nav-links a:hover,
+        .nav-links a.active {
+
+            color: white;
+
+            background:
+                rgba(124,58,237,.17);
+
+        }
+
+
+        /* ================================================= */
+        /* DEPARTMENT BAR */
+        /* ================================================= */
+
+        .department-bar {
+
+            width: min(1250px, 92%);
+
+            margin: 22px auto 0;
+
+            display: flex;
+
+            gap: 8px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .department {
+
+            color: #94a3b8;
+
+            background: #111628;
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            padding: 9px 13px;
+
+            border-radius: 9px;
+
+            font-size: 11px;
+
+            transition: .2s;
+
+        }
+
+
+        .department:hover,
+        .department.active {
+
+            background:
+                rgba(124,58,237,.18);
+
+            border-color:
+                rgba(124,58,237,.45);
+
+            color: white;
+
+        }
+
+
+        /* ================================================= */
+        /* MAIN CONTAINER */
+        /* ================================================= */
+
+        .container {
+
+            width: min(1250px, 92%);
+
+            margin: 25px auto 70px;
+
+        }
+
+
+        /* ================================================= */
+        /* HERO */
+        /* ================================================= */
+
+        .hero {
+
+            position: relative;
+
+            overflow: hidden;
+
+            padding: 36px;
+
+            margin-bottom: 22px;
+
+            border-radius: 20px;
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(25,31,55,.98),
+                    rgba(14,19,34,.98)
+                );
+
+        }
+
+
+        .hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(124,58,237,.14);
+
+            right: -70px;
+
+            top: -80px;
+
+            filter: blur(5px);
+
+        }
+
+
+        .eyebrow {
+
+            color: #22d3ee;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .hero h1 {
+
+            position: relative;
+
+            z-index: 1;
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: clamp(32px, 5vw, 48px);
+
+            line-height: 1;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .hero h1 span {
+            color: #7c3aed;
+        }
+
+
+        .hero p {
+
+            position: relative;
+
+            z-index: 1;
+
+            max-width: 700px;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* ================================================= */
+        /* SEARCH / CONTROLS */
+        /* ================================================= */
+
+        .controls {
+
+            display: flex;
+
+            align-items: stretch;
+
+            gap: 10px;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .search-box {
+
+            flex: 1;
+
+        }
+
+
+        .search-form {
+
+            display: flex;
+
+            gap: 8px;
+
+        }
+
+
+        .search-input {
+
+            width: 100%;
+
+            padding: 13px 15px;
+
+            background: #111628;
+
+            color: white;
+
+            border:
+                1px solid #29324f;
+
+            border-radius: 10px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 12px;
+
+        }
+
+
+        .search-input:focus {
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .search-input::placeholder {
+            color: #64748b;
+        }
+
+
+        .search-button {
+
+            border: none;
+
+            padding: 0 18px;
+
+            border-radius: 10px;
+
+            background: #7c3aed;
+
+            color: white;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+        }
+
+
+        .search-button:hover {
+            background: #6d28d9;
+        }
+
+
+        .sell-button {
+
+            border: none;
+
+            padding: 0 20px;
+
+            border-radius: 10px;
+
+            background: #22d3ee;
+
+            color: #061018;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            white-space: nowrap;
+
+        }
+
+
+        .sell-button:hover {
+            background: #67e8f9;
+        }
+
+
+        /* ================================================= */
+        /* FILTERS */
+        /* ================================================= */
+
+        .filter-section {
+
+            margin-bottom: 24px;
+
+        }
+
+
+        .filter-heading {
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.5px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .filter-row {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 7px;
+
+        }
+
+
+        .filter {
+
+            color: #94a3b8;
+
+            background: #111628;
+
+            border:
+                1px solid #29324f;
+
+            padding: 8px 12px;
+
+            border-radius: 8px;
+
+            font-size: 10px;
+
+            transition: .2s;
+
+        }
+
+
+        .filter:hover,
+        .filter.active {
+
+            background: #7c3aed;
+
+            border-color: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        /* ================================================= */
+        /* RESULT INFO */
+        /* ================================================= */
+
+        .result-bar {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .result-title {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 18px;
+
+        }
+
+
+        .result-count {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+        }
+
+
+        /* ================================================= */
+        /* MARKETPLACE GRID */
+        /* ================================================= */
+
+        .market-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(
+                    auto-fill,
+                    minmax(280px, 1fr)
+                );
+
+            gap: 16px;
+
+        }
+
+
+        /* ================================================= */
+        /* ITEM CARD */
+        /* ================================================= */
+
+        .item-card {
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #111628,
+                    #0e1321
+                );
+
+            border:
+                1px solid rgba(255,255,255,.07);
+
+            border-radius: 17px;
+
+            transition: .25s;
+
+        }
+
+
+        .item-card:hover {
+
+            transform: translateY(-4px);
+
+            border-color:
+                rgba(124,58,237,.5);
+
+            box-shadow:
+                0 18px 45px
+                rgba(0,0,0,.28);
+
+        }
+
+
+        /* ================================================= */
+        /* IMAGE */
+        /* ================================================= */
+
+        .item-image {
+
+            width: 100%;
+
+            height: 205px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #171d34,
+                    #0d1220
+                );
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            overflow: hidden;
+
+            position: relative;
+
+        }
+
+
+        .item-image img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            display: block;
+
+        }
+
+
+        .no-image {
+
+            text-align: center;
+
+            color: #475569;
+
+        }
+
+
+        .no-image-icon {
+
+            font-size: 38px;
+
+            margin-bottom: 5px;
+
+        }
+
+
+        .no-image-text {
+
+            font-size: 9px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .image-status {
+
+            position: absolute;
+
+            top: 12px;
+
+            right: 12px;
+
+        }
+
+
+        /* ================================================= */
+        /* CARD BODY */
+        /* ================================================= */
+
+        .item-body {
+
+            padding: 19px;
+
+        }
+
+
+        .item-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: flex-start;
+
+            gap: 10px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .item-name {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 19px;
+
+            font-weight: 700;
+
+            line-height: 1.2;
+
+        }
+
+
+        .status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            padding: 5px 8px;
+
+            border-radius: 20px;
+
+            font-size: 8px;
+
+            font-weight: 800;
+
+            letter-spacing: .4px;
+
+            white-space: nowrap;
+
+        }
+
+
+        .available {
+
+            background:
+                rgba(34,197,94,.12);
+
+            color: #4ade80;
+
+        }
+
+
+        .sold {
+
+            background:
+                rgba(239,68,68,.12);
+
+            color: #f87171;
+
+        }
+
+
+        .category {
+
+            display: inline-block;
+
+            color: #22d3ee;
+
+            background:
+                rgba(34,211,238,.08);
+
+            border:
+                1px solid rgba(34,211,238,.12);
+
+            padding: 5px 8px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            margin-bottom: 10px;
+
+        }
+
+
+        .price {
+
+            font-family: "Outfit", sans-serif;
+
+            color: #a78bfa;
+
+            font-size: 24px;
+
+            font-weight: 800;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .condition {
+
+            color: #facc15;
+
+            font-size: 9px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .description {
+
+            color: #94a3b8;
+
+            font-size: 11px;
+
+            line-height: 1.65;
+
+            min-height: 54px;
+
+            margin-bottom: 13px;
+
+            display: -webkit-box;
+
+            -webkit-line-clamp: 3;
+
+            -webkit-box-orient: vertical;
+
+            overflow: hidden;
+            
+            line-clamp: 3;
+
+        }
+
+
+        .info {
+
+            padding-top: 12px;
+
+            border-top:
+                1px solid rgba(255,255,255,.06);
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            line-height: 1.9;
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .info strong {
+
+            color: #94a3b8;
+
+        }
+
+
+        /* ================================================= */
+        /* ACTIONS */
+        /* ================================================= */
+
+        .actions {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 6px;
+
+        }
+
+
+        .btn {
+
+            border: none;
+
+            padding: 8px 10px;
+
+            border-radius: 7px;
+
+            font-family: inherit;
+
+            font-size: 9px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-height: 32px;
+
+        }
+
+
+        .btn-primary {
+
+            background: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        .btn-primary:hover {
+            background: #6d28d9;
+        }
+
+
+        .btn-secondary {
+
+            background: #202840;
+
+            color: #cbd5e1;
+
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #2b3654;
+
+            color: white;
+
+        }
+
+
+        .btn-contact {
+
+            background:
+                rgba(34,211,238,.1);
+
+            color: #67e8f9;
+
+            border:
+                1px solid rgba(34,211,238,.15);
+
+        }
+
+
+        .btn-contact:hover {
+
+            background:
+                rgba(34,211,238,.18);
+
+        }
+
+
+        .btn-sold {
+
+            background: #202632;
+
+            color: #64748b;
+
+            cursor: default;
+
+        }
+
+
+        .actions form {
+            display: inline;
+        }
+
+
+        /* ================================================= */
+        /* EMPTY STATE */
+        /* ================================================= */
+
+        .empty {
+
+            text-align: center;
+
+            padding: 70px 20px;
+
+            border:
+                1px dashed #29324f;
+
+            border-radius: 17px;
+
+            background:
+                rgba(17,22,40,.45);
+
+        }
+
+
+        .empty-icon {
+
+            font-size: 45px;
+
+            margin-bottom: 13px;
+
+        }
+
+
+        .empty h2 {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 22px;
+
+            margin-bottom: 8px;
+
+        }
+
+
+        .empty p {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            margin-bottom: 18px;
+
+        }
+
+
+        /* ================================================= */
+        /* MODAL */
+        /* ================================================= */
+
+        .modal {
+
+            display: none;
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 1000;
+
+            background:
+                rgba(0,0,0,.78);
+
+            padding: 20px;
+
+            align-items: center;
+
+            justify-content: center;
+
+            backdrop-filter: blur(5px);
+
+        }
+
+
+        .modal.show {
+            display: flex;
+        }
+
+
+        .modal-box {
+
+            width: min(620px, 100%);
+
+            max-height: 92vh;
+
+            overflow-y: auto;
+
+            background: #111628;
+
+            border:
+                1px solid #343e60;
+
+            border-radius: 18px;
+
+            padding: 27px;
+
+            box-shadow:
+                0 30px 80px
+                rgba(0,0,0,.65);
+
+        }
+
+
+        .modal-header {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 22px;
+
+        }
+
+
+        .modal-header h2 {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 25px;
+
+        }
+
+
+        .modal-header p {
+
+            color: #64748b;
+
+            font-size: 9px;
+
+            margin-top: 4px;
+
+        }
+
+
+        .close-btn {
+
+            width: 35px;
+
+            height: 35px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #202840;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 19px;
+
+        }
+
+
+        .close-btn:hover {
+            background: #7c3aed;
+        }
+
+
+        /* ================================================= */
+        /* FORM */
+        /* ================================================= */
+
+        .form-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 14px;
+
+        }
+
+
+        .form-group {
+
+            margin-bottom: 14px;
+
+        }
+
+
+        .full {
+
+            grid-column: 1 / -1;
+
+        }
+
+
+        .form-group label {
+
+            display: block;
+
+            color: #cbd5e1;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .required {
+            color: #f87171;
+        }
+
+
+        .form-control {
+
+            width: 100%;
+
+            padding: 11px 12px;
+
+            border:
+                1px solid #303a59;
+
+            border-radius: 8px;
+
+            background: #0b0f1a;
+
+            color: white;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+        }
+
+
+        .form-control:focus {
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .form-control::placeholder {
+
+            color: #475569;
+
+        }
+
+
+        textarea.form-control {
+
+            min-height: 90px;
+
+            resize: vertical;
+
+        }
+
+
+        .submit-btn {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 9px;
+
+            background: #7c3aed;
+
+            color: white;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            margin-top: 5px;
+
+        }
+
+
+        .submit-btn:hover {
+            background: #6d28d9;
+        }
+
+
+        .upload-box {
+
+            border:
+                1px dashed #303a59;
+
+            border-radius: 9px;
+
+            padding: 15px;
+
+            text-align: center;
+
+            background:
+                rgba(11,15,26,.5);
+
+        }
+
+
+        .upload-box:hover {
+
+            border-color: #7c3aed;
+
+        }
+
+
+        .upload-box input {
+
+            width: 100%;
+
+            font-size: 10px;
+
+            color: #94a3b8;
+
+        }
+
+
+        .upload-note {
+
+            color: #475569;
+
+            font-size: 8px;
+
+            margin-top: 6px;
+
+        }
+
+
+        .preview-container {
+
+            display: none;
+
+            margin-top: 10px;
+
+        }
+
+
+        .preview-container img {
+
+            width: 100%;
+
+            max-height: 180px;
+
+            object-fit: cover;
+
+            border-radius: 9px;
+
+            border:
+                1px solid #303a59;
+
+        }
+
+
+        /* ================================================= */
+        /* FOOTER */
+        /* ================================================= */
+
+        footer {
+
+            text-align: center;
+
+            color: #475569;
+
+            font-size: 9px;
+
+            padding: 25px;
+
+            border-top:
+                1px solid rgba(255,255,255,.05);
+
+        }
+
+
+        /* ================================================= */
+        /* RESPONSIVE */
+        /* ================================================= */
+
+        @media(max-width: 800px) {
+
+            .navbar {
+
+                align-items: flex-start;
+
+                flex-direction: column;
+
+            }
+
+
+            .nav-links {
+
+                justify-content: flex-start;
+
+            }
+
+
+            .controls {
+
+                flex-direction: column;
+
+            }
+
+
+            .search-form {
+
+                width: 100%;
+
+            }
+
+
+            .sell-button {
+
+                min-height: 42px;
+
+            }
+
+        }
+
+
+        @media(max-width: 600px) {
+
+            .container,
+            .department-bar {
+
+                width: 94%;
+
+            }
+
+
+            .hero {
+
+                padding: 25px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 32px;
+
+            }
+
+
+            .form-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .full {
+
+                grid-column: auto;
+
+            }
+
+
+            .market-grid {
+
+                grid-template-columns: 1fr;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+
+<nav class="navbar">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="logo"
+    >
+        Kampus<span>X</span>
+    </a>
+
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}">
+            Home
+        </a>
+
+        <a href="{{ url_for('lost_found') }}">
+            Lost & Found
+        </a>
+
+        <a href="{{ url_for('societies') }}">
+            Societies
+        </a>
+
+        <a href="{{ url_for('events') }}">
+            Events
+        </a>
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            class="active"
+        >
+            Buy & Sell
+        </a>
+
+
+        {% if current_user is defined and current_user %}
+
+            <a href="{{ url_for('notifications') }}">
+                🔔
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('my_posts') }}">
+                My Posts
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================================================= -->
+<!-- DEPARTMENT NAVIGATION -->
+<!-- ================================================= -->
+
+<div class="department-bar">
+
+    <a
+        href="{{ url_for('lost_found') }}"
+        class="department"
+    >
+        📦 Lost & Found
+    </a>
+
+
+    <a
+        href="{{ url_for('societies') }}"
+        class="department"
+    >
+        👥 Societies
+    </a>
+
+
+    <a
+        href="{{ url_for('events') }}"
+        class="department"
+    >
+        🎪 Events
+    </a>
+
+
+    <a
+        href="{{ url_for('buy_sell') }}"
+        class="department active"
+    >
+        🛒 Marketplace
+    </a>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- MAIN -->
+<!-- ================================================= -->
+
+<main class="container">
+
+
+    <!-- ================================================= -->
+    <!-- HERO -->
+    <!-- ================================================= -->
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            CAMPUS MARKETPLACE
+        </div>
+
+        <h1>
+            Buy. Sell. <span>Reuse.</span>
+        </h1>
+
+        <p>
+            A student-to-student marketplace for books,
+            electronics, accessories, furniture and useful
+            campus essentials.
+        </p>
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- SEARCH -->
+    <!-- ================================================= -->
+
+    <div class="controls">
+
+        <div class="search-box">
+
+            <form
+                method="GET"
+                action="{{ url_for('buy_sell') }}"
+                class="search-form"
+            >
+
+                <input
+                    type="text"
+                    name="search"
+                    class="search-input"
+                    value="{{ search or '' }}"
+                    placeholder="Search items, descriptions or locations..."
+                >
+
+                {% if category != "ALL" %}
+
+                    <input
+                        type="hidden"
+                        name="category"
+                        value="{{ category }}"
+                    >
+
+                {% endif %}
+
+
+                {% if status != "ALL" %}
+
+                    <input
+                        type="hidden"
+                        name="status"
+                        value="{{ status }}"
+                    >
+
+                {% endif %}
+
+
+                <button
+                    type="submit"
+                    class="search-button"
+                >
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <button
+            type="button"
+            class="sell-button"
+            onclick="openSellModal()"
+        >
+            + Sell Something
+        </button>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- CATEGORY FILTER -->
+    <!-- ================================================= -->
+
+    <div class="filter-section">
+
+        <div class="filter-heading">
+            CATEGORY
+        </div>
+
+
+        <div class="filter-row">
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='ALL',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'ALL' %}
+                    active
+                {% endif %}"
+            >
+                All
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Books',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Books' %}
+                    active
+                {% endif %}"
+            >
+                📚 Books
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Electronics',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Electronics' %}
+                    active
+                {% endif %}"
+            >
+                💻 Electronics
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Furniture',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Furniture' %}
+                    active
+                {% endif %}"
+            >
+                🪑 Furniture
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Clothing',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Clothing' %}
+                    active
+                {% endif %}"
+            >
+                👕 Clothing
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Sports',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Sports' %}
+                    active
+                {% endif %}"
+            >
+                ⚽ Sports
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Accessories',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Accessories' %}
+                    active
+                {% endif %}"
+            >
+                🎒 Accessories
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category='Other',
+                    status=status
+                ) }}"
+                class="filter
+                {% if category == 'Other' %}
+                    active
+                {% endif %}"
+            >
+                Other
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- STATUS FILTER -->
+    <!-- ================================================= -->
+
+    <div class="filter-section">
+
+        <div class="filter-heading">
+            AVAILABILITY
+        </div>
+
+
+        <div class="filter-row">
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category=category,
+                    status='ALL'
+                ) }}"
+                class="filter
+                {% if status == 'ALL' %}
+                    active
+                {% endif %}"
+            >
+                All
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category=category,
+                    status='AVAILABLE'
+                ) }}"
+                class="filter
+                {% if status == 'AVAILABLE' %}
+                    active
+                {% endif %}"
+            >
+                🟢 Available
+            </a>
+
+
+            <a
+                href="{{ url_for(
+                    'buy_sell',
+                    search=search,
+                    category=category,
+                    status='SOLD'
+                ) }}"
+                class="filter
+                {% if status == 'SOLD' %}
+                    active
+                {% endif %}"
+            >
+                🔴 Sold
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- RESULT BAR -->
+    <!-- ================================================= -->
+
+    <div class="result-bar">
+
+        <div class="result-title">
+            Marketplace Listings
+        </div>
+
+        <div class="result-count">
+            {{ items|length }} listing{% if items|length != 1 %}s{% endif %}
+        </div>
+
+    </div>
+
+
+
+    <!-- ================================================= -->
+    <!-- ITEMS -->
+    <!-- ================================================= -->
+
+    {% if items %}
+
+        <div class="market-grid">
+
+
+            {% for item in items %}
+
+
+                <article class="item-card">
+
+
+                    <!-- IMAGE -->
+
+                    <div class="item-image">
+
+
+                        {% if item.photo %}
+
+                            <img
+                                src="{{ url_for(
+                                    'static',
+                                    filename='uploads/marketplace/' ~ item.photo
+                                ) }}"
+                                alt="{{ item.item_name }}"
+                            >
+
+                        {% else %}
+
+                            <div class="no-image">
+
+                                <div class="no-image-icon">
+                                    🛍️
+                                </div>
+
+                                <div class="no-image-text">
+                                    NO PHOTO
+                                </div>
+
+                            </div>
+
+                        {% endif %}
+
+
+                        <div class="image-status">
+
+                            {% if item.status == "AVAILABLE" %}
+
+                                <span class="status available">
+                                    AVAILABLE
+                                </span>
+
+                            {% else %}
+
+                                <span class="status sold">
+                                    SOLD
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- BODY -->
+
+                    <div class="item-body">
+
+
+                        <div class="item-header">
+
+                            <div class="item-name">
+                                {{ item.item_name }}
+                            </div>
+
+                        </div>
+
+
+                        <div class="category">
+                            {{ item.category }}
+                        </div>
+
+
+                        <div class="price">
+                            ₹{{ "%.2f"|format(item.price) }}
+                        </div>
+
+
+                        <div class="condition">
+                            Condition:
+                            {{ item.condition }}
+                        </div>
+
+
+                        <div class="description">
+                            {{ item.description }}
+                        </div>
+
+
+                        <div class="info">
+
+                            <div>
+                                📍
+                                <strong>Location:</strong>
+                                {{ item.location }}
+                            </div>
+
+                            <div>
+                                📅
+                                <strong>Posted:</strong>
+                                {{ item.date }}
+                            </div>
+
+                            <div>
+                                📞
+                                <strong>Contact:</strong>
+                                {{ item.contact }}
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- ACTIONS -->
+
+                        <div class="actions">
+
+                            {% if current_user and (item.user_id == current_user.id or current_user.is_admin) %}
+
+                            {% if item.status == "AVAILABLE" %}
+
+                                <a
+                                    href="tel:{{ item.contact }}"
+                                    class="btn btn-contact"
+                                >
+                                    📞 Contact
+                                </a>
+
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'mark_sold',
+                                        item_id=item.id
+                                    ) }}"
+                                    onsubmit="return confirm('Mark this item as sold?');"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="csrf_token"
+                                        value="{{ csrf_token() }}"
+                                    >
+
+                                    <button
+                                        type="submit"
+                                        class="btn btn-primary"
+                                    >
+                                        ✓ Mark Sold
+                                    </button>
+
+                                </form>
+
+                            {% else %}
+
+                                <span class="btn btn-sold">
+                                    SOLD
+                                </span>
+
+                            {% endif %}
+
+
+
+                            <a
+                                href="{{ url_for(
+                                    'edit_marketplace',
+                                    item_id=item.id
+                                ) }}"
+                                class="btn btn-secondary"
+                            >
+                                Edit
+                            </a>
+
+
+
+                            <form
+                                method="POST"
+                                action="{{ url_for(
+                                    'delete_marketplace',
+                                    item_id=item.id
+                                ) }}"
+                                onsubmit="return confirm('Delete this marketplace listing?');"
+                            >
+                                <input
+                                    type="hidden"
+                                    name="csrf_token"
+                                    value="{{ csrf_token() }}"
+                                >
+
+                                <button
+                                    type="submit"
+                                    class="btn btn-secondary"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                            {% endif %}
+
+                        </div>
+
+
+                    </div>
+
+                </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+    {% else %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="empty">
+
+            <div class="empty-icon">
+                🛒
+            </div>
+
+            <h2>
+                No listings found
+            </h2>
+
+            <p>
+                Try another search or filter,
+                or be the first person to sell something.
+            </p>
+
+            <button
+                type="button"
+                class="sell-button"
+                style="padding:11px 17px;"
+                onclick="openSellModal()"
+            >
+                + Create Listing
+            </button>
+
+        </div>
+
+
+    {% endif %}
+
+
+</main>
+
+
+
+<!-- ================================================= -->
+<!-- SELL MODAL -->
+<!-- ================================================= -->
+
+<div
+    class="modal"
+    id="sellModal"
+>
+
+
+    <div class="modal-box">
+
+
+        <div class="modal-header">
+
+            <div>
+
+                <h2>
+                    Sell Something
+                </h2>
+
+                <p>
+                    Add an item for other students to discover.
+                </p>
+
+            </div>
+
+
+            <button
+                type="button"
+                class="close-btn"
+                onclick="closeSellModal()"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+
+        <form
+            method="POST"
+            action="{{ url_for('buy_sell') }}"
+            enctype="multipart/form-data"
+        >
+
+            <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+            >
+
+
+            <div class="form-grid">
+
+
+                <!-- ITEM NAME -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Item Name
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="item_name"
+                        class="form-control"
+                        placeholder="e.g. Scientific Calculator"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label>
+                        Category
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="category"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Select category
+                        </option>
+
+                        <option value="Books">
+                            Books
+                        </option>
+
+                        <option value="Electronics">
+                            Electronics
+                        </option>
+
+                        <option value="Furniture">
+                            Furniture
+                        </option>
+
+                        <option value="Clothing">
+                            Clothing
+                        </option>
+
+                        <option value="Sports">
+                            Sports
+                        </option>
+
+                        <option value="Accessories">
+                            Accessories
+                        </option>
+
+                        <option value="Other">
+                            Other
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- PRICE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Price (₹)
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="number"
+                        name="price"
+                        class="form-control"
+                        placeholder="e.g. 1200"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- CONDITION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Condition
+                        <span class="required">*</span>
+                    </label>
+
+                    <select
+                        name="condition"
+                        class="form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Select condition
+                        </option>
+
+                        <option value="New">
+                            New
+                        </option>
+
+                        <option value="Like New">
+                            Like New
+                        </option>
+
+                        <option value="Good">
+                            Good
+                        </option>
+
+                        <option value="Fair">
+                            Fair
+                        </option>
+
+                        <option value="Used">
+                            Used
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- LOCATION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Location
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="location"
+                        class="form-control"
+                        placeholder="e.g. KP-7 Hostel"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Description
+                        <span class="required">*</span>
+                    </label>
+
+                    <textarea
+                        name="description"
+                        class="form-control"
+                        placeholder="Describe the item, its condition and anything the buyer should know..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+
+                <!-- CONTACT -->
+
+                <div class="form-group">
+
+                    <label>
+                        Contact
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="text"
+                        name="contact"
+                        class="form-control"
+                        placeholder="Email / Phone"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- DATE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Date Posted
+                        <span class="required">*</span>
+                    </label>
+
+                    <input
+                        type="date"
+                        name="date"
+                        class="form-control"
+                        required
+                    >
+
+                </div>
+
+
+
+                <!-- PHOTO -->
+
+                <div class="form-group full">
+
+                    <label>
+                        Item Photo
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            name="photo"
+                            id="marketplacePhoto"
+                            accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                            onchange="previewMarketplacePhoto(event)"
+                        >
+
+                        <div class="upload-note">
+                            JPG, JPEG, PNG or WEBP
+                        </div>
+
+
+                        <div
+                            class="preview-container"
+                            id="photoPreview"
+                        >
+
+                            <img
+                                id="previewImage"
+                                src=""
+                                alt="Photo preview"
+                            >
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+            <button
+                type="submit"
+                class="submit-btn"
+            >
+                Publish Marketplace Listing
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<footer>
+    KampusX • Student Marketplace
+</footer>
+
+
+
+<script>
+
+    /* ================================================= */
+    /* SELL MODAL */
+    /* ================================================= */
+
+    function openSellModal() {
+
+        document
+            .getElementById("sellModal")
+            .classList
+            .add("show");
+
+        document.body.style.overflow = "hidden";
+
+    }
+
+
+    function closeSellModal() {
+
+        document
+            .getElementById("sellModal")
+            .classList
+            .remove("show");
+
+        document.body.style.overflow = "";
+
+    }
+
+
+
+    /* ================================================= */
+    /* CLOSE WHEN CLICKING OUTSIDE */
+    /* ================================================= */
+
+    document
+        .getElementById("sellModal")
+        .addEventListener(
+            "click",
+            function(event) {
+
+                if (
+                    event.target === this
+                ) {
+
+                    closeSellModal();
+
+                }
+
+            }
+        );
+
+
+
+    /* ================================================= */
+    /* ESC KEY */
+    /* ================================================= */
+
+    document.addEventListener(
+        "keydown",
+        function(event) {
+
+            if (
+                event.key === "Escape"
+            ) {
+
+                closeSellModal();
+
+            }
+
+        }
+    );
+
+
+
+    /* ================================================= */
+    /* PHOTO PREVIEW */
+    /* ================================================= */
+
+    function previewMarketplacePhoto(event) {
+
+        const file =
+            event.target.files[0];
+
+        const preview =
+            document.getElementById(
+                "photoPreview"
+            );
+
+        const image =
+            document.getElementById(
+                "previewImage"
+            );
+
+
+        if (!file) {
+
+            preview.style.display =
+                "none";
+
+            image.src = "";
+
+            return;
+
+        }
+
+
+        const allowedTypes = [
+
+            "image/jpeg",
+
+            "image/png",
+
+            "image/webp"
+
+        ];
+
+
+        if (
+            !allowedTypes.includes(
+                file.type
+            )
+        ) {
+
+            alert(
+                "Please select a JPG, PNG or WEBP image."
+            );
+
+            event.target.value = "";
+
+            preview.style.display =
+                "none";
+
+            return;
+
+        }
+
+
+        const reader =
+            new FileReader();
+
+
+        reader.onload =
+            function(e) {
+
+                image.src =
+                    e.target.result;
+
+                preview.style.display =
+                    "block";
+
+            };
+
+
+        reader.readAsDataURL(file);
+
+    }
+
+
+
+    /* ================================================= */
+    /* AUTOMATIC DATE */
+    /* ================================================= */
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function() {
+
+            const dateInput =
+                document.querySelector(
+                    'input[name="date"]'
+                );
+
+
+            if (
+                dateInput &&
+                !dateInput.value
+            ) {
+
+                const today =
+                    new Date();
+
+
+                const year =
+                    today.getFullYear();
+
+
+                const month =
+                    String(
+                        today.getMonth() + 1
+                    ).padStart(
+                        2,
+                        "0"
+                    );
+
+
+                const day =
+                    String(
+                        today.getDate()
+                    ).padStart(
+                        2,
+                        "0"
+                    );
+
+
+                dateInput.value =
+                    `${year}-${month}-${day}`;
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

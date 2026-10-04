@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Application Submitted | KampusX
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <div class="nav-left">
+
+        <a href="/societies" class="logo">
+            KAMPUS<span>X</span>
+        </a>
+
+        <div class="campus-badge">
+            KIIT CAMPUS
+        </div>
+
+    </div>
+
+
+    <div class="nav-right">
+
+        <a
+            href="/societies"
+            class="nav-link active">
+            Societies
+        </a>
+
+        <a
+            href="/lost-found"
+            class="nav-link">
+            Lost & Found
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<main class="success-container">
+
+
+    <div class="success-card">
+
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+
+        <div class="small-label">
+            APPLICATION RECEIVED
+        </div>
+
+
+        <h1>
+            You're in the queue.
+        </h1>
+
+
+        <p class="success-description">
+
+            Your application for
+            <strong>{{ society.name }}</strong>
+            has been submitted successfully.
+
+        </p>
+
+
+
+        <div class="application-summary">
+
+
+            <div class="summary-row">
+
+                <span>
+                    NAME
+                </span>
+
+                <strong>
+                    {{ name }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    EMAIL
+                </span>
+
+                <strong>
+                    {{ email }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    ROLE
+                </span>
+
+                <strong>
+                    {{ role }}
+                </strong>
+
+            </div>
+
+
+            <div class="summary-row">
+
+                <span>
+                    STATUS
+                </span>
+
+                <strong class="pending-text">
+                    PENDING
+                </strong>
+
+            </div>
+
+
+        </div>
+
+
+
+        <div class="success-actions">
+
+            <a
+                href="/societies"
+                class="primary-action">
+                Back to Societies
+            </a>
+
+        </div>
+
+
+    </div>
+
+</main>
+
+
+</body>
+</html>

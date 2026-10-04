@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<title>
+    {{ event.name }} | KampusX
+</title>
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}"
+>
+
+<style>
+
+body{
+    background:#080b16;
+    color:#f8fafc;
+}
+
+.page{
+    width:min(1100px,92%);
+    margin:45px auto;
+}
+
+.hero,
+.card{
+    background:#111628;
+    border:1px solid #252d45;
+    border-radius:22px;
+    padding:28px;
+}
+
+.hero{
+    position:relative;
+}
+
+.badge{
+    display:inline-block;
+    padding:7px 11px;
+    border-radius:999px;
+    background:#1d2842;
+    color:#22d3ee;
+    font-size:11px;
+    font-weight:800;
+}
+
+.hero h1{
+    font-size:42px;
+    margin:12px 0;
+}
+
+.muted{
+    color:#8994ad;
+    line-height:1.7;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:22px;
+    margin-top:22px;
+}
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:14px;
+}
+
+.info div{
+    padding:14px;
+    background:#0d1220;
+    border-radius:12px;
+}
+
+.label{
+    font-size:10px;
+    letter-spacing:1.5px;
+    color:#68738e;
+    font-weight:900;
+}
+
+.button{
+    display:inline-block;
+    padding:11px 16px;
+    border-radius:10px;
+    background:#7c3aed;
+    color:white;
+    text-decoration:none;
+    border:0;
+}
+
+.button.secondary{
+    background:#1b2338;
+}
+
+.program{
+    padding:18px 0;
+    border-bottom:1px solid #252d45;
+}
+
+.program:last-child{
+    border-bottom:0;
+}
+
+.hackathon{
+    border-color:#22d3ee;
+}
+
+.back{
+    display:inline-block;
+    margin-bottom:18px;
+    color:#22d3ee;
+    text-decoration:none;
+}
+
+.kx-notification-count{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:17px;
+    height:17px;
+    padding:0 5px;
+    margin-left:4px;
+    border-radius:999px;
+    background:#7c3aed;
+    color:white;
+    font-size:9px;
+    font-weight:800;
+    vertical-align:middle;
+}
+
+@media(max-width:750px){
+
+    .grid{
+        grid-template-columns:1fr;
+    }
+
+    .info{
+        grid-template-columns:1fr;
+    }
+
+    .hero h1{
+        font-size:32px;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="{{ url_for('home') }}"
+    >
+        Kampus<span>X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}class="active"{% endif %}
+        >
+            Home
+        </a>
+
+        <a
+            href="{{ url_for('lost_found') }}"
+            {% if request.endpoint in ['lost_found', 'lost_found_details'] %}class="active"{% endif %}
+        >
+            Lost & Found
+        </a>
+
+        <a
+            href="{{ url_for('societies') }}"
+            {% if request.endpoint in ['societies', 'society_details'] %}class="active"{% endif %}
+        >
+            Societies
+        </a>
+
+        <a
+            href="{{ url_for('events') }}"
+            {% if request.endpoint in ['events', 'event_details'] %}class="active"{% endif %}
+        >
+            Events
+        </a>
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}class="active"{% endif %}
+        >
+            Buy & Sell
+        </a>
+
+        {% if current_user %}
+
+            <a href="{{ url_for('notifications') }}">
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span class="kx-notification-count">
+                        {{ unread_notifications }}
+                    </span>
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<main class="page">
+
+
+<a
+    class="back"
+    href="{{ url_for('events') }}"
+>
+    ← Back to Events
+</a>
+
+
+
+<section
+    class="hero
+    {% if event.category == 'HACKATHON' %}
+        hackathon
+    {% endif %}"
+>
+
+
+<span class="badge">
+    {{ event.category }}
+</span>
+
+
+<h1>
+    {{ event.name }}
+</h1>
+
+
+<p class="muted">
+    {{ event.description }}
+</p>
+
+
+
+<div class="info">
+
+
+<div>
+
+<span class="label">
+    DATE
+</span>
+
+<br>
+
+{{ event.start_date }}
+
+{% if event.end_date and event.end_date != event.start_date %}
+
+    → {{ event.end_date }}
+
+{% endif %}
+
+</div>
+
+
+
+<div>
+
+<span class="label">
+    TIME
+</span>
+
+<br>
+
+{{ event.start_time }}
+
+–
+
+{{ event.end_time }}
+
+</div>
+
+
+
+<div>
+
+<span class="label">
+    VENUE
+</span>
+
+<br>
+
+{{ event.venue }}
+
+{% if event.location_details %}
+
+    <br>
+
+    {{ event.location_details }}
+
+{% endif %}
+
+</div>
+
+
+
+<div>
+
+<span class="label">
+    ORGANIZER
+</span>
+
+<br>
+
+{{ event.organizer_name }}
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<div class="grid">
+
+
+<section class="card">
+
+
+{% if event.category == 'HACKATHON' %}
+
+
+<h2>
+    💻 Hackathon Information
+</h2>
+
+
+<div class="info">
+
+
+<div>
+
+<span class="label">
+    PRIZE POOL
+</span>
+
+<br>
+
+{{ event.prize_pool or 'Not specified' }}
+
+</div>
+
+
+<div>
+
+<span class="label">
+    TEAM SIZE
+</span>
+
+<br>
+
+{{ event.team_size or 'Not specified' }}
+
+</div>
+
+
+<div>
+
+<span class="label">
+    MODE
+</span>
+
+<br>
+
+{{ event.hackathon_mode or 'Not specified' }}
+
+</div>
+
+
+</div>
+
+
+{% if event.rules_link %}
+
+<p style="margin-top:18px">
+
+<a
+    class="button secondary"
+    href="{{ event.rules_link }}"
+    target="_blank"
+    rel="noopener noreferrer"
+>
+    Rules / Problem Statement →
+</a>
+
+</p>
+
+{% endif %}
+
+
+{% endif %}
+
+
+
+<h2 style="margin-top:25px">
+    Schedule
+</h2>
+
+
+{% if programs %}
+
+
+{% for program in programs %}
+
+
+<div class="program">
+
+
+<h3>
+
+Day {{ program.day_number }}
+
+·
+
+{{ program.title }}
+
+</h3>
+
+
+<p class="muted">
+
+{{ program.program_date }}
+
+·
+
+{{ program.start_time }}
+
+–
+
+{{ program.end_time }}
+
+·
+
+{{ program.venue }}
+
+</p>
+
+
+{% if program.description %}
+
+<p class="muted">
+    {{ program.description }}
+</p>
+
+{% endif %}
+
+
+{% if program.guest_name %}
+
+<p>
+
+<strong>
+    {{ program.guest_name }}
+</strong>
+
+{% if program.guest_designation %}
+
+    · {{ program.guest_designation }}
+
+{% endif %}
+
+</p>
+
+{% endif %}
+
+
+</div>
+
+
+{% endfor %}
+
+
+{% else %}
+
+
+<p class="muted">
+    The organizer has not added a detailed day-wise schedule yet.
+</p>
+
+
+{% endif %}
+
+
+</section>
+
+
+
+<aside class="card">
+
+
+<h2>
+    Registration
+</h2>
+
+
+<p class="muted">
+
+{{ registration_count }}
+
+registration{% if registration_count != 1 %}s{% endif %}
+
+so far.
+
+</p>
+
+
+{% if event.registration_deadline %}
+
+<p class="muted">
+
+Deadline:
+
+{{ event.registration_deadline }}
+
+</p>
+
+{% endif %}
+
+
+
+{% if event.registration_required %}
+
+
+{% if already_registered %}
+
+<div class="button secondary">
+    Already Registered
+</div>
+
+
+{% else %}
+
+<form
+    method="POST"
+    action="{{ url_for('register_event', event_id=event.id) }}"
+>
+
+<button
+    class="button"
+    type="submit"
+>
+    Register →
+</button>
+
+</form>
+
+{% endif %}
+
+
+{% else %}
+
+<p class="muted">
+    Registration is not required for this event.
+</p>
+
+{% endif %}
+
+
+
+<hr
+    style="
+        border-color:#252d45;
+        margin:25px 0;
+    "
+>
+
+
+<h3>
+    Contact
+</h3>
+
+
+<p class="muted">
+    {{ event.contact }}
+</p>
+
+
+{% if event.society_id %}
+
+<a
+    class="button secondary"
+    href="{{ url_for('society_details', society_id=event.society_id) }}"
+>
+    View Organizing Society →
+</a>
+
+{% endif %}
+
+
+</aside>
+
+
+</div>
+
+
+</main>
+
+
+</body>
+
+</html>

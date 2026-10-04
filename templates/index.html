@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KampusX • Campus Platform</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: "Plus Jakarta Sans", sans-serif;
+            background:
+                radial-gradient(circle at 10% 10%, rgba(124,58,237,.18), transparent 28%),
+                radial-gradient(circle at 90% 20%, rgba(34,211,238,.10), transparent 25%),
+                #0b0f1a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(11,15,26,.92);
+            border-bottom: 1px solid rgba(255,255,255,.07);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: "Outfit", sans-serif;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .logo span {
+            color: #7c3aed;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-links a {
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            transition: .2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+            background: rgba(124,58,237,.15);
+        }
+
+        .container {
+            width: min(1180px, 92%);
+            margin: auto;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 0 70px;
+        }
+
+        .eyebrow {
+            color: #22d3ee;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: "Outfit", sans-serif;
+            font-size: clamp(45px, 7vw, 78px);
+            line-height: .95;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 span {
+            color: #7c3aed;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #94a3b8;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .hero-buttons {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .primary-btn,
+        .secondary-btn {
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .primary-btn {
+            background: #7c3aed;
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid rgba(255,255,255,.09);
+            background: rgba(255,255,255,.04);
+            color: #cbd5e1;
+        }
+
+        .section {
+            padding-bottom: 65px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .section-heading h2 {
+            font-family: "Outfit", sans-serif;
+            font-size: 25px;
+        }
+
+        .section-heading span {
+            color: #64748b;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .department-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .department-card {
+            padding: 24px;
+            min-height: 245px;
+            border-radius: 19px;
+            border: 1px solid rgba(255,255,255,.07);
+            background: linear-gradient(
+                145deg,
+                rgba(17,22,40,.97),
+                rgba(11,15,26,.97)
+            );
+            transition: .25s;
+        }
+
+        .department-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(124,58,237,.45);
+            box-shadow: 0 20px 50px rgba(0,0,0,.3);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            background: rgba(124,58,237,.13);
+            border: 1px solid rgba(124,58,237,.2);
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .department-card h3 {
+            font-family: "Outfit", sans-serif;
+            font-size: 21px;
+            margin-bottom: 9px;
+        }
+
+        .department-card p {
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.65;
+            min-height: 65px;
+        }
+
+        .open-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: #a78bfa;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 13px;
+        }
+
+        .quick-card {
+            padding: 19px;
+            border-radius: 14px;
+            background: #111628;
+            border: 1px solid rgba(255,255,255,.06);
+            transition: .2s;
+        }
+
+        .quick-card:hover {
+            border-color: rgba(124,58,237,.35);
+            transform: translateY(-2px);
+        }
+
+        .quick-card strong {
+            display: block;
+            font-size: 12px;
+            margin-bottom: 6px;
+        }
+
+        .quick-card span {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .step {
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,.06);
+            background: rgba(17,22,40,.65);
+        }
+
+        .step-number {
+            color: #7c3aed;
+            font-family: "Outfit", sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .step h3 {
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .step p {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        footer {
+            border-top: 1px solid rgba(255,255,255,.06);
+            padding: 30px 0;
+            text-align: center;
+            color: #475569;
+            font-size: 10px;
+        }
+
+        @media(max-width: 950px) {
+            .department-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .navbar {
+                height: auto;
+                padding: 16px 4%;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: flex-end;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+                padding: 7px;
+            }
+
+            .hero {
+                padding-top: 60px;
+            }
+
+            .quick-grid,
+            .steps,
+            .department-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        Kampus<span>X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a href="{{ url_for('home') }}" class="active">
+            Home
+        </a>
+
+        <a href="{{ url_for('lost_found') }}">
+            Lost & Found
+        </a>
+
+        <a href="{{ url_for('societies') }}">
+            Societies
+        </a>
+
+        <a href="{{ url_for('events') }}">
+            Events
+        </a>
+
+        <a href="{{ url_for('buy_sell') }}">
+            Buy & Sell
+        </a>
+
+        {% if current_user is defined and current_user %}
+            <a href="{{ url_for('notifications') }}">
+                🔔 Notifications
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                👤 Profile
+            </a>
+
+            <a href="{{ url_for('my_posts') }}">
+                My Posts
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+        {% else %}
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<main class="container">
+
+    <section class="hero">
+
+        <div class="eyebrow">
+            ✦ YOUR CAMPUS • ONE PLATFORM
+        </div>
+
+        <h1>
+            Everything happening<br>
+            <span>around your campus.</span>
+        </h1>
+
+        <p>
+            KampusX brings campus life together in one place.
+            Discover societies, events, lost belongings,
+            student marketplace listings and activities
+            happening around college.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="{{ url_for('events') }}"
+                class="primary-btn"
+            >
+                Explore Events
+            </a>
+
+            <a
+                href="{{ url_for('societies') }}"
+                class="secondary-btn"
+            >
+                Discover Societies
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>
+                Explore KampusX
+            </h2>
+
+            <span>
+                CAMPUS DEPARTMENTS
+            </span>
+
+        </div>
+
+
+        <div class="department-grid">
+
+            <a
+                href="{{ url_for('lost_found') }}"
+                class="department-card"
+            >
+
+                <div class="icon">
+                    📦
+                </div>
+
+                <h3>
+                    Lost & Found
+                </h3>
+
+                <p>
+                    Report lost belongings, discover found
+                    items and help students reunite with
+                    their things.
+                </p>
+
+                <span class="open-link">
+                    Explore →
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('buy_sell') }}"
+                class="department-card"
+            >
+
+                <div class="icon">
+                    🛒
+                </div>
+
+                <h3>
+                    Buy & Sell
+                </h3>
+
+                <p>
+                    Buy and sell books, electronics,
+                    furniture, sports items and other
+                    student essentials.
+                </p>
+
+                <span class="open-link">
+                    Marketplace →
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('events') }}"
+                class="department-card"
+            >
+
+                <div class="icon">
+                    🎪
+                </div>
+
+                <h3>
+                    Events
+                </h3>
+
+                <p>
+                    Discover fests, workshops, competitions,
+                    cultural programs, guest sessions and
+                    campus activities.
+                </p>
+
+                <span class="open-link">
+                    Explore Events →
+                </span>
+
+            </a>
+
+
+            <a
+                href="{{ url_for('societies') }}"
+                class="department-card"
+            >
+
+                <div class="icon">
+                    👥
+                </div>
+
+                <h3>
+                    Societies
+                </h3>
+
+                <p>
+                    Discover societies, recruitment domains,
+                    open positions and opportunities to
+                    participate.
+                </p>
+
+                <span class="open-link">
+                    Explore Societies →
+                </span>
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>
+                Quick Access
+            </h2>
+
+            <span>
+                JUMP RIGHT IN
+            </span>
+
+        </div>
+
+
+        <div class="quick-grid">
+
+            <a
+                href="{{ url_for('lost_found') }}"
+                class="quick-card"
+            >
+                <strong>
+                    🔎 Find a Lost Item
+                </strong>
+
+                <span>
+                    Search campus Lost & Found posts.
+                </span>
+            </a>
+
+
+            <a
+                href="{{ url_for('lost_found') }}"
+                class="quick-card"
+            >
+                <strong>
+                    📢 Report an Item
+                </strong>
+
+                <span>
+                    Post something you've lost or found.
+                </span>
+            </a>
+
+
+            <a
+                href="{{ url_for('buy_sell') }}"
+                class="quick-card"
+            >
+                <strong>
+                    🛍️ Student Marketplace
+                </strong>
+
+                <span>
+                    Browse things students are selling.
+                </span>
+            </a>
+
+
+            <a
+                href="{{ url_for('societies') }}"
+                class="quick-card"
+            >
+                <strong>
+                    🚀 Join a Society
+                </strong>
+
+                <span>
+                    Find recruitment opportunities.
+                </span>
+            </a>
+
+
+            <a
+                href="{{ url_for('events') }}"
+                class="quick-card"
+            >
+                <strong>
+                    🎟️ Find an Event
+                </strong>
+
+                <span>
+                    See what's happening on campus.
+                </span>
+            </a>
+
+
+            <a
+                href="{{ url_for('events') }}"
+                class="quick-card"
+            >
+                <strong>
+                    🎤 Workshops & Seminars
+                </strong>
+
+                <span>
+                    Discover guest sessions and workshops.
+                </span>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <h2>
+                How KampusX Works
+            </h2>
+
+        </div>
+
+
+        <div class="steps">
+
+            <div class="step">
+
+                <div class="step-number">
+                    01
+                </div>
+
+                <h3>
+                    Discover
+                </h3>
+
+                <p>
+                    Explore societies, events, marketplace
+                    listings and campus activities.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    02
+                </div>
+
+                <h3>
+                    Participate
+                </h3>
+
+                <p>
+                    Join societies, attend events,
+                    register for activities and connect
+                    with the campus community.
+                </p>
+
+            </div>
+
+
+            <div class="step">
+
+                <div class="step-number">
+                    03
+                </div>
+
+                <h3>
+                    Contribute
+                </h3>
+
+                <p>
+                    Create events, post items, recruit
+                    members and contribute to campus life.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<footer>
+    KampusX • Built for campus life.
+</footer>
+
+</body>
+</html>

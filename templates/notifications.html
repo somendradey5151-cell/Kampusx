@@ -1,0 +1,2145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        KampusX - Notifications
+    </title>
+
+
+    <link
+        rel="preconnect"
+        href="https://fonts.googleapis.com"
+    >
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+
+    <style>
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+
+                radial-gradient(
+                    circle at 10% 0%,
+                    rgba(124,58,237,0.14),
+                    transparent 30%
+                ),
+
+                #080b14;
+
+            color: #f8fafc;
+
+            font-family: "Inter", sans-serif;
+
+        }
+
+
+        a {
+
+            text-decoration: none;
+
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            width: 100%;
+
+            padding: 17px 5%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            background:
+                rgba(8,11,20,0.90);
+
+            backdrop-filter: blur(15px);
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,0.07);
+
+        }
+
+
+        .logo {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 22px;
+
+            font-weight: 800;
+
+            white-space: nowrap;
+
+        }
+
+
+        .logo-x {
+
+            color: #8b5cf6;
+
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+        }
+
+
+        .nav-links a {
+
+            color: #94a3b8;
+
+            padding: 9px 12px;
+
+            border-radius: 9px;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.2s;
+
+        }
+
+
+        .nav-links a:hover {
+
+            color: white;
+
+            background:
+                rgba(124,58,237,0.12);
+
+        }
+
+
+        .nav-links a.active {
+
+            color: white;
+
+            background:
+                rgba(124,58,237,0.18);
+
+        }
+
+
+
+
+        .kx-notification-count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 17px;
+            height: 17px;
+            padding: 0 5px;
+            margin-left: 4px;
+            border-radius: 999px;
+            background: #7c3aed;
+            color: white;
+            font-size: 9px;
+            font-weight: 800;
+            vertical-align: middle;
+        }
+
+        /* =====================================================
+           MAIN
+        ===================================================== */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1050px;
+
+            margin: 50px auto 90px;
+
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .small-label {
+
+            color: #8b5cf6;
+
+            font-size: 10px;
+
+            font-weight: 800;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .hero h1 {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 43px;
+
+            line-height: 1;
+
+            letter-spacing: -1px;
+
+        }
+
+
+        .hero h1 span {
+
+            color: #a78bfa;
+
+        }
+
+
+        .hero p {
+
+            max-width: 650px;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+            line-height: 1.7;
+
+            margin-top: 12px;
+
+        }
+
+
+        /* =====================================================
+           SUMMARY
+        ===================================================== */
+
+        .summary {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 14px;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        .summary-card {
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            background:
+                rgba(17,22,40,0.75);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+
+        }
+
+
+        .summary-label {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            text-transform: uppercase;
+
+        }
+
+
+        .summary-number {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 28px;
+
+            font-weight: 800;
+
+            margin-top: 6px;
+
+        }
+
+
+        .event-number {
+
+            color: #67e8f9;
+
+        }
+
+
+        .society-number {
+
+            color: #a78bfa;
+
+        }
+
+
+        .total-number {
+
+            color: #4ade80;
+
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .section {
+
+            margin-top: 38px;
+
+        }
+
+
+        .section-heading {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .section-heading h2 {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 23px;
+
+        }
+
+
+        .section-heading p {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+        }
+
+
+        /* =====================================================
+           ALERT CARD
+        ===================================================== */
+
+        .alert-list {
+
+            display: flex;
+
+            flex-direction: column;
+
+            gap: 12px;
+
+        }
+
+
+        .alert-card {
+
+            position: relative;
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 16px;
+
+            padding: 19px;
+
+            border-radius: 16px;
+
+            background:
+                rgba(17,22,40,0.80);
+
+            border:
+                1px solid
+                rgba(255,255,255,0.07);
+
+            transition: 0.2s;
+
+        }
+
+
+        .alert-card:hover {
+
+            transform: translateY(-2px);
+
+            border-color:
+                rgba(124,58,237,0.35);
+
+        }
+
+
+        .alert-icon {
+
+            flex-shrink: 0;
+
+            width: 48px;
+
+            height: 48px;
+
+            border-radius: 14px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 21px;
+
+            background:
+                rgba(124,58,237,0.12);
+
+            border:
+                1px solid
+                rgba(124,58,237,0.22);
+
+        }
+
+
+        .event-card .alert-icon {
+
+            background:
+                rgba(34,211,238,0.08);
+
+            border-color:
+                rgba(34,211,238,0.20);
+
+        }
+
+
+        .recruitment-card .alert-icon {
+
+            background:
+                rgba(168,85,247,0.10);
+
+            border-color:
+                rgba(168,85,247,0.22);
+
+        }
+
+
+        .alert-content {
+
+            flex: 1;
+
+            min-width: 0;
+
+        }
+
+
+        .alert-badge {
+
+            display: inline-block;
+
+            margin-bottom: 6px;
+
+            padding: 4px 8px;
+
+            border-radius: 6px;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            letter-spacing: 0.7px;
+
+        }
+
+
+        .event-badge {
+
+            color: #67e8f9;
+
+            background:
+                rgba(34,211,238,0.08);
+
+        }
+
+
+        .recruitment-badge {
+
+            color: #c4b5fd;
+
+            background:
+                rgba(139,92,246,0.10);
+
+        }
+
+
+        .alert-content h3 {
+
+            color: #f8fafc;
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 18px;
+
+            margin-bottom: 6px;
+
+        }
+
+
+        .alert-content p {
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        .alert-info {
+
+            display: flex;
+
+            flex-wrap: wrap;
+
+            gap: 9px 17px;
+
+            margin-top: 10px;
+
+        }
+
+
+        .info-item {
+
+            color: #64748b;
+
+            font-size: 10px;
+
+        }
+
+
+        .info-item strong {
+
+            color: #cbd5e1;
+
+        }
+
+
+        /* =====================================================
+           ACTION
+        ===================================================== */
+
+        .alert-action {
+
+            flex-shrink: 0;
+
+            display: flex;
+
+            align-items: center;
+
+        }
+
+
+        .action-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            padding: 9px 13px;
+
+            border-radius: 9px;
+
+            font-size: 10px;
+
+            font-weight: 700;
+
+            color: #c4b5fd;
+
+            background:
+                rgba(124,58,237,0.10);
+
+            border:
+                1px solid
+                rgba(124,58,237,0.25);
+
+            transition: 0.2s;
+
+        }
+
+
+        .action-btn:hover {
+
+            background:
+                rgba(124,58,237,0.20);
+
+            color: white;
+
+        }
+
+
+        .event-action {
+
+            color: #67e8f9;
+
+            background:
+                rgba(34,211,238,0.07);
+
+            border-color:
+                rgba(34,211,238,0.20);
+
+        }
+
+
+        .event-action:hover {
+
+            background:
+                rgba(34,211,238,0.15);
+
+        }
+
+
+        /* =====================================================
+           EMPTY STATE
+        ===================================================== */
+
+        .empty {
+
+            padding: 55px 25px;
+
+            text-align: center;
+
+            border:
+                1px dashed
+                rgba(255,255,255,0.10);
+
+            border-radius: 17px;
+
+            background:
+                rgba(17,22,40,0.35);
+
+        }
+
+
+        .empty-icon {
+
+            width: 60px;
+
+            height: 60px;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            border-radius: 17px;
+
+            background:
+                rgba(124,58,237,0.10);
+
+            font-size: 27px;
+
+        }
+
+
+        .empty h3 {
+
+            font-family: "Outfit", sans-serif;
+
+            font-size: 20px;
+
+            margin-bottom: 7px;
+
+        }
+
+
+        .empty p {
+
+            color: #64748b;
+
+            font-size: 12px;
+
+            line-height: 1.6;
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            margin-top: 65px;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,0.06);
+
+            color: #475569;
+
+            font-size: 10px;
+
+        }
+
+
+        footer span {
+
+            color: #8b5cf6;
+
+        }
+
+
+        /* =====================================================
+           NOTIFICATION UX
+        ===================================================== */
+
+        .notification-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 15px;
+            padding: 13px 15px;
+            border-radius: 13px;
+            background: rgba(17,22,40,0.55);
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+
+        .notification-toolbar-text {
+            color: #64748b;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .notification-toolbar-text strong {
+            color: #cbd5e1;
+        }
+
+        .alert-card.notification-unread {
+            border-color: rgba(124,58,237,0.38);
+            background: rgba(30,24,55,0.72);
+            box-shadow: 0 0 0 1px rgba(124,58,237,0.05);
+        }
+
+        .alert-card.notification-read {
+            opacity: 0.86;
+        }
+
+        .alert-card.notification-unread::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 17px;
+            bottom: 17px;
+            width: 3px;
+            border-radius: 0 4px 4px 0;
+            background: #8b5cf6;
+        }
+
+        .notification-meta {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 7px;
+        }
+
+        .notification-type {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 7px;
+            color: #c4b5fd;
+            background: rgba(124,58,237,0.10);
+            font-size: 9px;
+            font-weight: 800;
+            letter-spacing: .6px;
+            text-transform: uppercase;
+        }
+
+        .notification-new {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 7px;
+            border-radius: 7px;
+            color: #86efac;
+            background: rgba(34,197,94,0.10);
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: .7px;
+        }
+
+        .notification-read-label {
+            color: #64748b;
+            background: rgba(100,116,139,0.08);
+        }
+
+        .notification-time {
+            color: #64748b;
+            font-size: 10px;
+        }
+
+        .notification-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .action-btn.danger-soft {
+            color: #fca5a5;
+            background: rgba(239,68,68,0.07);
+            border-color: rgba(239,68,68,0.18);
+        }
+
+        .action-btn.danger-soft:hover {
+            background: rgba(239,68,68,0.14);
+        }
+
+        .action-btn.disabled-btn {
+            opacity: .45;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .empty-action {
+            display: inline-flex;
+            margin-top: 15px;
+            padding: 9px 13px;
+            border-radius: 9px;
+            color: #c4b5fd;
+            background: rgba(124,58,237,0.10);
+            border: 1px solid rgba(124,58,237,0.25);
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        @media (max-width: 750px) {
+            .notification-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .notification-toolbar form {
+                width: 100%;
+            }
+
+            .notification-toolbar .action-btn {
+                width: 100%;
+            }
+
+            .notification-actions {
+                width: 100%;
+                justify-content: flex-start;
+            }
+        }
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 750px) {
+
+            .navbar {
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                overflow-x: auto;
+
+                justify-content: flex-start;
+
+            }
+
+
+            .summary {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .alert-card {
+
+                flex-wrap: wrap;
+
+            }
+
+
+            .alert-action {
+
+                width: 100%;
+
+                margin-left: 64px;
+
+            }
+
+
+            .action-btn {
+
+                width: 100%;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .container {
+
+                width: 90%;
+
+                margin-top: 35px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size: 34px;
+
+            }
+
+
+            .alert-card {
+
+                padding: 16px;
+
+            }
+
+
+            .alert-action {
+
+                margin-left: 0;
+
+            }
+
+        }
+
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<nav class="navbar">
+
+    <a
+        href="{{ url_for('home') }}"
+        class="logo"
+    >
+        Kampus<span class="logo-x">X</span>
+    </a>
+
+    <div class="nav-links">
+
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}class="active"{% endif %}
+        >
+            Home
+        </a>
+
+        <a
+            href="{{ url_for('lost_found') }}"
+            {% if request.endpoint in ['lost_found', 'lost_found_details'] %}class="active"{% endif %}
+        >
+            Lost & Found
+        </a>
+
+        <a
+            href="{{ url_for('societies') }}"
+            {% if request.endpoint in ['societies', 'society_details'] %}class="active"{% endif %}
+        >
+            Societies
+        </a>
+
+        <a
+            href="{{ url_for('events') }}"
+            {% if request.endpoint in ['events', 'event_details'] %}class="active"{% endif %}
+        >
+            Events
+        </a>
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}class="active"{% endif %}
+        >
+            Buy & Sell
+        </a>
+
+        {% if current_user %}
+
+            <a
+                href="{{ url_for('notifications') }}"
+                class="active"
+            >
+                🔔
+                {% if unread_notifications > 0 %}
+                    <span class="kx-notification-count">
+                        {{ unread_notifications }}
+                    </span>
+                {% endif %}
+            </a>
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         HEADER
+    ================================================== -->
+
+    <section class="hero">
+
+
+        <div class="small-label">
+            KAMPUSX • CAMPUS ALERTS
+        </div>
+
+
+        <h1>
+
+            What's happening
+            <span>next?</span>
+
+        </h1>
+
+
+        <p>
+
+            Stay updated with upcoming campus events
+            and currently open society recruitments.
+            New opportunities automatically appear here.
+
+        </p>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SUMMARY
+    ================================================== -->
+
+    <section class="summary">
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Upcoming Events
+            </div>
+
+            <div class="summary-number event-number">
+
+                {{ upcoming_events|length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Open Recruitments
+            </div>
+
+            <div class="summary-number society-number">
+
+                {{ open_recruitments|length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-label">
+                Total Updates
+            </div>
+
+            <div class="summary-number total-number">
+
+                {{ upcoming_events|length + open_recruitments|length }}
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         PERSONAL NOTIFICATIONS
+    ================================================== -->
+
+    <section class="section">
+
+        <div class="section-heading">
+
+            <div>
+                <h2>🔔 Your Notifications</h2>
+                <p>Messages and activity updates for your account</p>
+            </div>
+
+            {% if personal_notifications %}
+            <form method="POST" action="{{ url_for('mark_all_notifications_read') }}">
+                <input
+                    type="hidden"
+                    name="csrf_token"
+                    value="{{ csrf_token() }}"
+                >
+                <button
+                    type="submit"
+                    class="action-btn{% if unread_notifications == 0 %} disabled-btn{% endif %}"
+                    {% if unread_notifications == 0 %}disabled{% endif %}
+                >
+                    {% if unread_notifications > 0 %}
+                        Mark all as read
+                    {% else %}
+                        All notifications read
+                    {% endif %}
+                </button>
+            </form>
+            {% endif %}
+
+        </div>
+
+        {% if personal_notifications %}
+        <div class="notification-toolbar">
+            <div class="notification-toolbar-text">
+                {% if unread_notifications > 0 %}
+                    You have <strong>{{ unread_notifications }}</strong> unread notification{% if unread_notifications != 1 %}s{% endif %}.
+                {% else %}
+                    <strong>You're all caught up.</strong> No unread notifications.
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="alert-list">
+
+            {% for notification in personal_notifications %}
+
+            <article class="alert-card {% if notification.is_read %}notification-read{% else %}notification-unread{% endif %}">
+
+                <div class="alert-icon">
+                    {% if notification.notification_type == 'event' %}
+                        🎪
+                    {% elif notification.notification_type == 'recruitment' %}
+                        🚀
+                    {% elif notification.notification_type == 'application' %}
+                        📩
+                    {% elif notification.notification_type == 'marketplace' %}
+                        🛒
+                    {% elif notification.notification_type == 'lost_found' %}
+                        🔎
+                    {% else %}
+                        🔔
+                    {% endif %}
+                </div>
+
+                <div class="alert-content">
+
+                    <div class="notification-meta">
+                        <span class="notification-type">
+                            {% if notification.notification_type == 'event' %}
+                                🎪
+                            {% elif notification.notification_type == 'recruitment' %}
+                                🚀
+                            {% elif notification.notification_type == 'application' %}
+                                📩
+                            {% elif notification.notification_type == 'marketplace' %}
+                                🛒
+                            {% elif notification.notification_type == 'lost_found' %}
+                                🔎
+                            {% else %}
+                                🔔
+                            {% endif %}
+                            {{ notification.notification_type|replace('_', ' ')|title }}
+                        </span>
+
+                        {% if notification.is_read %}
+                            <span class="notification-new notification-read-label">
+                                READ
+                            </span>
+                        {% else %}
+                            <span class="notification-new">
+                                NEW
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <h3>
+                        {{ notification.notification_type|replace('_', ' ')|title }}
+                    </h3>
+
+                    <p>{{ notification.message }}</p>
+
+                    {% if notification.created_at %}
+                    <div class="alert-info">
+                        <span class="info-item">
+                            🕒 <strong>{{ notification.created_at.strftime("%d %b %Y, %I:%M %p") if notification.created_at.strftime is defined else notification.created_at }}</strong>
+                        </span>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                {% if notification.link or not notification.is_read %}
+                <div class="alert-action notification-actions">
+
+                    {% if notification.link %}
+                    <a href="{{ notification.link }}" class="action-btn event-action">
+                        Open →
+                    </a>
+                    {% endif %}
+
+                    {% if not notification.is_read %}
+                    <form method="POST" action="{{ url_for('mark_notification_read', notification_id=notification.id) }}">
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+                        <button type="submit" class="action-btn">
+                            ✓ Mark read
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </div>
+                {% endif %}
+
+            </article>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <div class="empty-icon">🔔</div>
+            <h3>No personal notifications</h3>
+            <p>Messages about your posts, event registrations and other account activity will appear here.</p>
+            <a
+                href="{{ url_for('my_posts') }}"
+                class="empty-action"
+            >
+                Open My KampusX →
+            </a>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =================================================
+         UPCOMING EVENTS
+    ================================================== -->
+
+    <section class="section">
+
+
+        <div class="section-heading">
+
+
+            <div>
+
+                <h2>
+                    🎪 Upcoming Events
+                </h2>
+
+                <p>
+                    Events currently marked as upcoming
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if upcoming_events %}
+
+
+        <div class="alert-list">
+
+
+            {% for event in upcoming_events %}
+
+
+            <article class="alert-card event-card">
+
+
+                <div class="alert-icon">
+
+                    🎪
+
+                </div>
+
+
+                <div class="alert-content">
+
+
+                    <span class="alert-badge event-badge">
+
+                        UPCOMING EVENT
+
+                    </span>
+
+
+                    <h3>
+
+                        {{ event.name }}
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ event.description }}
+
+                    </p>
+
+
+                    <div class="alert-info">
+
+
+                        <span class="info-item">
+
+                            📅
+
+                            <strong>
+                                {{ event.start_date }}
+                            </strong>
+
+                            {% if event.end_date
+                                  and event.end_date != event.start_date %}
+
+                                →
+                                <strong>
+                                    {{ event.end_date }}
+                                </strong>
+
+                            {% endif %}
+
+                        </span>
+
+
+                        <span class="info-item">
+
+                            ⏰
+
+                            <strong>
+                                {{ event.start_time }}
+                                -
+                                {{ event.end_time }}
+                            </strong>
+
+                        </span>
+
+
+                        <span class="info-item">
+
+                            📍
+
+                            <strong>
+                                {{ event.venue }}
+                            </strong>
+
+                        </span>
+
+
+                        <span class="info-item">
+
+                            👥
+
+                            <strong>
+                                {{ event.organizer_name }}
+                            </strong>
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="alert-action">
+
+                    <a
+                        href="{{ url_for('events') }}"
+                        class="action-btn event-action"
+                    >
+
+                        View Event
+
+                    </a>
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+
+            <div class="empty-icon">
+                🎪
+            </div>
+
+
+            <h3>
+                No upcoming events
+            </h3>
+
+
+            <p>
+
+                There are no events currently marked
+                as upcoming.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         SOCIETY RECRUITMENTS
+    ================================================== -->
+
+    <section class="section">
+
+
+        <div class="section-heading">
+
+
+            <div>
+
+                <h2>
+                    🚀 Open Society Recruitments
+                </h2>
+
+                <p>
+                    Societies currently accepting applications
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+
+        {% if open_recruitments %}
+
+
+        <div class="alert-list">
+
+
+            {% for society in open_recruitments %}
+
+
+            <article class="alert-card recruitment-card">
+
+
+                <div class="alert-icon">
+
+                    🚀
+
+                </div>
+
+
+                <div class="alert-content">
+
+
+                    <span class="alert-badge recruitment-badge">
+
+                        RECRUITMENT OPEN
+
+                    </span>
+
+
+                    <h3>
+
+                        {{ society.name }}
+
+                    </h3>
+
+
+                    <p>
+
+                        {{ society.description }}
+
+                    </p>
+
+
+                    <div class="alert-info">
+
+
+                        <span class="info-item">
+
+                            🏷️
+
+                            <strong>
+                                {{ society.category }}
+                            </strong>
+
+                        </span>
+
+
+                        <span class="info-item">
+
+                            🎯 Roles:
+
+                            <strong>
+                                {{ society.roles }}
+                            </strong>
+
+                        </span>
+
+
+                        <span class="info-item">
+
+                            ⏳ Deadline:
+
+                            <strong>
+                                {{ society.deadline }}
+                            </strong>
+
+                        </span>
+
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="alert-action">
+
+                    <a
+                        href="{{
+                            url_for(
+                                'apply_society',
+                                society_id=society.id
+                            )
+                        }}"
+                        class="action-btn"
+                    >
+
+                        Apply Now
+
+                    </a>
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+
+            <div class="empty-icon">
+                👥
+            </div>
+
+
+            <h3>
+                No open recruitments
+            </h3>
+
+
+            <p>
+
+                No societies are currently accepting
+                applications.
+
+            </p>
+
+
+        </div>
+
+
+        {% endif %}
+
+
+    </section>
+
+
+
+    <!-- =================================================
+         FOOTER
+    ================================================== -->
+
+    <footer>
+
+        <span>KampusX</span>
+        • Stay connected with your campus.
+
+    </footer>
+
+
+</main>
+
+
+</body>
+
+</html>     

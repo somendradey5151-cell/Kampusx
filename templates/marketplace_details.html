@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        {{ item.item_name }} - KampusX
+    </title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            font-family: Arial, sans-serif;
+
+            background: #0b0f1a;
+
+            color: white;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+
+            height: 70px;
+
+            background: #111628;
+
+            border-bottom: 1px solid #252c45;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 35px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+        }
+
+
+        .logo {
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            color: #22d3ee;
+
+        }
+
+
+        .logo span {
+            color: #a78bfa;
+        }
+
+
+        .nav-links {
+
+            display: flex;
+
+            gap: 8px;
+
+            align-items: center;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .nav-links a {
+
+            text-decoration: none;
+
+            color: #aab3cc;
+
+            padding: 10px 14px;
+
+            border-radius: 8px;
+
+            font-size: 14px;
+
+        }
+
+
+        .nav-links a:hover,
+
+        .nav-links a.active {
+
+            background: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        .kx-notification-count {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            min-width: 17px;
+
+            height: 17px;
+
+            padding: 0 5px;
+
+            margin-left: 4px;
+
+            border-radius: 999px;
+
+            background: #7c3aed;
+
+            color: white;
+
+            font-size: 9px;
+
+            font-weight: 800;
+
+            vertical-align: middle;
+
+        }
+
+
+        /* ================= DEPARTMENT BAR ================= */
+
+        .department-bar {
+
+            background: #111628;
+
+            border-bottom: 1px solid #252c45;
+
+            padding: 14px 35px;
+
+            display: flex;
+
+            gap: 12px;
+
+            flex-wrap: wrap;
+
+        }
+
+
+        .department {
+
+            text-decoration: none;
+
+            color: #aab3cc;
+
+            background: #181e32;
+
+            border: 1px solid #2b3450;
+
+            padding: 10px 16px;
+
+            border-radius: 9px;
+
+        }
+
+
+        .department:hover,
+
+        .department.active {
+
+            background: #7c3aed;
+
+            border-color: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        /* ================= CONTAINER ================= */
+
+        .container {
+
+            width: 92%;
+
+            max-width: 1150px;
+
+            margin: 35px auto;
+
+        }
+
+
+        /* ================= BACK BUTTON ================= */
+
+        .back-link {
+
+            display: inline-block;
+
+            color: #aab3cc;
+
+            text-decoration: none;
+
+            margin-bottom: 20px;
+
+            font-size: 14px;
+
+        }
+
+
+        .back-link:hover {
+
+            color: #22d3ee;
+
+        }
+
+
+        /* ================= DETAILS CARD ================= */
+
+        .details-card {
+
+            background: #111628;
+
+            border: 1px solid #29324f;
+
+            border-radius: 18px;
+
+            padding: 30px;
+
+            display: grid;
+
+            grid-template-columns: 1fr 1fr;
+
+            gap: 35px;
+
+        }
+
+
+        /* ================= PHOTO ================= */
+
+        .photo-section {
+
+            width: 100%;
+
+        }
+
+
+        .main-photo {
+
+            width: 100%;
+
+            height: 450px;
+
+            object-fit: cover;
+
+            border-radius: 14px;
+
+            border: 1px solid #29324f;
+
+            background: #0b0f1a;
+
+        }
+
+
+        .photo-placeholder {
+
+            width: 100%;
+
+            height: 450px;
+
+            border-radius: 14px;
+
+            border: 1px dashed #303a59;
+
+            background: #0b0f1a;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #687187;
+
+            font-size: 15px;
+
+        }
+
+
+        /* ================= INFORMATION ================= */
+
+        .details-section {
+
+            display: flex;
+
+            flex-direction: column;
+
+        }
+
+
+        .category {
+
+            display: inline-block;
+
+            width: fit-content;
+
+            color: #22d3ee;
+
+            background: rgba(
+                34,
+                211,
+                238,
+                0.1
+            );
+
+            padding: 6px 10px;
+
+            border-radius: 7px;
+
+            font-size: 12px;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .item-name {
+
+            font-size: 34px;
+
+            line-height: 1.2;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .price {
+
+            font-size: 32px;
+
+            font-weight: bold;
+
+            color: #a78bfa;
+
+            margin-bottom: 15px;
+
+        }
+
+
+        .status {
+
+            display: inline-block;
+
+            width: fit-content;
+
+            padding: 6px 11px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .available {
+
+            background: rgba(
+                34,
+                197,
+                94,
+                0.15
+            );
+
+            color: #4ade80;
+
+        }
+
+
+        .sold {
+
+            background: rgba(
+                239,
+                68,
+                68,
+                0.15
+            );
+
+            color: #f87171;
+
+        }
+
+
+        .condition {
+
+            color: #facc15;
+
+            font-size: 14px;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .section-title {
+
+            font-size: 14px;
+
+            color: #c5cce0;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+
+        }
+
+
+        .description {
+
+            color: #9da7c0;
+
+            line-height: 1.7;
+
+            font-size: 15px;
+
+            margin-bottom: 25px;
+
+            white-space: pre-wrap;
+
+        }
+
+
+        /* ================= INFO BOX ================= */
+
+        .info-box {
+
+            background: #0b0f1a;
+
+            border: 1px solid #29324f;
+
+            border-radius: 11px;
+
+            padding: 16px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .info-row {
+
+            display: flex;
+
+            gap: 10px;
+
+            color: #aab3cc;
+
+            font-size: 14px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .info-row:last-child {
+
+            margin-bottom: 0;
+
+        }
+
+
+        .info-label {
+
+            color: #687187;
+
+            min-width: 75px;
+
+        }
+
+
+        /* ================= ACTIONS ================= */
+
+        .actions {
+
+            display: flex;
+
+            gap: 9px;
+
+            flex-wrap: wrap;
+
+            margin-top: auto;
+
+        }
+
+
+        .actions form {
+
+            display: inline;
+
+        }
+
+
+        .btn {
+
+            border: none;
+
+            padding: 12px 17px;
+
+            border-radius: 9px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+
+            display: inline-block;
+
+            font-weight: bold;
+
+            font-size: 13px;
+
+        }
+
+
+        .btn-primary {
+
+            background: #7c3aed;
+
+            color: white;
+
+        }
+
+
+        .btn-primary:hover {
+
+            background: #6d28d9;
+
+        }
+
+
+        .btn-secondary {
+
+            background: #202840;
+
+            color: white;
+
+        }
+
+
+        .btn-secondary:hover {
+
+            background: #2b3654;
+
+        }
+
+
+        .btn-sold {
+
+            background: #374151;
+
+            color: #d1d5db;
+
+        }
+
+
+        .btn-danger {
+
+            background: #7f1d1d;
+
+            color: #fecaca;
+
+        }
+
+
+        .btn-danger:hover {
+
+            background: #991b1b;
+
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1000px) {
+
+            .navbar {
+
+                height: auto;
+
+                min-height: 70px;
+
+                padding: 12px 20px;
+
+                gap: 10px;
+
+                flex-wrap: wrap;
+
+            }
+
+            .nav-links {
+
+                justify-content: flex-end;
+
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            .navbar {
+
+                padding: 12px 15px;
+
+            }
+
+
+            .logo {
+
+                font-size: 21px;
+
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                justify-content: flex-start;
+
+                overflow-x: auto;
+
+                padding-bottom: 3px;
+
+            }
+
+
+            .nav-links a {
+
+                padding: 8px;
+
+                font-size: 12px;
+
+                white-space: nowrap;
+
+            }
+
+
+            .department-bar {
+
+                padding: 12px 15px;
+
+            }
+
+
+            .container {
+
+                width: 94%;
+
+            }
+
+
+            .details-card {
+
+                grid-template-columns: 1fr;
+
+                padding: 20px;
+
+            }
+
+
+            .main-photo,
+
+            .photo-placeholder {
+
+                height: 320px;
+
+            }
+
+
+            .item-name {
+
+                font-size: 28px;
+
+            }
+
+
+            .price {
+
+                font-size: 27px;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .main-photo,
+
+            .photo-placeholder {
+
+                height: 260px;
+
+            }
+
+
+            .details-card {
+
+                padding: 15px;
+
+            }
+
+        }
+
+    
+
+        /* =====================================================
+           KAMPUSX MOBILE / RESPONSIVE PASS
+           Preserves existing desktop layout and functionality.
+        ===================================================== */
+
+        html {
+            overflow-x: hidden;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            max-width: 100%;
+        }
+
+        @media (max-width: 850px) {
+
+            .navbar {
+                flex-wrap: wrap;
+                gap: 10px;
+                padding-left: 5%;
+                padding-right: 5%;
+            }
+
+            .navbar .nav-links {
+                width: 100%;
+                min-width: 0;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding-bottom: 2px;
+            }
+
+            .navbar .nav-links::-webkit-scrollbar,
+            .lf-nav-links::-webkit-scrollbar {
+                display: none;
+            }
+
+            .navbar .nav-links a,
+            .lf-nav-links a {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+
+            .container,
+            main.container {
+                width: 92%;
+                max-width: none;
+            }
+
+            .grid,
+            .cards,
+            .events-grid,
+            .society-grid,
+            .item-grid,
+            .feature-grid,
+            .quick-actions,
+            .stats-grid,
+            .stats,
+            .profile-grid,
+            .two-column,
+            .form-grid,
+            .form-row,
+            .content-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .cards,
+            .quick-actions,
+            .manage-actions,
+            .bottom-actions,
+            .action-row,
+            .button-row {
+                flex-wrap: wrap;
+            }
+
+            .manage-actions a,
+            .bottom-actions a,
+            .action-row a,
+            .button-row a {
+                flex: 1 1 180px;
+                text-align: center;
+            }
+
+            .table-wrap,
+            .table-container {
+                width: 100%;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .table-wrap table,
+            .table-container table {
+                min-width: 680px;
+            }
+
+            .department-bar {
+                overflow-x: auto;
+                justify-content: flex-start;
+                white-space: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .department-bar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .department-bar a {
+                flex: 0 0 auto;
+            }
+
+            .lf-navbar {
+                flex-wrap: wrap;
+                padding-left: 5%;
+                padding-right: 5%;
+                gap: 10px;
+            }
+
+            .lf-nav-links {
+                width: 100%;
+                order: 3;
+                overflow-x: auto;
+                overflow-y: hidden;
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .lf-nav-button {
+                margin-left: auto;
+            }
+
+            .modal-content {
+                width: min(94vw, 620px);
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .hero,
+            .page-header,
+            .section-header {
+                max-width: 100%;
+            }
+
+            .hero h1 {
+                line-height: 1.05;
+            }
+
+            textarea {
+                min-height: 120px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                padding-top: 12px;
+                padding-bottom: 12px;
+            }
+
+            .navbar .logo {
+                font-size: 20px;
+            }
+
+            .nav-links a {
+                font-size: 10px !important;
+                padding: 8px 9px !important;
+            }
+
+            .container,
+            main.container {
+                width: 94%;
+                margin-top: 30px;
+                margin-bottom: 55px;
+            }
+
+            .hero h1 {
+                font-size: clamp(30px, 9vw, 42px);
+                letter-spacing: -1px;
+            }
+
+            .hero p,
+            .section-description,
+            .muted {
+                line-height: 1.6;
+            }
+
+            .card,
+            .item,
+            .section-card,
+            .details-card,
+            .summary-card {
+                width: 100%;
+            }
+
+            .card,
+            .item,
+            .details-card {
+                padding: 16px !important;
+            }
+
+            .quick-actions a,
+            .action-button,
+            .small-button,
+            .button,
+            .primary-button,
+            .secondary-button {
+                min-height: 42px;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            input,
+            select,
+            textarea {
+                width: 100%;
+                font-size: 14px;
+            }
+
+            .form-actions,
+            .manage-actions,
+            .bottom-actions,
+            .quick-actions,
+            .button-row,
+            .action-row {
+                width: 100%;
+                gap: 8px;
+            }
+
+            .form-actions > *,
+            .manage-actions > *,
+            .bottom-actions > *,
+            .quick-actions > *,
+            .button-row > *,
+            .action-row > * {
+                flex: 1 1 100%;
+                width: 100%;
+                margin-left: 0 !important;
+            }
+
+            .alert-card {
+                min-width: 0;
+            }
+
+            .alert-content {
+                min-width: 0;
+                overflow-wrap: anywhere;
+            }
+
+            .alert-action {
+                width: 100%;
+                margin-left: 0 !important;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 7px;
+            }
+
+            .alert-action form,
+            .alert-action .action-btn {
+                width: 100%;
+            }
+
+            .stats,
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat {
+                min-width: 0;
+            }
+
+            .profile-header {
+                gap: 12px;
+            }
+
+            .profile-header h1 {
+                overflow-wrap: anywhere;
+            }
+
+            .account-row {
+                align-items: flex-start;
+                overflow-wrap: anywhere;
+            }
+
+            .lf-navbar {
+                padding-top: 10px;
+                padding-bottom: 10px;
+            }
+
+            .lf-nav-links a {
+                font-size: 10px;
+                padding: 8px 9px;
+            }
+
+            .lf-nav-button {
+                font-size: 10px;
+                padding: 9px 11px;
+            }
+
+            .lf-hero h1 {
+                font-size: clamp(36px, 11vw, 48px);
+            }
+
+            .lf-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .lf-photo {
+                height: auto;
+                max-height: 280px;
+            }
+
+            .search-box,
+            .controls,
+            .filter-bar {
+                width: 100%;
+            }
+
+            .filter-bar,
+            .controls {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            footer {
+                padding-bottom: 20px;
+            }
+        }
+
+        @media (max-width: 430px) {
+
+            .container,
+            main.container {
+                width: 95%;
+            }
+
+            .nav-links a {
+                font-size: 9px !important;
+                padding: 7px 8px !important;
+            }
+
+            .summary-number {
+                font-size: 24px;
+            }
+
+            .alert-card {
+                padding: 14px !important;
+            }
+
+            .alert-icon {
+                width: 42px;
+                height: 42px;
+                border-radius: 12px;
+            }
+
+            .alert-content h3 {
+                font-size: 16px;
+            }
+
+            .alert-content p {
+                font-size: 11px;
+            }
+        }
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================================================= -->
+<!-- NAVBAR -->
+<!-- ================================================= -->
+
+<nav class="navbar">
+
+    <a
+        class="logo"
+        href="{{ url_for('home') }}"
+    >
+        Kampus<span>X</span>
+    </a>
+
+
+    <div class="nav-links">
+
+        <a
+            href="{{ url_for('home') }}"
+            {% if request.endpoint == 'home' %}
+                class="active"
+            {% endif %}
+        >
+            Home
+        </a>
+
+
+        <a
+            href="{{ url_for('lost_found') }}"
+            {% if request.endpoint in ['lost_found', 'lost_found_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Lost & Found
+        </a>
+
+
+        <a
+            href="{{ url_for('societies') }}"
+            {% if request.endpoint in ['societies', 'society_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Societies
+        </a>
+
+
+        <a
+            href="{{ url_for('events') }}"
+            {% if request.endpoint in ['events', 'event_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Events
+        </a>
+
+
+        <a
+            href="{{ url_for('buy_sell') }}"
+            {% if request.endpoint in ['buy_sell', 'marketplace_details'] %}
+                class="active"
+            {% endif %}
+        >
+            Buy & Sell
+        </a>
+
+
+        {% if current_user %}
+
+            <a href="{{ url_for('notifications') }}">
+
+                🔔
+
+                {% if unread_notifications > 0 %}
+
+                    <span class="kx-notification-count">
+                        {{ unread_notifications }}
+                    </span>
+
+                {% endif %}
+
+            </a>
+
+
+            <a href="{{ url_for('my_posts') }}">
+                My KampusX
+            </a>
+
+
+            <a href="{{ url_for('profile') }}">
+                Profile
+            </a>
+
+
+            <a href="{{ url_for('logout') }}">
+                Logout
+            </a>
+
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}">
+                Login
+            </a>
+
+
+            <a href="{{ url_for('register') }}">
+                Register
+            </a>
+
+        {% endif %}
+
+    </div>
+
+</nav>
+
+
+<!-- ================================================= -->
+<!-- DEPARTMENT BAR -->
+<!-- ================================================= -->
+
+<div class="department-bar">
+
+    <a
+        href="{{ url_for('lost_found') }}"
+        class="department"
+    >
+        📦 Lost & Found
+    </a>
+
+
+    <a
+        href="{{ url_for('societies') }}"
+        class="department"
+    >
+        👥 Societies & Recruitment
+    </a>
+
+
+    <a
+        href="{{ url_for('buy_sell') }}"
+        class="department active"
+    >
+        🛒 Buy & Sell
+    </a>
+
+</div>
+
+
+<!-- ================================================= -->
+<!-- MAIN -->
+<!-- ================================================= -->
+
+<div class="container">
+
+
+    <a
+        href="{{ url_for('buy_sell') }}"
+        class="back-link"
+    >
+        ← Back to Buy & Sell
+    </a>
+
+
+    <div class="details-card">
+
+
+        <!-- ========================================= -->
+        <!-- PHOTO -->
+        <!-- ========================================= -->
+
+        <div class="photo-section">
+
+            {% if item.photo %}
+
+                <img
+                    src="{{ url_for(
+                        'marketplace_image',
+                        filename=item.photo
+                    ) }}"
+                    alt="{{ item.item_name }}"
+                    class="main-photo"
+                >
+
+            {% else %}
+
+                <div class="photo-placeholder">
+
+                    📷 No photo added
+
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- ========================================= -->
+        <!-- INFORMATION -->
+        <!-- ========================================= -->
+
+        <div class="details-section">
+
+
+            <div class="category">
+
+                {{ item.category }}
+
+            </div>
+
+
+            <h1 class="item-name">
+
+                {{ item.item_name }}
+
+            </h1>
+
+
+            <div class="price">
+
+                ₹{{ "%.2f"|format(item.price) }}
+
+            </div>
+
+
+            {% if item.status == "AVAILABLE" %}
+
+                <span class="status available">
+
+                    AVAILABLE
+
+                </span>
+
+            {% else %}
+
+                <span class="status sold">
+
+                    SOLD
+
+                </span>
+
+            {% endif %}
+
+
+            <div class="condition">
+
+                Condition:
+                {{ item.condition }}
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- DESCRIPTION -->
+            <!-- ===================================== -->
+
+            <div class="section-title">
+
+                Description
+
+            </div>
+
+
+            <div class="description">
+
+                {{ item.description }}
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- ITEM INFORMATION -->
+            <!-- ===================================== -->
+
+            <div class="info-box">
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        📍 Location
+                    </span>
+
+                    <span>
+                        {{ item.location }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        📅 Listed
+                    </span>
+
+                    <span>
+                        {{ item.date }}
+                    </span>
+
+                </div>
+
+
+                <div class="info-row">
+
+                    <span class="info-label">
+                        📞 Contact
+                    </span>
+
+                    <span>
+                        {{ item.contact }}
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- ===================================== -->
+            <!-- ACTIONS -->
+            <!-- ===================================== -->
+
+            <div class="actions">
+
+                {% if current_user and (
+                    item.user_id == current_user.id
+                    or current_user.is_admin
+                ) %}
+
+
+                    {% if item.status == "AVAILABLE" %}
+
+                        <form
+                            method="POST"
+                            action="{{ url_for(
+                                'mark_sold',
+                                item_id=item.id
+                            ) }}"
+                            onsubmit="return confirm(
+                                'Mark this item as sold?'
+                            );"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="csrf_token"
+                                value="{{ csrf_token() }}"
+                            >
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary"
+                            >
+                                Mark Sold
+                            </button>
+
+                        </form>
+
+                    {% else %}
+
+                        <span class="btn btn-sold">
+
+                            SOLD
+
+                        </span>
+
+                    {% endif %}
+
+
+                    <a
+                        href="{{ url_for(
+                            'edit_marketplace',
+                            item_id=item.id
+                        ) }}"
+                        class="btn btn-secondary"
+                    >
+                        Edit
+                    </a>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for(
+                            'delete_marketplace',
+                            item_id=item.id
+                        ) }}"
+                        onsubmit="return confirm(
+                            'Delete this listing?'
+                        );"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token() }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="btn btn-danger"
+                        >
+                            Delete
+                        </button>
+
+                    </form>
+
+
+                {% endif %}
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>
