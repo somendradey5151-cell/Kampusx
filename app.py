@@ -81,6 +81,7 @@ from routes.events import (
 )
 from routes.notifications import register_notification_routes
 from routes.admin import register_admin_routes
+from api import register_api_routes
 
 register_auth_routes(app)
 register_profile_routes(app)
@@ -90,6 +91,7 @@ register_society_routes(app)
 register_event_routes(app)
 register_notification_routes(app)
 register_admin_routes(app)
+register_api_routes(app)
 
 
 # =========================================================
