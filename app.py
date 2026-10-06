@@ -683,6 +683,7 @@ with app.app_context():
         cleanup_expired_recruitment()
         cleanup_expired_lost_found()
         cleanup_expired_marketplace()
-    app.run(
-        debug=app.config["DEBUG"]
-    )
+    if __name__ == "__main__":
+        app.run(
+            debug=app.config["DEBUG"]
+        )

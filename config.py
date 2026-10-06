@@ -1,4 +1,5 @@
 from dotenv import load_dotenv
+from sqlalchemy.engine import URL
 import os
 
 
@@ -20,9 +21,9 @@ def configure_app(app):
 
     load_dotenv()
 
-    # =========================================================
-    # ENVIRONMENT
-    # =========================================================
+    # ---------------------------------------------------------
+    # Environment
+    # ---------------------------------------------------------
 
     environment = os.environ.get(
         "KAMPUSX_ENV",
@@ -38,54 +39,85 @@ def configure_app(app):
 
     app.config["KAMPUSX_ENV"] = environment
 
-    # =========================================================
-    # DATABASE
-    # =========================================================
+    # ---------------------------------------------------------
+    # Database
+    # ---------------------------------------------------------
 
-    # Keep SQLite as the default for now.
-    #
-    # Phase 6B will allow us to move KampusX to PostgreSQL
-    # without changing the application code.
-
-    app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get(
-        "KAMPUSX_DATABASE_URL",
-        "sqlite:///campus.db"
+    db_user = os.environ.get(
+        "KAMPUSX_DB_USER",
+        "postgres"
     )
+
+    db_password = os.environ.get(
+        "KAMPUSX_DB_PASSWORD",
+        ""
+    )
+
+    db_host = os.environ.get(
+        "KAMPUSX_DB_HOST",
+        "localhost"
+    )
+
+    db_port = int(
+        os.environ.get(
+            "KAMPUSX_DB_PORT",
+            "5432"
+        )
+    )
+
+    db_name = os.environ.get(
+        "KAMPUSX_DB_NAME",
+        "kampusx"
+    )
+
+    # Build the PostgreSQL URL safely.
+    # This avoids problems if the password contains
+    # characters such as @, #, :, /, etc.
+
+    if db_password:
+        app.config["SQLALCHEMY_DATABASE_URI"] = URL.create(
+            drivername="postgresql+psycopg",
+            username=db_user,
+            password=db_password,
+            host=db_host,
+            port=db_port,
+            database=db_name
+        )
+    else:
+        # Development fallback only.
+        # This keeps the application from crashing if
+        # PostgreSQL credentials have not been configured.
+        app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///campus.db"
 
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-    # =========================================================
-    # SECRET KEY
-    # =========================================================
+    # ---------------------------------------------------------
+    # Secret key
+    # ---------------------------------------------------------
 
     secret_key = os.environ.get(
         "KAMPUSX_SECRET_KEY"
     )
 
     if not secret_key:
+
         if environment == "production":
             raise RuntimeError(
                 "KAMPUSX_SECRET_KEY must be configured "
                 "when KAMPUSX_ENV=production."
             )
 
-        # Development fallback.
-        #
-        # IMPORTANT:
-        # This fallback is only for local development.
-        # Production must always provide a real secret key.
-        secret_key = "development-only-change-this-secret"
+        secret_key = (
+            "development-only-change-this-secret"
+        )
 
     app.config["SECRET_KEY"] = secret_key
 
-    # =========================================================
-    # DEBUG
-    # =========================================================
+    # ---------------------------------------------------------
+    # Debug
+    # ---------------------------------------------------------
 
     if environment == "production":
-
-        # Production must never accidentally run with
-        # Flask's interactive debugger enabled.
 
         app.config["DEBUG"] = False
 
@@ -96,9 +128,9 @@ def configure_app(app):
             True
         )
 
-    # =========================================================
-    # REQUEST / UPLOAD LIMITS
-    # =========================================================
+    # ---------------------------------------------------------
+    # Upload limit
+    # ---------------------------------------------------------
 
     app.config["MAX_CONTENT_LENGTH"] = int(
         os.environ.get(
@@ -107,14 +139,18 @@ def configure_app(app):
         )
     )
 
-    # =========================================================
-    # ACCOUNT / SECURITY CONFIGURATION
-    # =========================================================
+    # ---------------------------------------------------------
+    # College email
+    # ---------------------------------------------------------
 
     app.config["COLLEGE_EMAIL_DOMAIN"] = os.environ.get(
         "KAMPUSX_COLLEGE_EMAIL_DOMAIN",
         "kiit.ac.in"
     ).strip().lower().lstrip("@").rstrip(".")
+
+    # ---------------------------------------------------------
+    # Password reset
+    # ---------------------------------------------------------
 
     app.config["PASSWORD_RESET_MINUTES"] = int(
         os.environ.get(
@@ -123,7 +159,10 @@ def configure_app(app):
         )
     )
 
-    # API authentication token lifetime.
+    # ---------------------------------------------------------
+    # API token
+    # ---------------------------------------------------------
+
     app.config["API_TOKEN_DAYS"] = int(
         os.environ.get(
             "KAMPUSX_API_TOKEN_DAYS",
@@ -131,9 +170,9 @@ def configure_app(app):
         )
     )
 
-    # =========================================================
+    # ---------------------------------------------------------
     # SMTP
-    # =========================================================
+    # ---------------------------------------------------------
 
     app.config["SMTP_HOST"] = os.environ.get(
         "KAMPUSX_SMTP_HOST",
@@ -167,9 +206,9 @@ def configure_app(app):
         True
     )
 
-    # =========================================================
-    # SESSION SECURITY
-    # =========================================================
+    # ---------------------------------------------------------
+    # Session security
+    # ---------------------------------------------------------
 
     app.config["SESSION_COOKIE_HTTPONLY"] = True
 
@@ -180,9 +219,9 @@ def configure_app(app):
         False
     )
 
-    # =========================================================
-    # UPLOAD FOLDERS
-    # =========================================================
+    # ---------------------------------------------------------
+    # Upload folders
+    # ---------------------------------------------------------
 
     app.config["UPLOAD_FOLDER"] = os.path.join(
         app.root_path,
@@ -219,9 +258,9 @@ def configure_app(app):
         "event_payments"
     )
 
-    # =========================================================
-    # ALLOWED IMAGE EXTENSIONS
-    # =========================================================
+    # ---------------------------------------------------------
+    # Allowed image extensions
+    # ---------------------------------------------------------
 
     app.config["ALLOWED_IMAGE_EXTENSIONS"] = {
         "jpg",
