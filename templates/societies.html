@@ -2060,6 +2060,7 @@
         <form
             action="{{ url_for('add_society') }}"
             method="POST"
+            enctype="multipart/form-data"
             onsubmit="collectDomains()"
         >
 
@@ -2086,6 +2087,27 @@
                     required
                 >
 
+            </div>
+
+            <!-- OFFICIAL LOGO -->
+
+            <div class="field">
+            
+                <label>
+                    Official Society Logo
+                </label>
+            
+                <input
+                    type="file"
+                    name="logo"
+                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                >
+            
+                <div class="logo-help">
+                    Upload your official society logo.
+                    JPG, PNG or WEBP • max 5 MB.
+                </div>
+            
             </div>
 
 

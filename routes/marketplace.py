@@ -1,13 +1,23 @@
-from flask import current_app, render_template, request, redirect, url_for, flash, send_from_directory
+from flask import (
+    current_app,
+    render_template,
+    request,
+    redirect,
+    url_for,
+    flash,
+    send_from_directory
+)
 
-from werkzeug.utils import secure_filename
-
-import os
 from datetime import datetime, timedelta, timezone
 
 from extensions import db
 from models import User, MarketplaceItem, Notification
 from auth import get_current_user, login_required
+
+from storage import (
+    save_image,
+    delete_file
+)
 
 
 def can_manage_marketplace_item(item, user):
@@ -18,7 +28,11 @@ def can_manage_marketplace_item(item, user):
     if user.is_admin:
         return True
 
-    return item.user_id is not None and item.user_id == user.id
+    return (
+        item.user_id is not None
+        and item.user_id == user.id
+    )
+
 
 def buy_sell():
 
@@ -65,49 +79,23 @@ def buy_sell():
 
         if photo and photo.filename:
 
-            extension = os.path.splitext(
-                photo.filename
-            )[1].lower().replace(
-                ".",
-                ""
-            )
+            try:
 
-            if extension not in current_app.config[
-                "ALLOWED_IMAGE_EXTENSIONS"
-            ]:
+                filename = save_image(
+                    photo,
+                    "marketplace",
+                    prefix=f"marketplace_{item.id}"
+                )
+
+            except ValueError as error:
 
                 db.session.delete(item)
                 db.session.commit()
 
                 return (
-                    "Only JPG, JPEG, PNG and WEBP images are allowed.",
+                    str(error),
                     400
                 )
-
-            os.makedirs(
-                current_app.config[
-                    "MARKETPLACE_UPLOAD_FOLDER"
-                ],
-                exist_ok=True
-            )
-
-            safe_name = secure_filename(
-                photo.filename
-            )
-
-            filename = (
-                f"marketplace_{item.id}_"
-                f"{safe_name}"
-            )
-
-            photo.save(
-                os.path.join(
-                    current_app.config[
-                        "MARKETPLACE_UPLOAD_FOLDER"
-                    ],
-                    filename
-                )
-            )
 
             item.photo = filename
 
@@ -174,6 +162,7 @@ def buy_sell():
         status=status
     )
 
+
 def marketplace_details(item_id):
 
     item = MarketplaceItem.query.get_or_404(
@@ -194,6 +183,7 @@ def marketplace_details(item_id):
         item=item,
         owner=owner
     )
+
 
 def contact_seller(item_id):
 
@@ -273,6 +263,7 @@ def contact_seller(item_id):
         )
     )
 
+
 def edit_marketplace(item_id):
 
     item = MarketplaceItem.query.get_or_404(
@@ -344,62 +335,31 @@ def edit_marketplace(item_id):
 
         if photo and photo.filename:
 
-            extension = os.path.splitext(
-                photo.filename
-            )[1].lower().replace(
-                ".",
-                ""
-            )
-
-            if extension not in current_app.config[
-                "ALLOWED_IMAGE_EXTENSIONS"
-            ]:
-
-                return (
-                    "Only JPG, JPEG, PNG and WEBP images are allowed.",
-                    400
-                )
-
-            os.makedirs(
-                current_app.config[
-                    "MARKETPLACE_UPLOAD_FOLDER"
-                ],
-                exist_ok=True
-            )
-
             old_photo = item.photo
 
-            safe_name = secure_filename(
-                photo.filename
-            )
+            try:
 
-            filename = (
-                f"marketplace_{item.id}_"
-                f"{safe_name}"
-            )
-
-            photo.save(
-                os.path.join(
-                    current_app.config[
-                        "MARKETPLACE_UPLOAD_FOLDER"
-                    ],
-                    filename
+                filename = save_image(
+                    photo,
+                    "marketplace",
+                    prefix=f"marketplace_{item.id}"
                 )
-            )
+
+            except ValueError as error:
+
+                return (
+                    str(error),
+                    400
+                )
 
             item.photo = filename
 
             if old_photo:
 
-                old_path = os.path.join(
-                    current_app.config[
-                        "MARKETPLACE_UPLOAD_FOLDER"
-                    ],
-                    old_photo
+                delete_file(
+                    old_photo,
+                    "marketplace"
                 )
-
-                if os.path.exists(old_path):
-                    os.remove(old_path)
 
         db.session.commit()
 
@@ -411,6 +371,7 @@ def edit_marketplace(item_id):
         "edit_marketplace.html",
         item=item
     )
+
 
 def delete_marketplace(item_id):
 
@@ -436,15 +397,10 @@ def delete_marketplace(item_id):
 
     if item.photo:
 
-        photo_path = os.path.join(
-            current_app.config[
-                "MARKETPLACE_UPLOAD_FOLDER"
-            ],
-            item.photo
+        delete_file(
+            item.photo,
+            "marketplace"
         )
-
-        if os.path.exists(photo_path):
-            os.remove(photo_path)
 
     db.session.delete(item)
     db.session.commit()
@@ -452,6 +408,7 @@ def delete_marketplace(item_id):
     return redirect(
         url_for("buy_sell")
     )
+
 
 def mark_sold(item_id):
 
@@ -483,6 +440,7 @@ def mark_sold(item_id):
         url_for("buy_sell")
     )
 
+
 def marketplace_image(filename):
 
     return send_from_directory(
@@ -492,9 +450,12 @@ def marketplace_image(filename):
         filename
     )
 
+
 def cleanup_expired_marketplace():
 
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(
+        timezone.utc
+    ).date()
 
     items = MarketplaceItem.query.all()
 
@@ -503,17 +464,25 @@ def cleanup_expired_marketplace():
     for item in items:
 
         try:
+
             item_date = datetime.strptime(
                 item.date,
                 "%Y-%m-%d"
             ).date()
 
-        except (TypeError, ValueError):
+        except (
+            TypeError,
+            ValueError
+        ):
+
             # Ignore invalid date values safely.
             continue
 
         # Keep Buy & Sell posts for 90 days.
-        delete_after = item_date + timedelta(days=90)
+        delete_after = (
+            item_date
+            + timedelta(days=90)
+        )
 
         if today >= delete_after:
 
@@ -523,18 +492,10 @@ def cleanup_expired_marketplace():
 
             if item.photo:
 
-                photo_file = os.path.join(
-                    current_app.config["MARKETPLACE_UPLOAD_FOLDER"],
-                    item.photo
+                delete_file(
+                    item.photo,
+                    "marketplace"
                 )
-
-                if os.path.exists(photo_file):
-
-                    try:
-                        os.remove(photo_file)
-
-                    except OSError:
-                        pass
 
             # ---------------------------------------------
             # Delete Buy & Sell database record
@@ -550,8 +511,10 @@ def cleanup_expired_marketplace():
 
         print(
             f"KampusX cleanup: deleted "
-            f"{deleted_count} expired Buy & Sell item(s)."
+            f"{deleted_count} expired "
+            f"Buy & Sell item(s)."
         )
+
 
 def register_marketplace_routes(app):
 

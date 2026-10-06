@@ -20,22 +20,12 @@ from models import (
 )
 
 from auth import get_current_user, login_required
+from storage import save_image, delete_file
 
 import os
 import secrets
 from datetime import datetime, timedelta, timezone
 
-
-def allowed_image(filename):
-
-    if not filename or "." not in filename:
-        return False
-
-    extension = filename.rsplit(".", 1)[1].lower()
-
-    return extension in current_app.config[
-        "ALLOWED_IMAGE_EXTENSIONS"
-    ]
 
 
 def can_manage_society_events(society, current_user):
@@ -325,40 +315,30 @@ def events():
                     "Please upload the payment scanner / QR image.",
                     "danger"
                 )
-
+        
                 return redirect(
                     url_for("events")
                 )
-
-            if not allowed_image(
-                payment_scanner.filename
-            ):
+        
+            try:
+            
+                payment_scanner_filename = save_image(
+                    payment_scanner,
+                    "event_payment",
+                    prefix="payment"
+                )
+        
+            except ValueError as error:
+            
                 flash(
-                    "Only JPG, JPEG, PNG and WEBP scanner images are allowed.",
+                    str(error),
                     "danger"
                 )
-
+        
                 return redirect(
                     url_for("events")
                 )
-
-            os.makedirs(
-                current_app.config["EVENT_PAYMENT_UPLOAD_FOLDER"],
-                exist_ok=True
-            )
-
-            payment_scanner_filename = (
-                f"payment_{secrets.token_hex(8)}_"
-                f"{secure_filename(payment_scanner.filename)}"
-            )
-
-            payment_scanner.save(
-                os.path.join(
-                    current_app.config["EVENT_PAYMENT_UPLOAD_FOLDER"],
-                    payment_scanner_filename
-                )
-            )
-
+        
             # For a scanner-based event, payment_link is only the
             # optional registration Google Form shown after payment.
             payment_link = scanner_registration_link

@@ -223,38 +223,64 @@ def configure_app(app):
     # Upload folders
     # ---------------------------------------------------------
 
-    app.config["UPLOAD_FOLDER"] = os.path.join(
+    # =========================================================
+    # FILE STORAGE
+    # =========================================================
+
+    storage_root = os.environ.get(
+        "KAMPUSX_STORAGE_ROOT",
+        "uploads"
+    ).strip()
+
+    public_storage_root = os.environ.get(
+        "KAMPUSX_PUBLIC_STORAGE_ROOT",
+        "static/uploads"
+    ).strip()
+
+    private_storage_root = os.environ.get(
+        "KAMPUSX_PRIVATE_STORAGE_ROOT",
+        "uploads/private"
+    ).strip()
+
+    app.config["STORAGE_ROOT"] = os.path.join(
         app.root_path,
-        "uploads",
-        "private",
+        storage_root
+    )
+
+    app.config["PUBLIC_STORAGE_ROOT"] = os.path.join(
+        app.root_path,
+        public_storage_root
+    )
+
+    app.config["PRIVATE_STORAGE_ROOT"] = os.path.join(
+        app.root_path,
+        private_storage_root
+    )
+
+    # Private files
+    app.config["UPLOAD_FOLDER"] = os.path.join(
+        app.config["PRIVATE_STORAGE_ROOT"],
         "resumes"
     )
 
+    # Public files
     app.config["MARKETPLACE_UPLOAD_FOLDER"] = os.path.join(
-        app.root_path,
-        "static",
-        "uploads",
+        app.config["PUBLIC_STORAGE_ROOT"],
         "marketplace"
     )
 
     app.config["LOST_FOUND_UPLOAD_FOLDER"] = os.path.join(
-        app.root_path,
-        "static",
-        "uploads",
+        app.config["PUBLIC_STORAGE_ROOT"],
         "lost_found"
     )
 
     app.config["SOCIETY_UPLOAD_FOLDER"] = os.path.join(
-        app.root_path,
-        "static",
-        "uploads",
+        app.config["PUBLIC_STORAGE_ROOT"],
         "societies"
     )
 
     app.config["EVENT_PAYMENT_UPLOAD_FOLDER"] = os.path.join(
-        app.root_path,
-        "static",
-        "uploads",
+        app.config["PUBLIC_STORAGE_ROOT"],
         "event_payments"
     )
 
