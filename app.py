@@ -684,10 +684,5 @@ with app.app_context():
         cleanup_expired_lost_found()
         cleanup_expired_marketplace()
     app.run(
-        debug=(
-            os.environ.get(
-                "KAMPUSX_DEBUG",
-                "true"
-            ).lower() == "true"
-        )
+        debug=app.config["DEBUG"]
     )
