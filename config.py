@@ -163,10 +163,17 @@ def configure_app(app):
     # API token
     # ---------------------------------------------------------
 
-    app.config["API_TOKEN_DAYS"] = int(
+    app.config["API_ACCESS_TOKEN_DAYS"] = int(
         os.environ.get(
-            "KAMPUSX_API_TOKEN_DAYS",
-            "30"
+            "KAMPUSX_API_ACCESS_TOKEN_DAYS",
+            "15"
+        )
+    )
+    
+    app.config["API_REFRESH_TOKEN_DAYS"] = int(
+        os.environ.get(
+            "KAMPUSX_API_REFRESH_TOKEN_DAYS",
+            "180"
         )
     )
 

@@ -93,6 +93,53 @@ class PasswordResetToken(db.Model):
         default=datetime.utcnow
     )
 
+# =========================================================
+# API REFRESH TOKEN
+# =========================================================
+
+class ApiRefreshToken(db.Model):
+
+    id = db.Column(
+        db.Integer,
+        primary_key=True
+    )
+
+    token_id = db.Column(
+        db.String(64),
+        unique=True,
+        nullable=False,
+        index=True
+    )
+
+    user_id = db.Column(
+        db.Integer,
+        db.ForeignKey("user.id"),
+        nullable=False,
+        index=True
+    )
+
+    expires_at = db.Column(
+        db.DateTime,
+        nullable=False
+    )
+
+    revoked = db.Column(
+        db.Boolean,
+        nullable=False,
+        default=False
+    )
+
+    replaced_by_token_id = db.Column(
+        db.String(64),
+        nullable=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        default=datetime.utcnow
+    )
+
+
 class LostFoundItem(db.Model):
 
     id = db.Column(
