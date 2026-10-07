@@ -17,6 +17,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from sqlalchemy import inspect, text
 
 from functools import wraps
+from flask_cors import CORS
 
 import os
 import secrets
@@ -66,6 +67,15 @@ def allowed_image(filename):
 db.init_app(app)
 csrf.init_app(app)
 limiter.init_app(app)
+
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": app.config["CORS_ORIGINS"]
+        }
+    }
+)
 
 from models import (
     User, PasswordResetToken, LostFoundItem, Society, SocietyApplication,

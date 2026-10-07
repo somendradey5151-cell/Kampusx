@@ -306,3 +306,16 @@ def configure_app(app):
         "png",
         "webp"
     }
+
+    # ---------------------------------------------------------
+    # CORS
+    # ---------------------------------------------------------
+
+    app.config["CORS_ORIGINS"] = [
+        origin.strip()
+        for origin in os.environ.get(
+            "KAMPUSX_CORS_ORIGINS",
+            ""
+        ).split(",")
+        if origin.strip()
+    ]
