@@ -12,6 +12,7 @@ from werkzeug.security import check_password_hash
 
 from extensions import csrf, db
 from models import User, ApiRefreshToken
+from extensions import db, limiter
 
 
 # =========================================================
@@ -275,6 +276,7 @@ def register_api_auth_routes(app):
     # =====================================================
 
     @app.post("/api/auth/login")
+    @limiter.limit("5 per minute")
     @csrf.exempt
     def api_login():
 
@@ -334,6 +336,7 @@ def register_api_auth_routes(app):
     # =====================================================
 
     @app.post("/api/auth/refresh")
+    @limiter.limit("10 per minute")
     @csrf.exempt
     def api_refresh():
 

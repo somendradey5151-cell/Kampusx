@@ -169,12 +169,17 @@ def configure_app(app):
             "15"
         )
     )
-    
+
     app.config["API_REFRESH_TOKEN_DAYS"] = int(
         os.environ.get(
             "KAMPUSX_API_REFRESH_TOKEN_DAYS",
             "180"
         )
+    )
+
+    app.config["API_RATE_LIMIT"] = os.environ.get(
+        "KAMPUSX_API_RATE_LIMIT",
+        "120 per minute"
     )
 
     # ---------------------------------------------------------

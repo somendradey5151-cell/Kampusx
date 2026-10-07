@@ -1,4 +1,5 @@
 from flask import (
+    app,
     current_app,
     render_template,
     request,
@@ -23,7 +24,7 @@ from email.message import EmailMessage
 
 from datetime import datetime, timedelta
 
-from extensions import db
+from extensions import db, limiter
 from models import User, PasswordResetToken
 
 
@@ -425,7 +426,7 @@ def login():
         "login.html"
     )
 
-
+@limiter.limit("3 per 15 minutes")
 def forgot_password():
 
     if request.method == "POST":

@@ -9,7 +9,7 @@ from flask import (
     flash
 )
 
-from extensions import db, csrf
+from extensions import db, csrf, limiter
 
 from werkzeug.utils import secure_filename
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -46,6 +46,7 @@ def allowed_image(filename):
 
 db.init_app(app)
 csrf.init_app(app)
+limiter.init_app(app)
 
 from models import (
     User, PasswordResetToken, LostFoundItem, Society, SocietyApplication,
