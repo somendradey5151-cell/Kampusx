@@ -97,7 +97,8 @@ def send_password_reset_email(user, reset_url):
         data=request_data,
         headers={
             "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json"
+            "Content-Type": "application/json",
+            "User-Agent": "KampusX/1.0 (password-reset)"
         },
         method="POST"
     )
