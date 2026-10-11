@@ -219,6 +219,20 @@ def configure_app(app):
     )
 
     # ---------------------------------------------------------
+    # RESEND EMAIL API
+    # ---------------------------------------------------------
+    
+    app.config["RESEND_API_KEY"] = os.environ.get(
+        "RESEND_API_KEY",
+        ""
+    ).strip()
+    
+    app.config["RESEND_FROM_EMAIL"] = os.environ.get(
+        "RESEND_FROM_EMAIL",
+        ""
+    ).strip()
+
+    # ---------------------------------------------------------
     # Session security
     # ---------------------------------------------------------
 

@@ -51,81 +51,104 @@ def hash_reset_token(token):
 
 
 def send_password_reset_email(user, reset_url):
+    """
+    Send a password-reset email through the Resend HTTPS API.
+    Keeps the existing password-reset token and URL logic unchanged.
+    """
 
-    host = current_app.config["SMTP_HOST"]
-    username = current_app.config["SMTP_USERNAME"]
-    password = current_app.config["SMTP_PASSWORD"]
-    from_email = current_app.config["SMTP_FROM_EMAIL"]
+    import json
+    from urllib.request import Request, urlopen
+    from urllib.error import HTTPError, URLError
 
-    if not host or not username or not password or not from_email:
+    api_key = current_app.config.get("RESEND_API_KEY", "").strip()
+    from_email = current_app.config.get("RESEND_FROM_EMAIL", "").strip()
+
+    # Check whether Resend has been configured.
+    if not api_key or not from_email:
         current_app.logger.error(
-            "SMTP configuration is incomplete."
+            "Resend configuration is incomplete. "
+            "Check RESEND_API_KEY and RESEND_FROM_EMAIL."
         )
         return False
 
-    message = EmailMessage()
-
-    message["Subject"] = "KampusX password reset"
-    message["From"] = from_email
-    message["To"] = user.email
-
-    message.set_content(
-        "Hello " + user.name + ",\n\n"
+    # Build the email.
+    message_text = (
+        f"Hello {user.name or 'there'},\n\n"
         "A password reset was requested for your KampusX account.\n\n"
-        "Open this link within "
-        + str(current_app.config["PASSWORD_RESET_MINUTES"])
-        + " minutes:\n\n"
-        + reset_url
-        + "\n\n"
+        "Use the link below to reset your password. "
+        f"This link expires in "
+        f"{current_app.config['PASSWORD_RESET_MINUTES']} minutes.\n\n"
+        f"{reset_url}\n\n"
         "If you did not request this, you can safely ignore this email.\n\n"
         "KampusX"
     )
 
+    payload = {
+        "from": from_email,
+        "to": [user.email],
+        "subject": "KampusX password reset",
+        "text": message_text
+    }
+
+    request_data = json.dumps(payload).encode("utf-8")
+
+    api_request = Request(
+        "https://api.resend.com/emails",
+        data=request_data,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json"
+        },
+        method="POST"
+    )
+
     try:
-
         current_app.logger.info(
-            "Attempting to send password reset email to %s",
-            user.email
+            "Sending KampusX password-reset email through Resend."
         )
 
-        with smtplib.SMTP(
-            host,
-            current_app.config["SMTP_PORT"],
-            timeout=15
-        ) as server:
+        with urlopen(api_request, timeout=20) as response:
+            response_body = response.read().decode("utf-8")
 
-            server.ehlo()
+            if 200 <= response.status < 300:
+                current_app.logger.info(
+                    "Resend accepted the password-reset email."
+                )
+                return True
 
-            if current_app.config["SMTP_USE_TLS"]:
-                server.starttls()
-                server.ehlo()
-
-            server.login(
-                username,
-                password
+            current_app.logger.error(
+                "Resend returned HTTP status %s.",
+                response.status
             )
+            return False
 
-            server.send_message(
-                message
-            )
-
-        current_app.logger.info(
-            "Password reset email sent successfully to %s",
-            user.email
+    except HTTPError as error:
+        error_body = error.read().decode(
+            "utf-8",
+            errors="replace"
         )
 
-        return True
-
-    except Exception as error:
-
-        current_app.logger.exception(
-            "KampusX password-reset email failed: %s",
-            error
+        current_app.logger.error(
+            "Resend rejected the password-reset request. "
+            "HTTP status: %s. Response: %s",
+            error.code,
+            error_body[:1000]
         )
 
         return False
 
+    except (URLError, TimeoutError, OSError) as error:
+        current_app.logger.error(
+            "Could not connect to Resend: %s",
+            error
+        )
+        return False
 
+    except Exception:
+        current_app.logger.exception(
+            "Unexpected error while sending password-reset email."
+        )
+        return False
 def get_current_user():
 
     user_id = session.get("user_id")
