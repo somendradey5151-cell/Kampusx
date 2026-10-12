@@ -14,6 +14,10 @@ from werkzeug.security import (
     check_password_hash
 )
 
+import json
+import urllib.request
+import urllib.error
+
 from functools import wraps
 
 import secrets
@@ -52,26 +56,24 @@ def hash_reset_token(token):
 
 def send_password_reset_email(user, reset_url):
     """
-    Send a password-reset email through the Resend HTTPS API.
+    Send a password-reset email through Brevo's HTTPS API.
     Keeps the existing password-reset token and URL logic unchanged.
     """
 
-    import json
-    from urllib.request import Request, urlopen
-    from urllib.error import HTTPError, URLError
+    api_key = os.environ.get("BREVO_API_KEY", "").strip()
 
-    api_key = current_app.config.get("RESEND_API_KEY", "").strip()
-    from_email = current_app.config.get("RESEND_FROM_EMAIL", "").strip()
+    from_email = os.environ.get(
+        "BREVO_FROM_EMAIL",
+        "kampusx.notifications@gmail.com"
+    ).strip()
 
-    # Check whether Resend has been configured.
     if not api_key or not from_email:
         current_app.logger.error(
-            "Resend configuration is incomplete. "
-            "Check RESEND_API_KEY and RESEND_FROM_EMAIL."
+            "Brevo configuration is incomplete. "
+            "Check BREVO_API_KEY and BREVO_FROM_EMAIL."
         )
         return False
 
-    # Build the email.
     message_text = (
         f"Hello {user.name or 'there'},\n\n"
         "A password reset was requested for your KampusX account.\n\n"
@@ -84,72 +86,81 @@ def send_password_reset_email(user, reset_url):
     )
 
     payload = {
-        "from": from_email,
-        "to": [user.email],
+        "sender": {
+            "name": "KampusX",
+            "email": from_email
+        },
+        "to": [
+            {
+                "email": user.email,
+                "name": user.name or "KampusX user"
+            }
+        ],
         "subject": "KampusX password reset",
-        "text": message_text
+        "textContent": message_text
     }
 
-    request_data = json.dumps(payload).encode("utf-8")
-
-    api_request = Request(
-        "https://api.resend.com/emails",
-        data=request_data,
+    api_request = urllib.request.Request(
+        "https://api.brevo.com/v3/smtp/email",
+        data=json.dumps(payload).encode("utf-8"),
         headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "User-Agent": "KampusX/1.0 (password-reset)"
+            "accept": "application/json",
+            "api-key": api_key,
+            "content-type": "application/json",
+            "User-Agent": "KampusX/1.0"
         },
         method="POST"
     )
 
     try:
         current_app.logger.info(
-            "Sending KampusX password-reset email through Resend."
+            "Sending KampusX password-reset email through Brevo."
         )
 
-        with urlopen(api_request, timeout=20) as response:
-            response_body = response.read().decode("utf-8")
+        with urllib.request.urlopen(
+            api_request,
+            timeout=20
+        ) as response:
 
-            if 200 <= response.status < 300:
+            if response.status in (200, 201, 202):
                 current_app.logger.info(
-                    "Resend accepted the password-reset email."
+                    "Brevo accepted the password-reset email request."
                 )
                 return True
 
             current_app.logger.error(
-                "Resend returned HTTP status %s.",
+                "Brevo returned unexpected HTTP status %s.",
                 response.status
             )
             return False
 
-    except HTTPError as error:
+    except urllib.error.HTTPError as error:
         error_body = error.read().decode(
             "utf-8",
             errors="replace"
         )
 
         current_app.logger.error(
-            "Resend rejected the password-reset request. "
+            "Brevo rejected the password-reset email. "
             "HTTP status: %s. Response: %s",
             error.code,
             error_body[:1000]
         )
-
         return False
 
-    except (URLError, TimeoutError, OSError) as error:
+    except (urllib.error.URLError, TimeoutError, OSError) as error:
         current_app.logger.error(
-            "Could not connect to Resend: %s",
+            "Could not connect to Brevo: %s",
             error
         )
         return False
 
     except Exception:
         current_app.logger.exception(
-            "Unexpected error while sending password-reset email."
+            "Unexpected error while sending a password-reset email."
         )
         return False
+        
 def get_current_user():
 
     user_id = session.get("user_id")
