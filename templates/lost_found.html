@@ -1480,8 +1480,28 @@
         {% endif %}
     </div>
 
+    <!-- LOST & FOUND POST BUTTON -->
+
     {% if current_user %}
-        <button class="lf-nav-button" onclick="openPostModal()">+ New Post</button>
+    
+        <button
+            type="button"
+            class="lf-nav-button"
+            onclick="openPostModal()"
+        >
+            + Post Lost / Found Item
+        </button>
+    
+    {% else %}
+    
+        <a
+            href="{{ url_for('login') }}"
+            class="lf-nav-button"
+            style="text-decoration: none; display: inline-block;"
+        >
+            + Post Lost / Found Item
+        </a>
+    
     {% endif %}
 
 </nav>
