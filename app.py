@@ -226,6 +226,11 @@ def migrate_society_columns():
         "logo_filename",
         "VARCHAR(255)"
     )
+    add_column_if_missing(
+        "society",
+        "recruitment_url",
+        "VARCHAR(500)"
+    )
 
     db.session.commit()
 

@@ -1952,15 +1952,30 @@
 
                     {% if society.recruitment_status == "OPEN" %}
 
-                    <a
-                        href="{{ url_for(
-                            'apply_society',
-                            society_id=society.id
-                        ) }}"
-                        class="apply-btn"
-                    >
-                        Apply
-                    </a>
+                        {% if society.recruitment_url %}
+
+                            <a
+                                href="{{ society.recruitment_url }}"
+                                class="apply-btn"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Apply (External) ↗
+                            </a>
+
+                        {% else %}
+
+                            <a
+                                href="{{ url_for(
+                                    'apply_society',
+                                    society_id=society.id
+                                ) }}"
+                                class="apply-btn"
+                            >
+                                Apply
+                            </a>
+
+                        {% endif %}
 
                     {% endif %}
 
@@ -2279,6 +2294,31 @@
 
             </div>
 
+
+
+            <!-- OPTIONAL EXTERNAL RECRUITMENT LINK -->
+
+            <div class="field">
+
+                <label for="recruitment_url">
+                    External Recruitment Link (Optional)
+                </label>
+
+                <input
+                    type="url"
+                    id="recruitment_url"
+                    name="recruitment_url"
+                    maxlength="500"
+                    placeholder="https://forms.gle/your-google-form"
+                    inputmode="url"
+                >
+
+                <small style="display:block; margin-top:7px; line-height:1.5;">
+                    Add a Google Form or your society's own recruitment application page.
+                    Leave blank to use KampusX applications.
+                </small>
+
+            </div>
 
 
             <!-- DEADLINE -->

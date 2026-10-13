@@ -938,14 +938,29 @@ a{
     {% endif %}
 
 
-    {% if society.recruitment_status == 'OPEN' %}
+        {% if society.recruitment_status == 'OPEN' %}
 
-        <a
-            class="button"
-            href="{{ url_for('apply_society', society_id=society.id) }}"
-        >
-            Apply with Resume →
-        </a>
+            {% if society.recruitment_url %}
+
+                <a
+                    class="button"
+                    href="{{ society.recruitment_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Apply (External Form) ↗
+                </a>
+
+            {% else %}
+
+                <a
+                    class="button"
+                    href="{{ url_for('apply_society', society_id=society.id) }}"
+                >
+                    Apply with Resume →
+                </a>
+
+            {% endif %}
 
     {% endif %}
 

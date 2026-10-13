@@ -35,6 +35,7 @@ from datetime import (
 )
 
 import os
+from urllib.parse import urlparse
 
 
 def register_society_routes(app):
@@ -267,56 +268,58 @@ def add_society():
 
     current_user = get_current_user()
 
-    logo = request.files.get(
-        "logo"
+    # Optional external recruitment link. Validate it whether or
+    # not the society has uploaded a logo.
+    recruitment_url = (
+        request.form.get("recruitment_url", "").strip() or None
     )
 
+    if recruitment_url:
+        parsed_url = urlparse(recruitment_url)
+
+        if (
+            parsed_url.scheme.lower() not in {"http", "https"}
+            or not parsed_url.hostname
+            or any(character.isspace() for character in recruitment_url)
+            or len(recruitment_url) > 500
+        ):
+            flash(
+                "Please enter a valid recruitment link beginning with https:// or http://.",
+                "error"
+            )
+            return redirect(url_for("societies"))
+
+    # Optional society logo.
+    logo = request.files.get("logo")
     logo_filename = None
 
     if logo and logo.filename:
-
         try:
-
             logo_filename = save_image(
                 logo,
                 "society",
                 prefix="society"
             )
-
         except ValueError as error:
-
-            return (
-                str(error),
-                400
-            )
+            return str(error), 400
 
     society = Society(
         name=request.form["name"],
         category=request.form["category"],
         description=request.form["description"],
         roles=request.form["roles"],
-        recruitment_status=request.form[
-            "recruitment_status"
-        ],
+        recruitment_status=request.form["recruitment_status"],
         deadline=request.form["deadline"],
         contact=request.form["contact"],
+        recruitment_url=recruitment_url,
         logo_filename=logo_filename,
-        user_id=(
-            current_user.id
-            if current_user
-            else None
-        )
+        user_id=current_user.id if current_user else None
     )
 
-    db.session.add(
-        society
-    )
-
+    db.session.add(society)
     db.session.commit()
 
-    return redirect(
-        url_for("societies")
-    )
+    return redirect(url_for("societies"))
 
 
 # =========================================================
