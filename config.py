@@ -74,6 +74,10 @@ def configure_app(app):
     # This avoids problems if the password contains
     # characters such as @, #, :, /, etc.
 
+    # ---------------------------------------------------------
+    # Database configuration
+    # ---------------------------------------------------------
+
     if db_password:
         app.config["SQLALCHEMY_DATABASE_URI"] = URL.create(
             drivername="postgresql+psycopg",
@@ -83,10 +87,25 @@ def configure_app(app):
             port=db_port,
             database=db_name
         )
+
+        # Help detect stale database connections and avoid
+        # reusing connections that have been idle too long.
+        app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
+            "pool_pre_ping": True,
+            "pool_recycle": 300,
+            "pool_timeout": 30,
+            "pool_size": 3,
+            "max_overflow": 2
+        }
+
     else:
-        # Development fallback only.
-        # This keeps the application from crashing if
-        # PostgreSQL credentials have not been configured.
+        if environment == "production":
+            raise RuntimeError(
+                "KAMPUSX_DB_PASSWORD must be configured "
+                "when KAMPUSX_ENV=production."
+            )
+
+        # SQLite fallback is for local development/testing only.
         app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///campus.db"
 
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
@@ -242,7 +261,7 @@ def configure_app(app):
 
     app.config["SESSION_COOKIE_SECURE"] = _get_bool(
         "KAMPUSX_HTTPS",
-        False
+        environment == "production"
     )
 
     # ---------------------------------------------------------
